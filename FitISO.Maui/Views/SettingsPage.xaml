@@ -4,13 +4,16 @@
              xmlns:models="clr-namespace:FitISO.Maui.Models"
              xmlns:mhr="http://mhrastegari.com/progressring"
              xmlns:progressBar="clr-namespace:Syncfusion.Maui.Toolkit.ProgressBar;assembly=Syncfusion.Maui.Toolkit"
-             x:Class="FitISO.Maui.Views.SettingsPage">
+             x:Class="FitISO.Maui.Views.SettingsPage"
+             Shell.TabBarIsVisible="False">
 
     <Shell.TitleView>
-        <Label Text="Settings" FontSize="Medium" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+        <Grid Padding="0" ColumnDefinitions="*, 56" >
+            <Label Text="Settings" FontSize="Medium" Grid.Column="0" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+        </Grid>
     </Shell.TitleView>
 
-    <ScrollView VerticalScrollBarVisibility="Never" HorizontalScrollBarVisibility="Never" Padding="0,0,0,40">
+    <ScrollView VerticalScrollBarVisibility="Never" HorizontalScrollBarVisibility="Never" Padding="0">
         <VerticalStackLayout Padding="24" Spacing="16">
 
             <VerticalStackLayout x:Name="AccentSection" Spacing="16">

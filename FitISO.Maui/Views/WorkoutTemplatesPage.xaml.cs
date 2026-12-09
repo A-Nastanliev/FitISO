@@ -15,7 +15,6 @@ public partial class WorkoutTemplatesPage : ContentPage
 
     protected async override void OnAppearing()
     {
-        AppShellTabBar.Current?.RefreshSelectedButtonCommand();
         base.OnAppearing();
         await viewModel.LoadFirstCommand.ExecuteAsync(null);
     }

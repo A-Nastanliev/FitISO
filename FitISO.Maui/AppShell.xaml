@@ -5,31 +5,32 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:FitISO.Maui"
     xmlns:pages="clr-namespace:FitISO.Maui.Views"
-    xmlns:nalu="https://nalu-development.github.com/nalu/navigation"
     Title="FitISO.Maui"
-    FlyoutBehavior="Disabled">
-    
-    <TabBar Route="main" nalu:NaluShell.TabBarView="{local:AppShellTabBar}">
+    FlyoutBackgroundColor="{DynamicResource Gray950}"
+    FlyoutBehavior="Flyout">
 
-        <Tab Title="Workouts" Route="workouts" Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe85d;'}">
-            <ShellContent ContentTemplate="{DataTemplate pages:WorkoutTemplatesPage}" Title="Workouts" 
-               Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe85d;'}"/>
+    <TabBar Route="main" >
+        <Tab Title="Workouts" Route="workouts"
+             Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe85d;'}">
+            <ShellContent ContentTemplate="{DataTemplate pages:WorkoutTemplatesPage}" />
         </Tab>
-        <Tab Title="History" Route="history" Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe889;'}">
-            <ShellContent ContentTemplate="{DataTemplate pages:HistoryPage}" Title="History" 
-                Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe889;'}" />
-        </Tab>
-        <Tab Title="Active" Route="active" Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe1c4;'}"
+
+        <Tab Title="Active" Route="active" Shell.FlyoutBehavior="Disabled"
+             Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe1c4;'}"
              IsVisible="{Binding Source={x:Static local:ActiveWorkoutState.Instance}, Path=HasActiveWorkout}">
-            <ShellContent ContentTemplate="{DataTemplate pages:ActiveWorkoutPage}"/>
+            <ShellContent ContentTemplate="{DataTemplate pages:ActiveWorkoutPage}" />
         </Tab>
 
-        <Tab Title="Exercises" Route="exercises" Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xEB43;'}">
-            <ShellContent ContentTemplate="{DataTemplate pages:ExercisesPage}" />
-        </Tab>
-        <Tab Title="Settings" Route="settings" Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe8b8;'}">
-            <ShellContent ContentTemplate="{DataTemplate pages:SettingsPage}" />
+        <Tab Title="History" Route="history"
+             Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe889;'}">
+            <ShellContent ContentTemplate="{DataTemplate pages:HistoryPage}" />
         </Tab>
     </TabBar>
 
+    <MenuItem Text="Exercises" 
+              IconImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xEB43;'}"
+              Clicked="OnExercisesClicked" />
+    <MenuItem Text="Settings"
+              IconImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe8b8;'}"
+              Clicked="OnSettingsClicked" />
 </Shell>

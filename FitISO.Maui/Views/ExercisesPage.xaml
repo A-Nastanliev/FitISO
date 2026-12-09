@@ -6,24 +6,23 @@
              x:DataType="vm:ExercisePageViewModel"
              xmlns:views="clr-namespace:FitISO.Maui.Views"
              xmlns:local="clr-namespace:FitISO.Maui"
-             local:AppShellTabBar.Command="{Binding AddExerciseCommand}"
-             local:AppShellTabBar.CommandParameter="{x:Null}"
-             local:AppShellTabBar.Icon="&#xE145;"
-             Shell.NavBarIsVisible="True">
+             Shell.NavBarIsVisible="True"
+             Shell.TabBarIsVisible="False">
 
     <Shell.TitleView>
-        <Label Text="Exercises" FontSize="Medium" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+        <Grid ColumnDefinitions="*, 56" >
+            <Label Text="Exercises" FontSize="Medium" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+            <ImageButton Background="Transparent" Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center"
+                Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size=32, Color={DynamicResource White}}"
+                Command="{Binding AddExerciseCommand}"/>
+        </Grid>
     </Shell.TitleView>
 
-    <Grid SafeAreaEdges="None" RowDefinitions="*">
+    <Grid RowDefinitions="*">
         <CollectionView VerticalOptions="Fill"
                         ItemsSource="{Binding ExerciseCollection.Items}" Margin="6,0,6,6" SelectionMode="Single" SelectedItem="{Binding SelectedExercise, Mode=TwoWay}"
                         RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
                         RemainingItemsThresholdReachedCommand="{Binding ExerciseCollection.LoadCommand}">
-
-            <CollectionView.Footer>
-                 <BoxView HeightRequest="100" Color="Transparent" BackgroundColor="Transparent" Background="Transparent"/>
-            </CollectionView.Footer>
 
             <CollectionView.EmptyView>
                 <Label  Text="No exercises found"

@@ -547,7 +547,6 @@ namespace FitISO.Maui.ViewModels
 
             await Task.Yield();
 
-            AppShellTabBar.Current?.RefreshSelectedButtonCommand();
 
             if (exercise is null) return;
 

@@ -10,6 +10,8 @@ namespace FitISO.Maui
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(WorkoutFormPage), typeof(WorkoutFormPage));
+            Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));
+            Routing.RegisterRoute(nameof(ExercisesPage), typeof(ExercisesPage));
 
             if (PendingRoute is { } route)
             {
@@ -21,6 +23,15 @@ namespace FitISO.Maui
                     CurrentItem = target;
                 }
             }
+        }
+
+        private async void OnSettingsClicked(object? sender, EventArgs e) => await GoToFromFlyoutAsync(nameof(SettingsPage));
+        private async void OnExercisesClicked(object? sender, EventArgs e) => await GoToFromFlyoutAsync(nameof(ExercisesPage));
+
+        private async Task GoToFromFlyoutAsync(string route)
+        {
+            FlyoutIsPresented = false;
+            await GoToAsync(route);
         }
     }
 }

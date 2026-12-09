@@ -25,7 +25,6 @@ namespace FitISO.Maui
                 .UseLiveCharts()
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkit()
-                .UseNaluTabBar()
                 .UseProgressRing()
                 .UseNaluLayouts()
                 .UseLiveCharts()

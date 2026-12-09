@@ -11,7 +11,7 @@
              xmlns:models="clr-namespace:FitISO.Maui.Models">
 
     <Shell.TitleView>
-        <Grid Padding="10,0" ColumnDefinitions="*" ColumnSpacing="10">
+        <Grid Padding="0" ColumnDefinitions="*, 56" >
             <Label Text="History" FontSize="Medium" Grid.Column="0" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
         </Grid>
     </Shell.TitleView>
@@ -35,10 +35,6 @@
                 </BoxView>
             </CollectionView.Header>
 
-            <CollectionView.Footer>
-                <BoxView HeightRequest="100" Color="Transparent" BackgroundColor="Transparent" Background="Transparent"/>
-            </CollectionView.Footer>
-            
             <CollectionView.EmptyView>
                 <Label  Text="No workouts found"
                         HorizontalOptions="Center"

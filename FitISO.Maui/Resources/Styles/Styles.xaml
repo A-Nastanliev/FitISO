@@ -434,7 +434,7 @@
     </Style>
 
     <Style TargetType="Shell" ApplyToDerivedTypes="True">
-        <Setter Property="Shell.BackgroundColor" Value="{DynamicResource Gray800}" />
+        <Setter Property="Shell.BackgroundColor" Value="{DynamicResource Gray950}" />
         <Setter Property="Shell.ForegroundColor" Value="{DynamicResource Gray100}" />
         <Setter Property="Shell.TitleColor" Value="White" />
         <Setter Property="Shell.DisabledColor" Value="{DynamicResource Gray600}" />
@@ -447,7 +447,7 @@
     </Style>
 
     <Style TargetType="NavigationPage">
-        <Setter Property="BarBackgroundColor" Value="{StaticResource OffBlack}" />
+        <Setter Property="BarBackgroundColor" Value="{DynamicResource Gray950}" />
         <Setter Property="BarTextColor" Value="{StaticResource White}" />
         <Setter Property="IconColor" Value="{StaticResource White}" />
     </Style>

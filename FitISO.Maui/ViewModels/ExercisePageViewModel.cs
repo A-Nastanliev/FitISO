@@ -40,8 +40,6 @@ namespace FitISO.Maui.ViewModels
 
             await Task.Yield();
 
-            AppShellTabBar.Current?.RefreshSelectedButtonCommand();
-
             if (exercise is not null)
                 ExerciseCollection.Add(exercise);
         }

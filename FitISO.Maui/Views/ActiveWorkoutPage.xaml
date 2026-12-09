@@ -3,9 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FitISO.Maui.Views.ActiveWorkoutPage"
              xmlns:local="clr-namespace:FitISO.Maui"
-             local:AppShellTabBar.Command="{Binding AddExerciseCommand}"
-             local:AppShellTabBar.CommandParameter="{x:Null}"
-             local:AppShellTabBar.Icon="&#xE145;"
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              xmlns:models="clr-namespace:FitISO.Maui.Models"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
@@ -18,7 +15,7 @@
              Shell.NavBarIsVisible="{Binding IsNotInPipMode}">
 
     <Shell.TitleView>
-        <Grid Grid.Row="0" ColumnDefinitions="auto,*,auto, auto,auto" ColumnSpacing="10" Padding="10,0" >
+        <Grid Grid.Row="0" ColumnDefinitions="auto,*,auto,auto, auto,auto" ColumnSpacing="10" Padding="10,0" >
             <Label Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}" Grid.Column="0" FontSize="Medium" 
                IsVisible="{Binding IsClassicLayout}" VerticalOptions="Center" VerticalTextAlignment="Center"/>
             <Entry Grid.Column="1" IsVisible="{Binding ShowOwnList}" Text="{Binding Workout.Name, Mode=TwoWay}" FontSize="Medium" MaxLength="40" HorizontalOptions="Fill" MinimumWidthRequest="60"
@@ -35,8 +32,11 @@
             <Label Grid.Column="1" Text="{Binding PartnerWorkoutName}" IsVisible="{Binding ShowPartnerList}" FontSize="Medium"
                 FontAttributes="Bold" LineBreakMode="TailTruncation" HorizontalOptions="Fill" HorizontalTextAlignment="Center"
                 VerticalOptions="Center" VerticalTextAlignment="Center"/>
+            <ImageButton BackgroundColor="Transparent" Command="{Binding AddExerciseCommand}" IsVisible="{Binding ShowOwnList}" 
+                HorizontalOptions="Center" VerticalOptions="Center" Grid.Column="2"
+                Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size=32, Color={DynamicResource White}}"/>
             <ImageButton x:Name="VoiceLoggingButton" x:DataType="vm:VoiceLoggingViewModel" Padding="2"
-                IsVisible="{Binding IsAvailable}" Grid.Column="2" VerticalOptions="Center"  CornerRadius="17"
+                IsVisible="{Binding IsAvailable}" Grid.Column="3" VerticalOptions="Center"  CornerRadius="17"
                 BackgroundColor="Transparent"
                 Command="{Binding ToggleCommand}"
                 Source="{FontImageSource FontFamily=MaterialRound,Size=30, Glyph='&#xE029;'}">
@@ -51,10 +51,10 @@
                     </DataTrigger>
                 </ImageButton.Triggers>
             </ImageButton>
-            <ImageButton x:Name="TrainTogetherButton" IsVisible="False" Grid.Column="3" VerticalOptions="Center"
+            <ImageButton x:Name="TrainTogetherButton" IsVisible="False" Grid.Column="4" VerticalOptions="Center"
                 Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE7F0;'}" Clicked="OnTrainTogetherClicked"/>
             <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xEAF8;'}" 
-                Command="{Binding FinishWorkoutCommand}" IsVisible="{Binding ShowOwnList}" Grid.Column="4" VerticalOptions="Center"/>
+                Command="{Binding FinishWorkoutCommand}" IsVisible="{Binding ShowOwnList}" Grid.Column="5" VerticalOptions="Center"/>
         </Grid>
     </Shell.TitleView>
 
@@ -181,9 +181,6 @@
                     </BoxView.HeightRequest>
                 </BoxView>
             </CollectionView.Header>
-            <CollectionView.Footer>
-                <BoxView HeightRequest="100" Color="Transparent" BackgroundColor="Transparent" Background="Transparent"/>
-            </CollectionView.Footer>
             <CollectionView.ItemTemplate>
                 <DataTemplate  x:DataType="models:WorkoutExercise">
                     <Grid Margin="8,16">

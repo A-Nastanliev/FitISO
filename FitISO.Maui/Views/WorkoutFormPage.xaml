@@ -7,21 +7,16 @@
              xmlns:models="clr-namespace:FitISO.Maui.Models"
              x:DataType="vm:WorkoutFormViewModel"
              xmlns:local="clr-namespace:FitISO.Maui"
-             local:AppShellTabBar.Command="{x:Null}"
-             local:AppShellTabBar.CommandParameter="{x:Null}"
-             local:AppShellTabBar.Icon="&#xE3C9;"
+             Shell.TabBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled"
              x:Name="Root" >
 
-    <Shell.BackButtonBehavior>
-        <BackButtonBehavior IsVisible="False" />
-    </Shell.BackButtonBehavior>
-    
     <Shell.TitleView>
-        <Grid Padding="10,0" ColumnDefinitions="Auto, *, Auto">
-            <ImageButton  Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE408;'}" Command="{Binding NavigateBackCommand}"/>
-            <Entry Placeholder="Workout Name" FontSize="Medium" MaxLength="40" Text="{Binding Workout.Name}" Margin="10,0" Grid.Column="1"
+        <Grid ColumnDefinitions="*, 56">
+            <Entry Placeholder="Workout Name" FontSize="Medium" MaxLength="40" Text="{Binding Workout.Name}" Grid.Column="0"
                 VerticalTextAlignment="Center" HorizontalTextAlignment="Center" HorizontalOptions="Fill"/>
-            <ImageButton  Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE161;'}" Grid.Column="2" Command="{Binding SaveCommand}"/>
+            <ImageButton HorizontalOptions="Center" VerticalOptions="Center"  
+                Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE161;', Size=32}" Grid.Column="1" Command="{Binding SaveCommand}"/>
         </Grid>
     </Shell.TitleView>
 
