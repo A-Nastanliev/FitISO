@@ -1,0 +1,33 @@
+﻿using Android.Content.Res;
+using Microsoft.Maui.Handlers;
+using Microsoft.Maui.Platform;
+
+namespace FitISO.Maui.Platforms.Android
+{
+    public static class AccentColors
+    {
+        public static void Register(MauiAppBuilder builder)
+        {
+            builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<Shell, AccentShellHandler>());
+
+            EntryHandler2.Mapper.AppendToMapping(nameof(IEntry.PlaceholderColor), (handler, entry) =>
+            {
+                var states = new[]
+                {
+                    new[] { -global::Android.Resource.Attribute.StateEnabled },
+                    new[] { global::Android.Resource.Attribute.StateFocused },
+                    Array.Empty<int>()
+                };
+                var colors = new[] { Get("Gray800").ToArgb(), Get("Gray100").ToArgb(), Get("Gray500").ToArgb() };
+
+                handler.PlatformView.SetBoxStrokeColorStateList(new ColorStateList(states, colors));
+                handler.PlatformView.CursorColor = ColorStateList.ValueOf(Get("Gray100"));
+            });
+        }
+
+        internal static global::Android.Graphics.Color Get(string key) =>
+            Microsoft.Maui.Controls.Application.Current!.Resources.TryGetValue(key, out var value)
+                ? ((Microsoft.Maui.Graphics.Color)value).ToPlatform()
+                : global::Android.Graphics.Color.Gray;
+    }
+}

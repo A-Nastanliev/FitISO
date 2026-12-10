@@ -109,6 +109,9 @@ namespace FitISO.Maui
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
+#if ANDROID
+            FitISO.Maui.Platforms.Android.AccentColors.Register(builder);
+#endif
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())
@@ -126,13 +129,6 @@ namespace FitISO.Maui
             });
 #endif
 
-#if ANDROID
-            Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("NoUnderline", (handler, view) =>
-            {
-                handler.PlatformView.BackgroundTintList =
-                    Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
-            });
-#endif
             app.Services.GetRequiredService<ActiveWorkoutViewModel>();
             app.Services.GetRequiredService<RestStopwatchViewModel>();
             app.Services.GetRequiredService<LastWorkoutService>();
