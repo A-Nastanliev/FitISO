@@ -1,4 +1,5 @@
 ﻿using Android.Content.Res;
+using Google.Android.Material.ProgressIndicator;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
 
@@ -22,6 +23,15 @@ namespace FitISO.Maui.Platforms.Android
 
                 handler.PlatformView.SetBoxStrokeColorStateList(new ColorStateList(states, colors));
                 handler.PlatformView.CursorColor = ColorStateList.ValueOf(Get("Gray100"));
+            });
+
+            ProgressBarHandler.Mapper.AppendToMapping(nameof(IProgress.ProgressColor), (handler, _) =>
+            {
+                if (handler.PlatformView is LinearProgressIndicator indicator)
+                {
+                    indicator.TrackColor = global::Android.Graphics.Color.Transparent.ToArgb();
+                    indicator.TrackStopIndicatorSize = 0;
+                }
             });
         }
 

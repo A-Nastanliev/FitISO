@@ -9,151 +9,27 @@
              xmlns:views="clr-namespace:FitISO.Maui.Views"
              x:DataType="vm:ActiveWorkoutViewModel"
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
-             xmlns:snap="clr-namespace:FitISO.Sharing.Snapshots;assembly=FitISO.Sharing"
+             Shell.TabBarIsVisible="{Binding IsNotInPipMode}"
              x:Name="Root"
              Title="Active"
              Shell.NavBarIsVisible="{Binding IsNotInPipMode}">
 
     <Shell.TitleView>
-        <Grid Grid.Row="0" ColumnDefinitions="auto,*,auto,auto, auto,auto" ColumnSpacing="10" Padding="10,0" >
-            <Label Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}" Grid.Column="0" FontSize="Medium" 
-               IsVisible="{Binding IsClassicLayout}" VerticalOptions="Center" VerticalTextAlignment="Center"/>
-            <Entry Grid.Column="1" IsVisible="{Binding ShowOwnList}" Text="{Binding Workout.Name, Mode=TwoWay}" FontSize="Medium" MaxLength="40" HorizontalOptions="Fill" MinimumWidthRequest="60"
-                FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" VerticalOptions="Center">
-                <Entry.Triggers>
-                    <DataTrigger TargetType="Entry" Binding="{Binding IsClassicLayout}" Value="True">
-                        <Setter Property="HorizontalTextAlignment" Value="Center" />
-                    </DataTrigger>
-                    <DataTrigger TargetType="Entry" Binding="{Binding IsClassicLayout}" Value="False">
-                        <Setter Property="HorizontalTextAlignment" Value="Start" />
-                    </DataTrigger>
-                </Entry.Triggers>
-            </Entry>
-            <Label Grid.Column="1" Text="{Binding PartnerWorkoutName}" IsVisible="{Binding ShowPartnerList}" FontSize="Medium"
-                FontAttributes="Bold" LineBreakMode="TailTruncation" HorizontalOptions="Fill" HorizontalTextAlignment="Center"
-                VerticalOptions="Center" VerticalTextAlignment="Center"/>
-            <ImageButton BackgroundColor="Transparent" Command="{Binding AddExerciseCommand}" IsVisible="{Binding ShowOwnList}" 
-                HorizontalOptions="Center" VerticalOptions="Center" Grid.Column="2"
-                Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size=32, Color={DynamicResource White}}"/>
-            <ImageButton x:Name="VoiceLoggingButton" x:DataType="vm:VoiceLoggingViewModel" Padding="2"
-                IsVisible="{Binding IsAvailable}" Grid.Column="3" VerticalOptions="Center"  CornerRadius="17"
-                BackgroundColor="Transparent"
-                Command="{Binding ToggleCommand}"
-                Source="{FontImageSource FontFamily=MaterialRound,Size=30, Glyph='&#xE029;'}">
-                <ImageButton.Triggers>
-                    <DataTrigger TargetType="ImageButton" Binding="{Binding IsListening}" Value="True">
-                        <Setter Property="BackgroundColor" Value="{DynamicResource ChartAccentColor}"/>
-                        <Setter Property="Source">
-                            <Setter.Value>
-                                <FontImageSource FontFamily="MaterialRound" Glyph="&#xE029;" Color="White"/>
-                            </Setter.Value>
-                        </Setter>
-                    </DataTrigger>
-                </ImageButton.Triggers>
-            </ImageButton>
-            <ImageButton x:Name="TrainTogetherButton" IsVisible="False" Grid.Column="4" VerticalOptions="Center"
-                Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE7F0;'}" Clicked="OnTrainTogetherClicked"/>
-            <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xEAF8;'}" 
-                Command="{Binding FinishWorkoutCommand}" IsVisible="{Binding ShowOwnList}" Grid.Column="5" VerticalOptions="Center"/>
+        <Grid Padding="10,0">
+            <Entry Text="{Binding Workout.Name, Mode=TwoWay}"
+                   FontSize="Medium" MaxLength="40" FontAttributes="Bold"
+                   HorizontalTextAlignment="Start" VerticalTextAlignment="Center" VerticalOptions="Center"/>
         </Grid>
     </Shell.TitleView>
 
 
     <Grid SafeAreaEdges="None">
         <VerticalStackLayout x:Name="TopCards" Margin="8,16,8,0" Spacing="12" VerticalOptions="Start" ZIndex="1" SafeAreaEdges="None"
-            IsVisible="{Binding ShowTopCards}">
-            <views:TrainTogetherCard x:Name="TrainTogetherCard" IsVisible="False"/>
+            IsVisible="{Binding IsNotInPipMode}">
             <views:WorkoutRingView x:Name="WorkoutRing"/>
             <views:WorkoutCompactBarView x:Name="CompactBar"/>
             <views:WorkoutSegmentedView x:Name="Segmented"/>
-            <VerticalStackLayout x:Name="ClassicTimers" Spacing="12" IsVisible="{Binding IsClassicLayout}">
-                <Border x:Name="ProgressCard" StrokeThickness="0" StrokeShape="RoundRectangle 25"
-                    BackgroundColor="{DynamicResource Gray800}" IsVisible="{Binding ShowProgressCard}">
-                    <Grid Padding="20,12">
-                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 7" 
-                                HeightRequest="14" VerticalOptions="Center" Padding="0"
-                                BackgroundColor="{DynamicResource Gray600}">
-                            <ProgressBar ProgressColor="{DynamicResource Gray100}"
-                                     BackgroundColor="Transparent" ScaleY="6"
-                                     HeightRequest="14" VerticalOptions="Fill">
-                                <ProgressBar.Behaviors>
-                                    <behaviors:AnimatedProgressBehavior
-                                        TargetProgress="{Binding DisplayProgress}" Duration="600"
-                                        DefaultColorKey="Gray100" CompletedColorKey="ChartAccentColor"
-                                        PulseTarget="{x:Reference ProgressCard}"/>
-                                </ProgressBar.Behaviors>
-                            </ProgressBar>
-                        </Border>
-                    </Grid>
-                </Border>
-                <Border x:Name="StopwatchCard" x:DataType="vm:RestStopwatchViewModel" StrokeThickness="0" StrokeShape="RoundRectangle 25"
-                    BackgroundColor="{DynamicResource Gray800}" IsVisible="{Binding IsAvailable}">
-                    <Grid Padding="16,12" RowDefinitions="Auto">
-                        <Button Text="Start rest" FontSize="Medium" HeightRequest="38"
-                         HorizontalOptions="Fill" VerticalOptions="Center" CornerRadius="20"
-                         BackgroundColor="{DynamicResource Gray600}" TextColor="White"
-                         ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE425;', Color=White, Size=16}"
-                         ContentLayout="Left,8"  IsVisible="{Binding ShowStart}" Command="{Binding StartCommand}"/>
-                        <Grid RowDefinitions="Auto" ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" IsVisible="{Binding ShowRunning}">
-                            <Border Grid.Column="0" HeightRequest="50" WidthRequest="50" BackgroundColor="{DynamicResource Gray600}"
-                                    StrokeThickness="0" Padding="8">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="25"/>
-                                </Border.StrokeShape>
-                                <Image>
-                                    <Image.Source>
-                                        <FontImageSource FontFamily="MaterialRound" Glyph="&#xE425;" Color="White" Size="18"/>
-                                    </Image.Source>
-                                </Image>
-                            </Border>
-                            <Label Grid.Column="1" Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
-                                    FontSize="Medium" FontAttributes="Bold" TextColor="White"
-                                    HorizontalOptions="Center" VerticalOptions="Center"/>
-                            <ImageButton Grid.Column="2" HeightRequest="50" WidthRequest="50"
-                                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE047;', Color=White, Size=18}"
-                                    BackgroundColor="{DynamicResource DeleteColor}" CornerRadius="25" Padding="8"
-                                    Command="{Binding StopCommand}"/>
-                        </Grid>
-                        <Grid RowDefinitions="Auto" ColumnDefinitions="*,*" ColumnSpacing="12"
-                                VerticalOptions="Center" IsVisible="{Binding ShowStopped}">
-                            <Button Grid.Column="0" Text="Resume" FontSize="Small" HeightRequest="38"
-                                    VerticalOptions="Center" CornerRadius="20" BackgroundColor="{DynamicResource Gray600}" TextColor="White"
-                                    ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size=16}"
-                                    ContentLayout="Left,6"
-                                    Command="{Binding ResumeCommand}"/>
-                            <Button Grid.Column="1" Text="Reset" FontSize="Small" HeightRequest="38"
-                                    VerticalOptions="Center" CornerRadius="20" BackgroundColor="{DynamicResource Gray500}" TextColor="White"
-                                    ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5D5;', Color=White, Size=16}"
-                                    ContentLayout="Left,6"
-                                    Command="{Binding RestartCommand}"/>
-                        </Grid>
-                    </Grid>
-                </Border>
-            </VerticalStackLayout>
-            <Border x:Name="PartnerStopwatchCard" StrokeThickness="0" StrokeShape="RoundRectangle 25"
-                BackgroundColor="{DynamicResource Gray800}" IsVisible="{Binding ShowPartnerRestCard}">
-                <Grid Padding="16,12" RowDefinitions="Auto">
-                    <Grid RowDefinitions="Auto" ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" IsVisible="{Binding ShowPartnerRunningRest}">
-                        <Border Grid.Column="0" HeightRequest="50" WidthRequest="50" BackgroundColor="{DynamicResource Gray600}"
-                                StrokeThickness="0" Padding="8">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="25"/>
-                            </Border.StrokeShape>
-                            <Image>
-                                <Image.Source>
-                                    <FontImageSource FontFamily="MaterialRound" Glyph="&#xE425;" Color="White" Size="18"/>
-                                </Image.Source>
-                            </Image>
-                        </Border>
-                        <Label Grid.Column="1" Text="{Binding PartnerRestElapsed, StringFormat='{0:mm\\:ss}'}"
-                                FontSize="Medium" FontAttributes="Bold" TextColor="White"
-                                HorizontalOptions="Center" VerticalOptions="Center"/>
-                    </Grid>
-                    <Label Text="Paused" FontSize="Medium" FontAttributes="Bold" TextColor="White"
-                           HorizontalOptions="Center" VerticalOptions="Center" Padding="0,8"
-                           IsVisible="{Binding ShowPartnerPaused}"/>
-                </Grid>
-            </Border>
+            <views:WorkoutClassicView x:Name="Classic"/>
         </VerticalStackLayout>
         <Grid IsVisible="{Binding IsInPipMode}" BackgroundColor="{DynamicResource Gray900}">
             <Grid x:Name="PipRest" x:DataType="vm:RestStopwatchViewModel">
@@ -169,17 +45,52 @@
                 </VerticalStackLayout>
             </Grid>
         </Grid>
-        <CollectionView VerticalOptions="Fill" IsVisible="{Binding ShowOwnList}"
+        <CollectionView VerticalOptions="Fill" IsVisible="{Binding IsNotInPipMode}"
             ItemsSource="{Binding Workout.WorkoutExercises}" Margin="0,0,0,6" SelectionMode="None" VerticalScrollBarVisibility="Never">
             <CollectionView.Header>
-                <BoxView Color="Transparent" BackgroundColor="Transparent" Background="Transparent">
-                    <BoxView.HeightRequest>
-                        <MultiBinding Converter="{StaticResource VisibilityAwareHeightConverter}" ConverterParameter="32">
-                            <Binding Path="ShowTopCards"/>
-                            <Binding Path="Height" Source="{x:Reference TopCards}"/>
-                        </MultiBinding>
-                    </BoxView.HeightRequest>
-                </BoxView>
+                <VerticalStackLayout>
+                    <BoxView Color="Transparent" BackgroundColor="Transparent" Background="Transparent">
+                        <BoxView.HeightRequest>
+                            <MultiBinding Converter="{StaticResource VisibilityAwareHeightConverter}" ConverterParameter="32">
+                                <Binding Path="ShowTopCards"/>
+                                <Binding Path="Height" Source="{x:Reference TopCards}"/>
+                            </MultiBinding>
+                        </BoxView.HeightRequest>
+                    </BoxView>
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+                          ColumnSpacing="8" RowSpacing="8" Margin="8,0,8,0">
+
+                        <views:ActionTile Glyph="&#xE145;" Text="Add exercise"
+                                          Command="{Binding AddExerciseCommand}"/>
+
+                        <views:ActionTile x:Name="VoiceTile" Grid.Column="1" x:DataType="vm:VoiceLoggingViewModel"
+                           Glyph="&#xE029;" Text="Voice log"
+                           IsEnabled="{Binding IsAvailable}"
+                           IsActive="{Binding IsListening}"
+                           Command="{Binding ToggleCommand}">
+                            <views:ActionTile.Triggers>
+                                <DataTrigger TargetType="views:ActionTile" Binding="{Binding IsListening}" Value="True">
+                                    <Setter Property="SubText" Value="Listening…"/>
+                                </DataTrigger>
+                            </views:ActionTile.Triggers>
+                        </views:ActionTile>
+
+                        <views:ActionTile x:Name="PairTile"
+                              Grid.Row="1"
+                              Glyph="{Binding TileGlyph}"
+                              Text="{Binding TileText}"
+                              SubText="{Binding TileSubText}"
+                              IsActive="{Binding IsTileActive}"
+                              Command="{Binding TileTappedCommand}"
+                              LongPressCommand="{Binding StopCommand}"
+                              LongPressEnabled="{Binding CanDisconnect}"
+                              LongPressDuration="3000"/>
+
+                        <views:ActionTile Grid.Row="1" Grid.Column="1" Glyph="&#xEAF8;" Text="Finish"
+                                          Command="{Binding FinishWorkoutCommand}"/>
+                    </Grid>
+                </VerticalStackLayout>
             </CollectionView.Header>
             <CollectionView.ItemTemplate>
                 <DataTemplate  x:DataType="models:WorkoutExercise">
@@ -301,116 +212,5 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <ScrollView IsVisible="{Binding ShowPartnerList}" VerticalScrollBarVisibility="Never">
-            <VerticalStackLayout>
-                <BoxView Color="Transparent" BackgroundColor="Transparent" Background="Transparent">
-                    <BoxView.HeightRequest>
-                        <MultiBinding Converter="{StaticResource VisibilityAwareHeightConverter}" ConverterParameter="32">
-                            <Binding Path="ShowTopCards"/>
-                            <Binding Path="Height" Source="{x:Reference TopCards}"/>
-                        </MultiBinding>
-                    </BoxView.HeightRequest>
-                </BoxView>
-
-                <VerticalStackLayout x:Name="PartnerList" x:DataType="vm:TrainTogetherViewModel"
-                                     BindableLayout.ItemsSource="{Binding PartnerSnapshot.Exercises}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="snap:ExerciseSnapshot">
-                            <Border Margin="8,16" StrokeThickness="0" StrokeShape="RoundRectangle 25"
-                                    BackgroundColor="{DynamicResource Gray900}">
-                                <VerticalStackLayout>
-                                    <Label Text="{Binding Name}" FontSize="Medium" Padding="0,4"
-                                           HorizontalOptions="Center" HorizontalTextAlignment="Center" LineBreakMode="WordWrap"/>
-                                    <Border StrokeShape="RoundRectangle 25" StrokeThickness="0" Stroke="Transparent" IsVisible="{Binding HasHistory}">
-                                        <toolkit:Expander>
-                                            <toolkit:Expander.Header>
-                                                <Grid RowDefinitions="Auto, Auto" BackgroundColor="{DynamicResource Gray800}">
-                                                    <Border HorizontalOptions="Center" StrokeShape="RoundRectangle 25"
-                                                        BackgroundColor="{DynamicResource Gray600}" StrokeThickness="0"
-                                                        Padding="4,0" Margin="0,2" Grid.Row="0">
-                                                        <Label Text="PERSONAL RECORD" Margin="4,0" VerticalOptions="Center"
-                                                            VerticalTextAlignment="Center" TextColor="White"
-                                                            FontAttributes="Bold" HorizontalOptions="Center" FontSize="Small"/>
-                                                    </Border>
-                                                    <Grid Margin="0,0,30,0" Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="12" VerticalOptions="Center">
-                                                        <Grid Grid.Column="0" ColumnSpacing="8" HorizontalOptions="Center"
-                                                            IsClippedToBounds="True" ColumnDefinitions="5*,auto,4*">
-                                                            <Label Text="{Binding BestSet.Weight, StringFormat='{0:0.##}'}"
-                                                                TextColor="White" HorizontalOptions="Fill"
-                                                                HorizontalTextAlignment="End" FontSize="Small" MinimumWidthRequest="90"/>
-                                                            <Label Text="kg" VerticalTextAlignment="Center" Grid.Column="1"
-                                                                FontSize="Small" TextColor="{DynamicResource Gray400}"/>
-                                                        </Grid>
-                                                        <Label Text="{Binding BestSet.Reps, StringFormat='{0:0.##}'}"
-                                                             Grid.Column="1" TextColor="White" MinimumWidthRequest="90"
-                                                             HorizontalOptions="Center" HorizontalTextAlignment="End" FontSize="Small"/>
-                                                    </Grid>
-                                                </Grid>
-                                            </toolkit:Expander.Header>
-
-                                            <toolkit:Expander.Content>
-                                                <Grid RowDefinitions="Auto,Auto" BackgroundColor="{DynamicResource Gray700}">
-                                                    <Border HorizontalOptions="Center" StrokeShape="RoundRectangle 25"
-                                                        BackgroundColor="{DynamicResource Gray600}" StrokeThickness="0"
-                                                        Padding="4,0" Margin="0,2" Grid.Row="0">
-                                                        <Label Text="{Binding LastSetsDateUtc, Converter={StaticResource DateConverter}}"
-                                                            Margin="4,0" VerticalOptions="Center" VerticalTextAlignment="Center"
-                                                            TextColor="White" HorizontalOptions="Center"
-                                                            FontAttributes="Bold" FontSize="Small"/>
-                                                    </Border>
-                                                    <VerticalStackLayout Grid.Row="1" BindableLayout.ItemsSource="{Binding LastSets}">
-                                                        <BindableLayout.ItemTemplate>
-                                                            <DataTemplate x:DataType="snap:SetSnapshot">
-                                                                <Grid Margin="0,0,30,0" ColumnDefinitions="3*,2*" ColumnSpacing="12" VerticalOptions="Center">
-                                                                    <Grid Grid.Column="0" ColumnSpacing="8" HorizontalOptions="Center"
-                                                                        IsClippedToBounds="True" ColumnDefinitions="5*,auto,4*">
-                                                                        <Label Text="{Binding Weight, StringFormat='{0:0.##}'}"
-                                                                             TextColor="White" HorizontalOptions="Fill"
-                                                                             HorizontalTextAlignment="End" FontSize="Small" MinimumWidthRequest="90"/>
-                                                                        <Label Text="kg" VerticalTextAlignment="Center" Grid.Column="1"
-                                                                            FontSize="Small" TextColor="{DynamicResource Gray400}"/>
-                                                                    </Grid>
-                                                                    <Label Text="{Binding Reps, StringFormat='{0:0.##}'}"
-                                                                        Grid.Column="1" TextColor="White" MinimumWidthRequest="90"
-                                                                        HorizontalOptions="Center" HorizontalTextAlignment="End" FontSize="Small"/>
-                                                                </Grid>
-                                                            </DataTemplate>
-                                                        </BindableLayout.ItemTemplate>
-                                                    </VerticalStackLayout>
-                                                </Grid>
-                                            </toolkit:Expander.Content>
-                                        </toolkit:Expander>
-                                    </Border>
-                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Sets}">
-                                        <BindableLayout.ItemTemplate>
-                                            <DataTemplate x:DataType="snap:SetSnapshot">
-                                                <VerticalStackLayout>
-                                                    <BoxView HeightRequest="1" Color="{DynamicResource Gray600}"/>
-                                                    <Grid Margin="0,0,30,0" Padding="0,10" ColumnDefinitions="3*,2*" ColumnSpacing="12" VerticalOptions="Center">
-                                                        <Grid Grid.Column="0" ColumnSpacing="8" HorizontalOptions="Center"
-                                                            IsClippedToBounds="True" ColumnDefinitions="5*,auto,4*">
-                                                            <Label Text="{Binding Weight, StringFormat='{0:0.##}'}"
-                                                                TextColor="White" HorizontalOptions="Fill"
-                                                                HorizontalTextAlignment="End" FontSize="Small" MinimumWidthRequest="90"/>
-                                                            <Label Text="kg" VerticalTextAlignment="Center" Grid.Column="1"
-                                                                FontSize="Small" TextColor="{DynamicResource Gray400}"/>
-                                                        </Grid>
-                                                        <Label Text="{Binding Reps, StringFormat='{0:0.##}'}"
-                                                            Grid.Column="1" TextColor="White" MinimumWidthRequest="90"
-                                                            HorizontalOptions="Center" HorizontalTextAlignment="End" FontSize="Small"/>
-                                                    </Grid>
-                                                </VerticalStackLayout>
-                                            </DataTemplate>
-                                        </BindableLayout.ItemTemplate>
-                                    </VerticalStackLayout>
-                                </VerticalStackLayout>
-                            </Border>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
-
-                <BoxView HeightRequest="10" Color="Transparent" BackgroundColor="Transparent" Background="Transparent"/>
-            </VerticalStackLayout>
-        </ScrollView>
     </Grid>
 </ContentPage>

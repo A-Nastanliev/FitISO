@@ -7,7 +7,6 @@ using FitISO.Maui.Models;
 using FitISO.Maui.Services;
 using FitISO.Maui.Views;
 using FitISO.Services;
-using FitISO.Sharing.Snapshots;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -20,7 +19,7 @@ namespace FitISO.Maui.ViewModels
 {
     public partial class ActiveWorkoutViewModel : ObservableObject, IRecipient<WorkoutStartedMessage>, IRecipient<DbImportedMessage>,
         IRecipient<ExerciseUpdatedMessage>, IRecipient<RestStopwatchEnabledChangedMessage>, IRecipient<ProgressCardEnabledChangedMessage>,
-        IRecipient<WorkoutLayoutChangedMessage>, IActiveWorkoutProvider
+        IRecipient<WorkoutLayoutChangedMessage>, IActiveWorkoutProvider, IWorkoutDisplay
     {
         [ObservableProperty]
         Workout workout = new();
@@ -42,8 +41,6 @@ namespace FitISO.Maui.ViewModels
         [NotifyPropertyChangedFor(nameof(ShowTopCards))]
         [NotifyPropertyChangedFor(nameof(IsRestStopwatchVisible))]
         [NotifyPropertyChangedFor(nameof(IsRestAreaVisible))]
-        [NotifyPropertyChangedFor(nameof(PartnerRestInline))]
-        [NotifyPropertyChangedFor(nameof(ShowPartnerRestCard))]
         bool restStopwatchEnabled;
 
         [ObservableProperty]
@@ -56,7 +53,6 @@ namespace FitISO.Maui.ViewModels
         [NotifyPropertyChangedFor(nameof(ShowProgressCard))]
         [NotifyPropertyChangedFor(nameof(ShowTopCards))]
         [NotifyPropertyChangedFor(nameof(ShowOwnList))]
-        [NotifyPropertyChangedFor(nameof(ShowPartnerList))]
         bool isInPipMode;
 
         [ObservableProperty]
@@ -64,42 +60,24 @@ namespace FitISO.Maui.ViewModels
         bool hasExtraTopCard;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(ShowOwnList))]
-        [NotifyPropertyChangedFor(nameof(ShowPartnerList))]
-        [NotifyPropertyChangedFor(nameof(IsRestStopwatchVisible))]
-        bool isViewingPartner;
-
-        [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsClassicLayout))]
         [NotifyPropertyChangedFor(nameof(IsRingLayout))]
         [NotifyPropertyChangedFor(nameof(IsCompactBarLayout))]
         [NotifyPropertyChangedFor(nameof(IsSegmentedLayout))]
         WorkoutLayout workoutLayout;
-        WorkoutLayout EffectiveLayout =>
-            IsViewingPartner && partnerSnapshot?.Display is { } d && Enum.IsDefined(typeof(WorkoutLayout), d.Layout)
-                ? (WorkoutLayout)d.Layout
-                : WorkoutLayout;
 
-        bool EffectiveProgressCardEnabled =>
-            IsViewingPartner && partnerSnapshot?.Display is { } d ? d.ProgressCardEnabled : ProgressCardEnabled;
+        public bool IsClassicLayout => WorkoutLayout == WorkoutLayout.Classic;
+        public bool IsRingLayout => WorkoutLayout == WorkoutLayout.Ring;
+        public bool IsCompactBarLayout => WorkoutLayout == WorkoutLayout.CompactBar;
+        public bool IsSegmentedLayout => WorkoutLayout == WorkoutLayout.Segmented;
 
-        bool EffectiveRestStopwatchEnabled =>
-            IsViewingPartner && partnerSnapshot?.Display is { } d ? d.RestStopwatchEnabled : RestStopwatchEnabled;
+        public bool IsRestStopwatchVisible => RestStopwatchEnabled;
+        public bool IsRestAreaVisible => RestStopwatchEnabled;
 
-        public bool IsClassicLayout => EffectiveLayout == WorkoutLayout.Classic;
-        public bool IsRingLayout => EffectiveLayout == WorkoutLayout.Ring;
-        public bool IsCompactBarLayout => EffectiveLayout == WorkoutLayout.CompactBar;
-        public bool IsSegmentedLayout => EffectiveLayout == WorkoutLayout.Segmented;
-
-        public bool IsRestStopwatchVisible => RestStopwatchEnabled && !IsViewingPartner;
-
-        public bool IsRestAreaVisible => EffectiveRestStopwatchEnabled;
-
-        public bool ShowTopCards => (!IsClassicLayout || EffectiveRestStopwatchEnabled || EffectiveProgressCardEnabled || HasExtraTopCard) && !IsInPipMode;
+        public bool ShowTopCards => !IsInPipMode;
         public bool IsNotInPipMode => !IsInPipMode;
-        public bool ShowProgressCard => EffectiveProgressCardEnabled && !IsInPipMode;
-        public bool ShowOwnList => !IsInPipMode && !IsViewingPartner;
-        public bool ShowPartnerList => !IsInPipMode && IsViewingPartner;
+        public bool ShowProgressCard => ProgressCardEnabled && !IsInPipMode;
+        public bool ShowOwnList => !IsInPipMode;
 
         double progress;
         public double Progress
@@ -112,111 +90,11 @@ namespace FitISO.Maui.ViewModels
             }
         }
 
-        WorkoutSnapshot? partnerSnapshot;
-        Func<DateTime, DateTime> partnerToLocal = t => t;
-
-        [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(DisplayDuration))]
-        TimeSpan partnerDuration;
-
-        [ObservableProperty]
-        TimeSpan partnerRestElapsed;
-
-        [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(DisplayProgress))]
-        double partnerProgress;
-
-        [ObservableProperty]
-        string partnerWorkoutName = string.Empty;
-
-        [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(DisplayCompletedSets))]
-        int partnerCompletedSets;
-
-        [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(DisplayTotalSets))]
-        [NotifyPropertyChangedFor(nameof(DisplaySegmentCount))]
-        int partnerTotalSets;
-
-        public int DisplayCompletedSets => IsViewingPartner ? PartnerCompletedSets : CompletedSets;
-        public int DisplayTotalSets => IsViewingPartner ? PartnerTotalSets : TotalSets;
-        public int DisplaySegmentCount => Math.Max(1, DisplayTotalSets);
-
-        public bool PartnerRestActive => partnerSnapshot?.Rest.StartTimeUtc is not null;
-        bool PartnerRestPaused => PartnerRestActive && partnerSnapshot!.Rest.IsStopped;
-
-        public TimeSpan DisplayDuration => IsViewingPartner ? PartnerDuration : Duration;
-        public double DisplayProgress => IsViewingPartner ? PartnerProgress : Progress;
-
-        public bool ShowPartnerRestCard => IsViewingPartner && PartnerRestActive && IsClassicLayout && EffectiveRestStopwatchEnabled;
-        public bool PartnerRestInline => IsViewingPartner && !IsClassicLayout && EffectiveRestStopwatchEnabled;
-        public bool ShowPartnerRunningRest => IsViewingPartner && PartnerRestActive && !PartnerRestPaused;
-        public bool ShowPartnerPaused => IsViewingPartner && PartnerRestPaused;
-
-        public void SetPartner(WorkoutSnapshot? snapshot, Func<DateTime, DateTime> toLocal)
-        {
-            partnerSnapshot = snapshot;
-            partnerToLocal = toLocal;
-
-            PartnerWorkoutName = snapshot?.Name ?? string.Empty;
-
-            int total = snapshot?.Exercises.Sum(e => e.Sets.Count) ?? 0;
-            int done = snapshot?.Exercises.Sum(e => e.Sets.Count(s => s.IsComplete)) ?? 0;
-            PartnerTotalSets = total;
-            PartnerCompletedSets = done;
-            PartnerProgress = total == 0 ? 0 : (double)done / total;
-
-            RefreshPartnerTimes();
-            RaiseDisplayChanged();
-        }
-
-        void RefreshPartnerTimes()
-        {
-            var p = partnerSnapshot;
-            if (p is null)
-            {
-                PartnerDuration = default;
-                PartnerRestElapsed = default;
-                return;
-            }
-
-            var now = DateTime.UtcNow;
-
-            if (p.StartTimeUtc is DateTime start)
-                PartnerDuration = p.EndTimeUtc is DateTime end
-                    ? end - start
-                    : now - partnerToLocal(start);
-
-            if (p.Rest.StartTimeUtc is DateTime rest)
-                PartnerRestElapsed = now - partnerToLocal(rest);
-        }
-
-        void RaiseDisplayChanged()
-        {
-            OnPropertyChanged(nameof(DisplayDuration));
-            OnPropertyChanged(nameof(DisplayProgress));
-            OnPropertyChanged(nameof(IsClassicLayout));
-            OnPropertyChanged(nameof(IsRingLayout));
-            OnPropertyChanged(nameof(IsCompactBarLayout));
-            OnPropertyChanged(nameof(ShowProgressCard));
-            OnPropertyChanged(nameof(ShowTopCards));
-            OnPropertyChanged(nameof(IsRestAreaVisible));
-            OnPropertyChanged(nameof(PartnerRestInline));
-            OnPropertyChanged(nameof(PartnerRestActive));
-            OnPropertyChanged(nameof(ShowPartnerRestCard));
-            OnPropertyChanged(nameof(ShowPartnerRunningRest));
-            OnPropertyChanged(nameof(ShowPartnerPaused));
-            OnPropertyChanged(nameof(IsSegmentedLayout));
-            OnPropertyChanged(nameof(DisplayCompletedSets));
-            OnPropertyChanged(nameof(DisplayTotalSets));
-            OnPropertyChanged(nameof(DisplaySegmentCount));
-        }
-
-        partial void OnIsViewingPartnerChanged(bool value)
-        {
-            ActiveWorkoutState.Instance.IsViewingPartner = value;
-            RaiseDisplayChanged();
-        }
+        public int DisplayCompletedSets => CompletedSets;
+        public int DisplayTotalSets => TotalSets;
+        public int DisplaySegmentCount => Math.Max(1, TotalSets);
+        public TimeSpan DisplayDuration => Duration;
+        public double DisplayProgress => Progress;
 
         public event EventHandler? StateChanged;
 
@@ -226,6 +104,12 @@ namespace FitISO.Maui.ViewModels
 
         static readonly TimeSpan NameDebounceDelay = TimeSpan.FromSeconds(1.2);
         CancellationTokenSource? _nameDebounceCts;
+
+        public bool PartnerRestInline => false;
+        public bool ShowPartnerRestCard => false;
+        public bool ShowPartnerRunningRest => false;
+        public bool ShowPartnerPaused => false;
+        public TimeSpan PartnerRestElapsed => default;
 
         readonly IServiceProvider serviceProvider;
 
@@ -396,8 +280,6 @@ namespace FitISO.Maui.ViewModels
 
                 Duration = DateTime.UtcNow - start;
             }
-
-            RefreshPartnerTimes();
         }
 
         public void EnsureTimerRunning()

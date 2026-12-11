@@ -4,7 +4,6 @@
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              xmlns:progressBar="clr-namespace:Syncfusion.Maui.Toolkit.ProgressBar;assembly=Syncfusion.Maui.Toolkit"
              x:Class="FitISO.Maui.Views.WorkoutSegmentedView"
-             x:DataType="vm:ActiveWorkoutViewModel"
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
              IsVisible="{Binding IsSegmentedLayout}">
 

@@ -4,8 +4,9 @@
              xmlns:mhr="http://mhrastegari.com/progressring"
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              x:Class="FitISO.Maui.Views.WorkoutRingView"
-             x:DataType="vm:ActiveWorkoutViewModel"
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
+             xmlns:m="clr-namespace:FitISO.Maui.Models"
+             x:DataType="m:IWorkoutDisplay"
              IsVisible="{Binding IsRingLayout}">
 
     <Grid ColumnDefinitions="*,Auto,*">

@@ -12,6 +12,7 @@ namespace FitISO.Maui
             Routing.RegisterRoute(nameof(WorkoutFormPage), typeof(WorkoutFormPage));
             Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));
             Routing.RegisterRoute(nameof(ExercisesPage), typeof(ExercisesPage));
+            Routing.RegisterRoute(nameof(PartnerWorkoutPage), typeof(PartnerWorkoutPage));
 
             if (PendingRoute is { } route)
             {

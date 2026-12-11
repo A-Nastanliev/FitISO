@@ -4,6 +4,7 @@ using FitISO.Maui.Services;
 using FitISO.Sharing.Session;
 using FitISO.Sharing.Snapshots;
 using FitISO.Sharing.Transport;
+using FitISO.Maui.Views;
 
 namespace FitISO.Maui.ViewModels
 {
@@ -14,20 +15,18 @@ namespace FitISO.Maui.ViewModels
         readonly WorkoutSnapshotPublisher _publisher;
         string? _endedName;
         bool _partnerEnded;
+        bool _pairingPromptOpen;
+        bool _navigating;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsOff), nameof(IsSearching), nameof(IsReconnecting),
-            nameof(IsConnected), nameof(IsConnectionLost), nameof(IsPartnerEnded),
-            nameof(IsCardVisible), nameof(ShowToggle))]
+            nameof(IsConnected), nameof(IsConnectionLost), nameof(IsPartnerEnded), nameof(IsCardVisible),
+            nameof(TileGlyph), nameof(TileText), nameof(TileSubText), nameof(IsTileActive), nameof(CanDisconnect))]
         TrainTogetherStatus status = TrainTogetherStatus.Off;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(HasPartnerName))]
+        [NotifyPropertyChangedFor(nameof(HasPartnerName), nameof(TileText))]
         string? partnerName;
-
-        [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(ViewingMe))]
-        bool viewingPartner;
 
         public bool HasPartnerName => !string.IsNullOrEmpty(PartnerName);
 
@@ -42,13 +41,52 @@ namespace FitISO.Maui.ViewModels
         public bool IsPartnerEnded => Status == TrainTogetherStatus.PartnerEnded;
         public bool IsCardVisible => Status != TrainTogetherStatus.Off;
 
-        public bool ShowToggle => IsConnected || IsPartnerEnded;
-
-        public bool ViewingMe => !ViewingPartner;
-
         public WorkoutSnapshot? PartnerSnapshot => _coordinator.PartnerSnapshot;
 
         public DateTime PartnerTimeToLocal(DateTime partnerUtc) => _coordinator.PartnerTimeToLocal(partnerUtc);
+
+        public string TileGlyph => Status switch
+        {
+            TrainTogetherStatus.Off => "\uE7FE",
+            TrainTogetherStatus.Searching => "\uE1A3",
+            TrainTogetherStatus.Reconnecting => "\uE5D5",
+            TrainTogetherStatus.Connected => "\uE7FD",
+            TrainTogetherStatus.ConnectionLost => "\uE000",
+            TrainTogetherStatus.PartnerEnded => "\uE5CD",
+            _ => "\uE7FE"
+        };
+
+        public string TileText => Status switch
+        {
+            TrainTogetherStatus.Off => "Train together",
+            TrainTogetherStatus.Searching => "Searching…",
+            TrainTogetherStatus.Reconnecting => "Reconnecting…",
+            TrainTogetherStatus.Connected => PartnerName ?? "Partner",
+            TrainTogetherStatus.ConnectionLost => "Connection lost",
+            TrainTogetherStatus.PartnerEnded => "Partner finished",
+            _ => "Train together"
+        };
+
+        public string? TileSubText => Status switch
+        {
+            TrainTogetherStatus.Connected => "Tap to view",
+            TrainTogetherStatus.Searching => "Tap to cancel",
+            TrainTogetherStatus.Reconnecting => "Hold 3s to leave",
+            TrainTogetherStatus.ConnectionLost => "Tap to retry",
+            TrainTogetherStatus.PartnerEnded => "Tap to dismiss",
+            _ => null
+        };
+
+        public bool IsTileActive =>
+            Status is TrainTogetherStatus.Searching
+                   or TrainTogetherStatus.Reconnecting
+                   or TrainTogetherStatus.Connected;
+
+        public bool CanDisconnect =>
+            Status is TrainTogetherStatus.Searching
+                   or TrainTogetherStatus.Connected
+                   or TrainTogetherStatus.Reconnecting
+                   or TrainTogetherStatus.ConnectionLost;
 
         public TrainTogetherViewModel(IPairingTransport transport, PartnerSessionCoordinator coordinator, WorkoutSnapshotPublisher publisher)
         {
@@ -60,6 +98,47 @@ namespace FitISO.Maui.ViewModels
             _transport.PairingRequested += OnPairingRequested;
             _coordinator.PartnerUpdated += OnPartnerUpdated;
             _publisher.SessionEnded += OnOwnSessionEnded;
+        }
+
+        [RelayCommand]
+        async Task TileTapped()
+        {
+            switch (Status)
+            {
+                case TrainTogetherStatus.Off:
+                    await Start();
+                    break;
+
+                case TrainTogetherStatus.Connected:
+                    await OpenPartnerPageAsync();
+                    break;
+
+                case TrainTogetherStatus.ConnectionLost:
+                    await Reconnect();
+                    break;
+
+                case TrainTogetherStatus.Searching:
+                case TrainTogetherStatus.PartnerEnded:
+                    await StopSessionAsync();
+                    break;
+
+                case TrainTogetherStatus.Reconnecting:
+                    break;
+            }
+        }
+
+        async Task OpenPartnerPageAsync()
+        {
+            if (_navigating) return;
+            _navigating = true;
+            try
+            {
+                await Shell.Current.GoToAsync(nameof(PartnerWorkoutPage));
+            }
+            finally
+            {
+                _navigating = false;
+            }
         }
 
         [RelayCommand]
@@ -96,28 +175,34 @@ namespace FitISO.Maui.ViewModels
         {
             _partnerEnded = false;
             _endedName = null;
-            ViewingPartner = false;
 
-            await _transport.StopAsync();
-            _coordinator.ResetPartner();
-            Refresh();
+            try
+            {
+                await _transport.StopAsync();
+            }
+            catch
+            {
+            }
+            finally
+            {
+                _coordinator.ResetPartner();
+                Refresh();
+            }
         }
 
         [RelayCommand]
         async Task Reconnect()
         {
-            await _transport.ReconnectAsync();
+            try
+            {
+                await _transport.ReconnectAsync();
+            }
+            catch (Exception ex)
+            {
+                await ShowAlertAsync("Train together", "Couldn't reconnect.\n\n" + ex.Message);
+            }
+
             Refresh();
-        }
-
-        [RelayCommand]
-        void ShowMe() => ViewingPartner = false;
-
-        [RelayCommand]
-        void ShowPartner()
-        {
-            if (ShowToggle)
-                ViewingPartner = true;
         }
 
         static async Task<bool> EnsurePermissionAsync()
@@ -149,17 +234,53 @@ namespace FitISO.Maui.ViewModels
             MainThread.BeginInvokeOnMainThread(Refresh);
 
         void OnPairingRequested(object? sender, PairingRequest request) =>
-            MainThread.BeginInvokeOnMainThread(async () =>
+            MainThread.BeginInvokeOnMainThread(async () => await HandlePairingRequestAsync(request));
+
+        async Task HandlePairingRequestAsync(PairingRequest request)
+        {
+            if (_pairingPromptOpen)
             {
-                bool accept = await Shell.Current.DisplayAlertAsync(
+                try { request.Reject(); } catch { }
+                return;
+            }
+
+            _pairingPromptOpen = true;
+            bool accept;
+            try
+            {
+                accept = await Shell.Current.DisplayAlertAsync(
                     "Train together",
                     $"Pair with {request.PartnerName}?\n\nCode: {request.Code}\n\n" +
                     "Only accept if the same code is shown on their phone.",
                     "Pair", "Cancel");
+            }
+            catch
+            {
+                accept = false;
+            }
+            finally
+            {
+                _pairingPromptOpen = false;
+            }
 
-                if (accept) request.Accept();
-                else request.Reject();
-            });
+            if (accept)
+            {
+                try
+                {
+                    request.Accept();
+                    return;
+                }
+                catch
+                {
+                }
+            }
+            else
+            {
+                try { request.Reject(); } catch { }
+            }
+
+            await StopSessionAsync();
+        }
 
         void OnPartnerUpdated(object? sender, EventArgs e) =>
             MainThread.BeginInvokeOnMainThread(async () =>
@@ -189,6 +310,7 @@ namespace FitISO.Maui.ViewModels
             {
                 PartnerName = _endedName;
                 Status = TrainTogetherStatus.PartnerEnded;
+                OnPropertyChanged(nameof(PartnerSnapshot));
                 return;
             }
 
@@ -204,9 +326,6 @@ namespace FitISO.Maui.ViewModels
                     ? TrainTogetherStatus.ConnectionLost
                     : TrainTogetherStatus.Off
             };
-
-            if (!ShowToggle)
-                ViewingPartner = false;
 
             OnPropertyChanged(nameof(PartnerSnapshot));
         }

@@ -4,7 +4,8 @@
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
              x:Class="FitISO.Maui.Views.WorkoutCompactBarView"
-             x:DataType="vm:ActiveWorkoutViewModel"
+             xmlns:m="clr-namespace:FitISO.Maui.Models"
+             x:DataType="m:IWorkoutDisplay"
              IsVisible="{Binding IsCompactBarLayout}">
 
     <Border x:Name="Bar" StrokeThickness="0" StrokeShape="RoundRectangle 30"

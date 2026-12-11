@@ -17,9 +17,9 @@ public partial class ActiveWorkoutPage : ContentPage
         viewModel = activeWorkoutViewModel;
 
         voiceLogging = voiceLoggingViewModel;
-        VoiceLoggingButton.BindingContext = voiceLogging;
+        VoiceTile.BindingContext = voiceLogging;
 
-        StopwatchCard.BindingContext = restStopwatchViewModel;
+        Classic.SetRestStopwatch(restStopwatchViewModel);
         PipRest.BindingContext = restStopwatchViewModel;
         WorkoutRing.SetRestStopwatch(restStopwatchViewModel);
         CompactBar.SetRestStopwatch(restStopwatchViewModel);
@@ -27,10 +27,7 @@ public partial class ActiveWorkoutPage : ContentPage
 
         trainTogether = IPlatformApplication.Current?.Services.GetService<TrainTogetherViewModel>();
         if (trainTogether is not null)
-        {
-            TrainTogetherCard.BindingContext = trainTogether;
-            PartnerList.BindingContext = trainTogether;
-        }
+            PairTile.BindingContext = trainTogether;
     }
 
     protected override void OnAppearing()
@@ -42,7 +39,7 @@ public partial class ActiveWorkoutPage : ContentPage
         if (trainTogether is not null)
         {
             trainTogether.PropertyChanged += OnTrainTogetherPropertyChanged;
-            ApplyTrainTogether();
+            viewModel.HasExtraTopCard = trainTogether.IsCardVisible;
         }
     }
 
@@ -57,22 +54,9 @@ public partial class ActiveWorkoutPage : ContentPage
             trainTogether.PropertyChanged -= OnTrainTogetherPropertyChanged;
     }
 
-    void OnTrainTogetherPropertyChanged(object? sender, PropertyChangedEventArgs e) => ApplyTrainTogether();
-
-    void ApplyTrainTogether()
+    void OnTrainTogetherPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (trainTogether is null) return;
-
-        TrainTogetherButton.IsVisible = trainTogether.IsOff;
-        TrainTogetherCard.IsVisible = trainTogether.IsCardVisible;
-        viewModel.HasExtraTopCard = trainTogether.IsCardVisible;
-        viewModel.SetPartner(trainTogether.PartnerSnapshot, trainTogether.PartnerTimeToLocal);
-        viewModel.IsViewingPartner = trainTogether.ViewingPartner;
-    }
-
-    async void OnTrainTogetherClicked(object? sender, EventArgs e)
-    {
-        if (trainTogether is not null)
-            await trainTogether.StartCommand.ExecuteAsync(null);
+        if (e.PropertyName is nameof(TrainTogetherViewModel.IsCardVisible) or nameof(TrainTogetherViewModel.Status))
+            viewModel.HasExtraTopCard = trainTogether!.IsCardVisible;
     }
 }

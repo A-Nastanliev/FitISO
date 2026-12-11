@@ -104,6 +104,8 @@ namespace FitISO.Maui
             builder.Services.AddSingleton<PartnerSessionCoordinator>();
             builder.Services.AddSingleton<WorkoutSnapshotPublisher>();
             builder.Services.AddSingleton<TrainTogetherViewModel>();
+            builder.Services.AddTransient<PartnerWorkoutPage>();
+            builder.Services.AddSingleton<PartnerWorkoutViewModel>();
 #endif
 
 #if DEBUG

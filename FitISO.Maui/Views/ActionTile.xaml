@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:FitISO.Maui.Views"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="FitISO.Maui.Views.ActionTile"
+             x:Name="Root">
+
+    <Border x:Name="TileBorder" HeightRequest="56" StrokeThickness="0"
+            BackgroundColor="{DynamicResource Gray800}"
+            BindingContext="{x:Reference Root}" x:DataType="views:ActionTile">
+        <Border.StrokeShape>
+            <RoundRectangle x:Name="TileShape" CornerRadius="28" />
+        </Border.StrokeShape>
+        <Border.Behaviors>
+            <toolkit:TouchBehavior
+                BindingContext="{x:Reference Root}"
+                Command="{Binding Command}"
+                CommandParameter="{Binding CommandParameter}"
+                LongPressCommand="{Binding LongPressCommand}"
+                LongPressCommandParameter="{Binding LongPressCommandParameter}"
+                LongPressDuration="{Binding LongPressDuration}"
+                DefaultAnimationDuration="150"
+                PressedOpacity="0.7"
+                PressedScale="0.96" />
+        </Border.Behaviors>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Padding="8,0,12,0">
+            <Border x:Name="Disc" WidthRequest="40" HeightRequest="40"
+                    StrokeThickness="0" VerticalOptions="Center"
+                    BackgroundColor="{DynamicResource Gray600}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+                <Label x:Name="Icon" Text="{Binding Glyph}" FontFamily="MaterialRound" FontSize="22"
+                       TextColor="{DynamicResource White}"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <Label x:Name="TitleLabel" Text="{Binding Text}" FontSize="Small" FontAttributes="Bold"
+                       TextColor="{DynamicResource White}" LineBreakMode="TailTruncation" />
+                <Label x:Name="SubLabel" Text="{Binding SubText}" FontSize="Micro"
+                       TextColor="{DynamicResource Gray400}" IsVisible="False"
+                       LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

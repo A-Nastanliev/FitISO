@@ -203,9 +203,8 @@
                                                     <Setter Property="IsVisible" Value="False" />
                                                 </DataTrigger>
                                             </VerticalStackLayout.Triggers>
-                                            <Border WidthRequest="24" HeightRequest="7" HorizontalOptions="Start"
-                                                StrokeThickness="0" StrokeShape="RoundRectangle 2"
-                                                BackgroundColor="{DynamicResource Gray300}" />
+                                            <Border WidthRequest="72" HeightRequest="12" StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 6" BackgroundColor="{DynamicResource Gray300}" />
                                             <Border WidthRequest="72" HeightRequest="12" StrokeThickness="0"
                                                 StrokeShape="RoundRectangle 6" BackgroundColor="{DynamicResource Gray500}" />
                                             <Border WidthRequest="72" HeightRequest="12" StrokeThickness="0"
