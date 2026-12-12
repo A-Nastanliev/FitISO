@@ -83,8 +83,7 @@ namespace FitISO.Maui.ViewModels
                    or TrainTogetherStatus.Connected;
 
         public bool CanDisconnect =>
-            Status is TrainTogetherStatus.Searching
-                   or TrainTogetherStatus.Connected
+            Status is TrainTogetherStatus.Connected
                    or TrainTogetherStatus.Reconnecting
                    or TrainTogetherStatus.ConnectionLost;
 

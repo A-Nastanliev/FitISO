@@ -85,7 +85,7 @@
                               Command="{Binding TileTappedCommand}"
                               LongPressCommand="{Binding StopCommand}"
                               LongPressEnabled="{Binding CanDisconnect}"
-                              LongPressDuration="3000"/>
+                              LongPressDuration="1500"/>
 
                         <views:ActionTile Grid.Row="1" Grid.Column="1" Glyph="&#xEAF8;" Text="Finish"
                                           Command="{Binding FinishWorkoutCommand}"/>
