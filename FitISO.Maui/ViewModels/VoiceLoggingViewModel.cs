@@ -21,13 +21,10 @@ namespace FitISO.Maui.ViewModels
         WorkoutExercise? lastExercise;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(IsAvailable))]
         bool isEnabled;
 
         [ObservableProperty]
         bool isListening;
-
-        public bool IsAvailable => IsEnabled && !ActiveWorkoutState.Instance.IsViewingPartner;
 
         public VoiceLoggingViewModel(VoiceLoggingSettingsService voiceLoggingSettingsService,
             VoiceRecognitionService voiceRecognitionService, IActiveWorkoutProvider activeWorkout)
@@ -45,15 +42,8 @@ namespace FitISO.Maui.ViewModels
 
         void ActiveWorkoutState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName is not (nameof(ActiveWorkoutState.IsInPipMode) or nameof(ActiveWorkoutState.IsViewingPartner)))
-                return;
-
-            var state = ActiveWorkoutState.Instance;
-
-            if (state.IsInPipMode || state.IsViewingPartner)
+            if (e.PropertyName == nameof(ActiveWorkoutState.IsInPipMode) && ActiveWorkoutState.Instance.IsInPipMode)
                 Cancel();
-
-            OnPropertyChanged(nameof(IsAvailable));
         }
 
         public void Cancel() => voiceCts?.Cancel();

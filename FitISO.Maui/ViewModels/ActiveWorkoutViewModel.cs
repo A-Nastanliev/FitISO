@@ -38,25 +38,20 @@ namespace FitISO.Maui.ViewModels
         int totalSets;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(ShowTopCards))]
         [NotifyPropertyChangedFor(nameof(IsRestStopwatchVisible))]
         [NotifyPropertyChangedFor(nameof(IsRestAreaVisible))]
         bool restStopwatchEnabled;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(ShowTopCards))]
         [NotifyPropertyChangedFor(nameof(ShowProgressCard))]
         bool progressCardEnabled;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsNotInPipMode))]
         [NotifyPropertyChangedFor(nameof(ShowProgressCard))]
-        [NotifyPropertyChangedFor(nameof(ShowTopCards))]
-        [NotifyPropertyChangedFor(nameof(ShowOwnList))]
         bool isInPipMode;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(ShowTopCards))]
         bool hasExtraTopCard;
 
         [ObservableProperty]
@@ -74,10 +69,8 @@ namespace FitISO.Maui.ViewModels
         public bool IsRestStopwatchVisible => RestStopwatchEnabled;
         public bool IsRestAreaVisible => RestStopwatchEnabled;
 
-        public bool ShowTopCards => !IsInPipMode;
         public bool IsNotInPipMode => !IsInPipMode;
         public bool ShowProgressCard => ProgressCardEnabled && !IsInPipMode;
-        public bool ShowOwnList => !IsInPipMode;
 
         double progress;
         public double Progress

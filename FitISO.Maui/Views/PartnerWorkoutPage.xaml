@@ -9,24 +9,22 @@
              xmlns:snap="clr-namespace:FitISO.Sharing.Snapshots;assembly=FitISO.Sharing"
              x:DataType="vm:PartnerWorkoutViewModel"
              Title="{Binding PartnerWorkoutName}"
-             Shell.TabBarIsVisible="False"
-             Shell.NavBarIsVisible="{Binding IsNotInPipMode}">
+             Shell.TabBarIsVisible="False">
 
     <Grid SafeAreaEdges="None">
-        <VerticalStackLayout x:Name="TopCards" Margin="8,16,8,0" Spacing="12" VerticalOptions="Start" ZIndex="1" SafeAreaEdges="None"
-                IsVisible="{Binding ShowTopCards}">
+        <VerticalStackLayout x:Name="TopCards" Margin="8,16,8,0" Spacing="12" VerticalOptions="Start" ZIndex="1" SafeAreaEdges="None">
             <views:WorkoutRingView x:Name="WorkoutRing"/>
             <views:WorkoutCompactBarView x:Name="CompactBar"/>
             <views:WorkoutSegmentedView x:Name="Segmented"/>
             <views:WorkoutClassicView x:Name="Classic"/>
         </VerticalStackLayout>
 
-        <ScrollView IsVisible="{Binding ShowPartnerList}" VerticalScrollBarVisibility="Never">
+        <ScrollView VerticalScrollBarVisibility="Never">
             <VerticalStackLayout>
                 <BoxView Color="Transparent" BackgroundColor="Transparent" Background="Transparent">
                     <BoxView.HeightRequest>
                         <MultiBinding Converter="{StaticResource VisibilityAwareHeightConverter}" ConverterParameter="32">
-                            <Binding Path="ShowTopCards"/>
+                            <Binding Path="IsVisible" Source="{x:Reference TopCards}"/>
                             <Binding Path="Height" Source="{x:Reference TopCards}"/>
                         </MultiBinding>
                     </BoxView.HeightRequest>

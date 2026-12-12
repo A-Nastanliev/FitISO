@@ -4,6 +4,7 @@ using Android.Content.PM;
 using Android.Content.Res;
 using Android.Graphics.Drawables;
 using Android.OS;
+using Android.Views;
 using AndroidX.Core.Content;
 using FitISO.Maui.Platforms.Android;
 using FitISO.Maui.Services;
@@ -29,7 +30,7 @@ namespace FitISO.Maui
         const int RequestCodeNotifications = 4002;
 
         RestPipActionReceiver? pipReceiver;
-        RestStopwatchViewModel? restTimer;
+        RestStopwatchViewModel? restStopwatch;
 
         protected override void AttachBaseContext(Context @base)
         {
@@ -47,7 +48,7 @@ namespace FitISO.Maui
             base.OnCreate(savedInstanceState);
             HandleWidgetIntent(Intent);
 
-            restTimer = IPlatformApplication.Current?.Services.GetService<RestStopwatchViewModel>();
+            restStopwatch = IPlatformApplication.Current?.Services.GetService<RestStopwatchViewModel>();
 
             if (OperatingSystem.IsAndroidVersionAtLeast(26))
             {
@@ -58,8 +59,8 @@ namespace FitISO.Maui
                 ContextCompat.RegisterReceiver(this, pipReceiver, filter, ContextCompat.ReceiverNotExported);
             }
 
-            if (restTimer is not null)
-                restTimer.PropertyChanged += RestTimer_PropertyChanged;
+            if (restStopwatch is not null)
+                restStopwatch.PropertyChanged += RestStopwatch_PropertyChanged;
 
             ActiveWorkoutState.Instance.PropertyChanged += ActiveWorkoutState_PropertyChanged;
             if (ActiveWorkoutState.Instance.HasActiveWorkout)
@@ -70,8 +71,8 @@ namespace FitISO.Maui
         {
             ActiveWorkoutState.Instance.PropertyChanged -= ActiveWorkoutState_PropertyChanged;
 
-            if (restTimer is not null)
-                restTimer.PropertyChanged -= RestTimer_PropertyChanged;
+            if (restStopwatch is not null)
+                restStopwatch.PropertyChanged -= RestStopwatch_PropertyChanged;
 
             if (pipReceiver is not null)
                 UnregisterReceiver(pipReceiver);
@@ -134,8 +135,7 @@ namespace FitISO.Maui
 
             if (!OperatingSystem.IsAndroidVersionAtLeast(26)) return;
             if (!ActiveWorkoutState.Instance.IsActiveWorkoutPageVisible) return;
-            if (ActiveWorkoutState.Instance.IsViewingPartner) return;
-            if (restTimer?.StartTime is null) return;
+            if (restStopwatch?.StartTime is null) return;
 
             EnterPictureInPictureMode(BuildPipParams());
         }
@@ -146,7 +146,7 @@ namespace FitISO.Maui
             ActiveWorkoutState.Instance.IsInPipMode = isInPictureInPictureMode;
         }
 
-        void RestTimer_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        void RestStopwatch_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (!OperatingSystem.IsAndroidVersionAtLeast(26) || !IsInPictureInPictureMode) return;
 
@@ -161,7 +161,7 @@ namespace FitISO.Maui
 
             var actions = new List<RemoteAction>();
 
-            if (restTimer?.IsStopped == true)
+            if (restStopwatch?.IsStopped == true)
             {
                 actions.Add(BuildAction(Resource.Drawable.ic_pip_resume, "Resume", ActionPipToggleRest, RequestCodeToggle));
                 actions.Add(BuildAction(Resource.Drawable.ic_pip_reset, "Reset", ActionPipResetRest, RequestCodeReset));
@@ -186,14 +186,14 @@ namespace FitISO.Maui
 
         void OnPipToggleRequested()
         {
-            if (restTimer is null) return;
+            if (restStopwatch is null) return;
 
-            if (restTimer.IsStopped)
-                restTimer.ResumeCommand.Execute(null);
+            if (restStopwatch.IsStopped)
+                restStopwatch.ResumeCommand.Execute(null);
             else
-                restTimer.StopCommand.Execute(null);
+                restStopwatch.StopCommand.Execute(null);
         }
 
-        void OnPipResetRequested() => restTimer?.RestartCommand.Execute(null);
+        void OnPipResetRequested() => restStopwatch?.RestartCommand.Execute(null);
     }
 }

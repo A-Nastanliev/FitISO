@@ -17,11 +17,6 @@ namespace FitISO.Maui.ViewModels
         WorkoutSnapshot? partnerSnapshot;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(IsNotInPipMode), nameof(ShowTopCards),
-            nameof(ShowProgressCard), nameof(ShowPartnerList))]
-        bool isInPipMode;
-
-        [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(DisplayDuration))]
         TimeSpan partnerDuration;
 
@@ -63,11 +58,7 @@ namespace FitISO.Maui.ViewModels
 
         public bool IsRestStopwatchVisible => false;
         public bool IsRestAreaVisible => EffectiveRestStopwatchEnabled;
-
-        public bool IsNotInPipMode => !IsInPipMode;
-        public bool ShowTopCards => !IsInPipMode;
-        public bool ShowProgressCard => EffectiveProgressCardEnabled && !IsInPipMode;
-        public bool ShowPartnerList => !IsInPipMode;
+        public bool ShowProgressCard => EffectiveProgressCardEnabled;
 
         public int DisplayCompletedSets => PartnerCompletedSets;
         public int DisplayTotalSets => PartnerTotalSets;
@@ -93,8 +84,6 @@ namespace FitISO.Maui.ViewModels
         {
             Deactivate();
 
-            ActiveWorkoutState.Instance.PropertyChanged += OnActiveWorkoutStateChanged;
-            IsInPipMode = ActiveWorkoutState.Instance.IsInPipMode;
             ActiveWorkoutState.Instance.IsViewingPartner = true;
 
             coordinator.PartnerUpdated += OnPartnerUpdated;
@@ -116,7 +105,6 @@ namespace FitISO.Maui.ViewModels
             }
 
             coordinator.PartnerUpdated -= OnPartnerUpdated;
-            ActiveWorkoutState.Instance.PropertyChanged -= OnActiveWorkoutStateChanged;
             ActiveWorkoutState.Instance.IsViewingPartner = false;
         }
 
@@ -124,12 +112,6 @@ namespace FitISO.Maui.ViewModels
 
         void OnPartnerUpdated(object? sender, EventArgs e) =>
             MainThread.BeginInvokeOnMainThread(() => ApplySnapshot(coordinator.PartnerSnapshot));
-
-        void OnActiveWorkoutStateChanged(object? sender, PropertyChangedEventArgs e)
-        {
-            if (e.PropertyName == nameof(ActiveWorkoutState.IsInPipMode))
-                IsInPipMode = ActiveWorkoutState.Instance.IsInPipMode;
-        }
 
         void ApplySnapshot(WorkoutSnapshot? snapshot)
         {
