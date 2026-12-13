@@ -9,6 +9,13 @@
     FlyoutBackgroundColor="{DynamicResource Gray950}"
     FlyoutBehavior="Flyout">
 
+    <Shell.FlyoutHeader>
+        <Label Text="FitISO"
+           Padding="28,28,28,16"
+           FontSize="Title"
+           TextColor="{DynamicResource White}"/>
+    </Shell.FlyoutHeader>
+
     <TabBar Route="main" >
         <Tab Title="Workouts" Route="workouts"
              Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe85d;'}">

@@ -9,6 +9,10 @@ namespace FitISO.Maui
         public AppShell()
         {
             InitializeComponent();
+#if ANDROID
+            FlyoutBackgroundColor = Colors.Transparent;
+#endif
+
             Routing.RegisterRoute(nameof(WorkoutFormPage), typeof(WorkoutFormPage));
             Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));
             Routing.RegisterRoute(nameof(ExercisesPage), typeof(ExercisesPage));
