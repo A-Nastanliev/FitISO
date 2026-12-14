@@ -6,10 +6,11 @@ using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
 using FitISO.Maui.Services;
 using Microsoft.Data.Sqlite;
+using System.ComponentModel;
 
 namespace FitISO.Maui.ViewModels
 {
-    public partial class BackupSettingsViewModel : ObservableObject, IRecipient<AutoBackupCompletedMessage>
+    public partial class BackupSettingsViewModel : ObservableObject
     {
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsNotBusy))]
@@ -17,11 +18,7 @@ namespace FitISO.Maui.ViewModels
 
         public bool IsNotBusy => !IsBusy;
 
-        [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(HasLastBackup))]
-        DateTime? lastBackupUtc;
-
-        public bool HasLastBackup => LastBackupUtc is not null;
+        public DateTime? LastBackupUtc => autoBackupService.LastBackupUtc;
 
         [ObservableProperty]
         bool autoSaveEnabled;
@@ -31,14 +28,16 @@ namespace FitISO.Maui.ViewModels
         public BackupSettingsViewModel(AutoBackupService autoBackupService)
         {
             this.autoBackupService = autoBackupService;
+            this.autoBackupService.PropertyChanged += AutoBackupService_PropertyChanged;
 
-            WeakReferenceMessenger.Default.RegisterAll(this);
-
-            lastBackupUtc = autoBackupService.LastBackupUtc;
             AutoSaveEnabled = autoBackupService.AutoSaveEnabled;
         }
 
-        public void Receive(AutoBackupCompletedMessage message) => LastBackupUtc = message.Value;
+        void AutoBackupService_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName is nameof(AutoBackupService.LastBackupUtc))
+                OnPropertyChanged(e.PropertyName);
+        }
 
         partial void OnAutoSaveEnabledChanged(bool value) => autoBackupService.AutoSaveEnabled = value;
 
@@ -68,8 +67,7 @@ namespace FitISO.Maui.ViewModels
 
                 if (result.IsSuccessful)
                 {
-                    LastBackupUtc = DateTime.UtcNow;
-                    autoBackupService.LastBackupUtc = LastBackupUtc;
+                    autoBackupService.LastBackupUtc = DateTime.UtcNow;
 
                     _ = Toast.Make("Database exported").Show();
                 }
@@ -138,8 +136,7 @@ namespace FitISO.Maui.ViewModels
                     await sourceStream.CopyToAsync(destinationStream);
                 }
 
-                LastBackupUtc = null;
-                autoBackupService.LastBackupUtc = LastBackupUtc;
+                autoBackupService.LastBackupUtc = null;
 
                 _ = Toast.Make($"Database imported").Show();
                 WeakReferenceMessenger.Default.Send(new DbImportedMessage());

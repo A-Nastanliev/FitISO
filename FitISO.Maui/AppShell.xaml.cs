@@ -1,4 +1,5 @@
-﻿using FitISO.Maui.Views;
+﻿using FitISO.Maui.ViewModels;
+using FitISO.Maui.Views;
 
 namespace FitISO.Maui
 {
@@ -6,12 +7,14 @@ namespace FitISO.Maui
     {
         public static string? PendingRoute { get; set; }
 
-        public AppShell()
+        public AppShell(BackupSettingsViewModel backup)
         {
             InitializeComponent();
 #if ANDROID
             FlyoutBackgroundColor = Colors.Transparent;
 #endif
+
+            BackupFooter.BindingContext = backup;
 
             Routing.RegisterRoute(nameof(WorkoutFormPage), typeof(WorkoutFormPage));
             Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));

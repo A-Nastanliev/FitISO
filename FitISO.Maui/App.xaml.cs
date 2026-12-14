@@ -3,6 +3,7 @@ using FitISO.Maui.Messages;
 using FitISO.Maui.Models;
 using FitISO.Maui.Resources.Styles.AccentThemes;
 using FitISO.Maui.Services;
+using FitISO.Maui.ViewModels;
 using FitISO.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,16 +13,18 @@ namespace FitISO.Maui
     {
         private readonly WorkoutService _workoutService;
         private readonly AccentThemeService _accentThemeService;
+        private readonly BackupSettingsViewModel _backupViewModel;
 
         public const string DatabaseFileName = "fitiso.db3";
 
         public static string DatabasePath => Path.Combine(FileSystem.AppDataDirectory, DatabaseFileName);
 
-        public App(WorkoutService workoutService, AccentThemeService accentThemeService)
+        public App(WorkoutService workoutService, AccentThemeService accentThemeService, BackupSettingsViewModel backupSettingsViewModel)
         {
             InitializeComponent();
             _workoutService = workoutService;
             _accentThemeService = accentThemeService;
+            _backupViewModel = backupSettingsViewModel;
 
             ApplySavedAccentTheme(accentThemeService);
 
@@ -78,7 +81,7 @@ namespace FitISO.Maui
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            var window = new Window(new AppShell());
+            var window = new Window(new AppShell(_backupViewModel));
 
             window.Created += async (sender, args) =>
             {

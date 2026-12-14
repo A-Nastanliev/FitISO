@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:FitISO.Maui"
-    xmlns:pages="clr-namespace:FitISO.Maui.Views"
+    xmlns:views="clr-namespace:FitISO.Maui.Views"
     Title="FitISO.Maui"
     FlyoutBackgroundColor="{DynamicResource Gray950}"
     FlyoutBehavior="Flyout">
@@ -16,21 +16,30 @@
            TextColor="{DynamicResource White}"/>
     </Shell.FlyoutHeader>
 
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Margin="24,0">
+            <BoxView HeightRequest="1"
+                Color="{DynamicResource Gray800}" />
+            <views:LastBackupView x:Name="BackupFooter" Margin="0,16"
+                LastBackupUtc="{Binding LastBackupUtc}" />
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
     <TabBar Route="main" >
         <Tab Title="Workouts" Route="workouts"
              Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe85d;'}">
-            <ShellContent ContentTemplate="{DataTemplate pages:WorkoutTemplatesPage}" />
+            <ShellContent ContentTemplate="{DataTemplate views:WorkoutTemplatesPage}" />
         </Tab>
 
         <Tab Title="Active" Route="active" Shell.FlyoutBehavior="Disabled"
              Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe1c4;'}"
              IsVisible="{Binding Source={x:Static local:ActiveWorkoutState.Instance}, Path=HasActiveWorkout}">
-            <ShellContent ContentTemplate="{DataTemplate pages:ActiveWorkoutPage}" />
+            <ShellContent ContentTemplate="{DataTemplate views:ActiveWorkoutPage}" />
         </Tab>
 
         <Tab Title="History" Route="history"
              Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe889;'}">
-            <ShellContent ContentTemplate="{DataTemplate pages:HistoryPage}" />
+            <ShellContent ContentTemplate="{DataTemplate views:HistoryPage}" />
         </Tab>
     </TabBar>
 

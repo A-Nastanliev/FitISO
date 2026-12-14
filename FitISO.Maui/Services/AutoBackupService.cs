@@ -3,6 +3,8 @@ using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
 using Microsoft.Data.Sqlite;
 using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
+
 #if ANDROID
 using Android.Content;
 using Android.OS;
@@ -12,7 +14,7 @@ using AndroidUri = Android.Net.Uri;
 
 namespace FitISO.Maui.Services
 {
-    public class AutoBackupService : IRecipient<WorkoutFinishedMessage>
+    public partial class AutoBackupService : ObservableObject, IRecipient<WorkoutFinishedMessage>
     {
         const string AutoSaveEnabledKey = "auto_save_enabled";
         const string LastBackupUtcKey = "last_export_utc";
@@ -38,6 +40,8 @@ namespace FitISO.Maui.Services
                     Preferences.Default.Set(LastBackupUtcKey, dt.ToString("O"));
                 else
                     Preferences.Default.Remove(LastBackupUtcKey);
+
+                OnPropertyChanged(nameof(LastBackupUtc));
             }
         }
 
@@ -66,7 +70,6 @@ namespace FitISO.Maui.Services
 
             await MainThread.InvokeOnMainThreadAsync(() =>
             {
-                WeakReferenceMessenger.Default.Send(new AutoBackupCompletedMessage(backupUtc));
                 _ = Toast.Make("Backup auto-saved").Show();
             });
         }

@@ -94,6 +94,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="Views\LastBackupView.xaml.cs">
+	    <DependentUpon>LastBackupView.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Views\SelectExercisePopupPage.xaml.cs">
 	    <DependentUpon>SelectExercisePopupPage.xaml</DependentUpon>
 	  </Compile>
@@ -158,6 +161,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\HistoryPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LastBackupView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\PartnerWorkoutPage.xaml">
