@@ -47,11 +47,6 @@ namespace FitISO.Maui.ViewModels
         bool progressCardEnabled;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(IsNotInPipMode))]
-        [NotifyPropertyChangedFor(nameof(ShowProgressCard))]
-        bool isInPipMode;
-
-        [ObservableProperty]
         bool hasExtraTopCard;
 
         [ObservableProperty]
@@ -69,8 +64,7 @@ namespace FitISO.Maui.ViewModels
         public bool IsRestStopwatchVisible => RestStopwatchEnabled;
         public bool IsRestAreaVisible => RestStopwatchEnabled;
 
-        public bool IsNotInPipMode => !IsInPipMode;
-        public bool ShowProgressCard => ProgressCardEnabled && !IsInPipMode;
+        public bool ShowProgressCard => ProgressCardEnabled;
 
         double progress;
         public double Progress
@@ -121,14 +115,6 @@ namespace FitISO.Maui.ViewModels
             RestStopwatchEnabled = workoutSettingsService.RestStopwatchEnabled;
             WorkoutLayout = workoutSettingsService.WorkoutLayout;
             ProgressCardEnabled = workoutSettingsService.ProgressCardEnabled;
-            ActiveWorkoutState.Instance.PropertyChanged += ActiveWorkoutState_PropertyChanged;
-            IsInPipMode = ActiveWorkoutState.Instance.IsInPipMode;
-        }
-
-        void ActiveWorkoutState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-        {
-            if (e.PropertyName == nameof(ActiveWorkoutState.IsInPipMode))
-                IsInPipMode = ActiveWorkoutState.Instance.IsInPipMode;
         }
 
         public void Receive(RestStopwatchEnabledChangedMessage message) => RestStopwatchEnabled = message.Value;

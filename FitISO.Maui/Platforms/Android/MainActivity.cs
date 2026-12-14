@@ -137,7 +137,10 @@ namespace FitISO.Maui
             if (!ActiveWorkoutState.Instance.IsActiveWorkoutPageVisible) return;
             if (restStopwatch?.StartTime is null) return;
 
-            EnterPictureInPictureMode(BuildPipParams());
+            ActiveWorkoutState.Instance.IsInPipMode = true;
+
+            if (!EnterPictureInPictureMode(BuildPipParams()))
+                ActiveWorkoutState.Instance.IsInPipMode = false;
         }
 
         public override void OnPictureInPictureModeChanged(bool isInPictureInPictureMode, Configuration? newConfig)
