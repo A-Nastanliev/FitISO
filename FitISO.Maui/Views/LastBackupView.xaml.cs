@@ -1,6 +1,5 @@
 using FitISO.Maui.Converters;
 using System.Globalization;
-using static Java.Util.Jar.Attributes;
 
 namespace FitISO.Maui.Views;
 
