@@ -165,6 +165,9 @@ namespace FitISO.Maui.Services
         sealed class FakeWorkout
         {
             const int MaxSetsPerExercise = 6;
+            const int PauseChancePercent = 25;
+            const int MinPauseTicks = 2;
+            const int MaxPauseTicks = 4;
 
             static readonly (string Name, double Weight)[] StartingExercises =
             {
@@ -188,6 +191,8 @@ namespace FitISO.Maui.Services
                 StartingExercises.Select(e => new FakeExercise(e.Name, e.Weight, 3)).ToList();
 
             DateTime? _restStartUtc;
+            bool _restPaused;
+            int _pauseTicksLeft;
 
             public bool IsFinished =>
                 _exercises.Any(e => e.Sets.Count > 0)
@@ -197,6 +202,8 @@ namespace FitISO.Maui.Services
 
             public void Step(bool randomEdits)
             {
+                UpdatePause();
+
                 bool applied = false;
 
                 if (randomEdits)
@@ -233,7 +240,7 @@ namespace FitISO.Maui.Services
                             e.LastSets,
                             e.LastSetsDateUtc))
                         .ToList(),
-                    new RestStopwatchSnapshot(IsFinished ? null : _restStartUtc, false),
+                    new RestStopwatchSnapshot(IsFinished ? null : _restStartUtc, _restPaused),
                     NextDisplay());
 
             int _snapshots;
@@ -242,6 +249,24 @@ namespace FitISO.Maui.Services
             {
                 int n = _snapshots++;
                 return new DisplaySnapshot((n / 4) % 4, (n / 12) % 2 == 0, true);
+            }
+
+            void UpdatePause()
+            {
+                if (_restPaused)
+                {
+                    if (--_pauseTicksLeft <= 0)
+                        _restPaused = false;
+                    return;
+                }
+
+                if (_restStartUtc is null || IsFinished) return;
+
+                if (_rng.Next(100) < PauseChancePercent)
+                {
+                    _restPaused = true;
+                    _pauseTicksLeft = MinPauseTicks + _rng.Next(MaxPauseTicks - MinPauseTicks + 1);
+                }
             }
 
             bool CompleteNextSet()
@@ -255,6 +280,8 @@ namespace FitISO.Maui.Services
                     set.Reps = 6 + _rng.Next(5);
                     set.IsComplete = true;
                     _restStartUtc = DateTime.UtcNow;
+                    _restPaused = false;
+                    _pauseTicksLeft = 0;
                     return true;
                 }
 

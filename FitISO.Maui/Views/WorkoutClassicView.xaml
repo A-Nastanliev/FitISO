@@ -8,22 +8,45 @@
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
              IsVisible="{Binding IsClassicLayout}">
 
-    <VerticalStackLayout Spacing="12">
-        <Border x:Name="DurationCard" StrokeThickness="0" StrokeShape="RoundRectangle 25"
-            BackgroundColor="{DynamicResource Gray800}">
-            <Label Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}"
-                   FontSize="Large" FontAttributes="Bold" TextColor="White"
-                   HorizontalOptions="Center" VerticalOptions="Center" Padding="0,12"/>
+    <VerticalStackLayout Spacing="8">
+        <Border x:Name="DurationCard" StrokeThickness="0" StrokeShape="RoundRectangle 32"
+                BackgroundColor="{DynamicResource Gray800}" Padding="8">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
+                    <Label Text="&#xE8B5;" FontFamily="MaterialRound" FontSize="22" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                    <Label Text="Duration" FontSize="Micro" TextColor="{DynamicResource Gray300}"/>
+                    <Label Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}"
+                           FontSize="Large" FontAttributes="Bold" TextColor="White"/>
+                </VerticalStackLayout>
+            </Grid>
         </Border>
-        <Border x:Name="ProgressCard" StrokeThickness="0" StrokeShape="RoundRectangle 25"
-            BackgroundColor="{DynamicResource Gray800}" IsVisible="{Binding ShowProgressCard}">
-            <Grid Padding="20,12">
-                <Border StrokeThickness="0" StrokeShape="RoundRectangle 7" 
-                        HeightRequest="14" VerticalOptions="Center" Padding="0"
+
+        <Border x:Name="ProgressCard" StrokeThickness="0" StrokeShape="RoundRectangle 32"
+                BackgroundColor="{DynamicResource Gray800}" Padding="8"
+                IsVisible="{Binding ShowProgressCard}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,0,22,0">
+                <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
+                    <Label Text="{Binding DisplayProgress, StringFormat='{0:P0}'}"
+                           FontSize="Micro" FontAttributes="Bold" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding DisplayProgress}" Value="1">
+                                <Setter Property="TextColor" Value="{DynamicResource ChartAccentColor}"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </Border>
+                <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 8"
+                        HeightRequest="16" VerticalOptions="Center" Padding="0"
                         BackgroundColor="{DynamicResource Gray600}">
                     <ProgressBar ProgressColor="{DynamicResource Gray100}"
-                             BackgroundColor="Transparent" ScaleY="6"
-                             HeightRequest="14" VerticalOptions="Fill">
+                                 BackgroundColor="Transparent" ScaleY="6"
+                                 HeightRequest="16" VerticalOptions="Fill">
                         <ProgressBar.Behaviors>
                             <behaviors:AnimatedProgressBehavior
                                 TargetProgress="{Binding DisplayProgress}" Duration="600"
@@ -34,71 +57,89 @@
                 </Border>
             </Grid>
         </Border>
-        <Border x:Name="StopwatchCard" x:DataType="vm:RestStopwatchViewModel" StrokeThickness="0" StrokeShape="RoundRectangle 25"
-            BackgroundColor="{DynamicResource Gray800}" IsVisible="{Binding IsAvailable}">
-            <Grid Padding="16,12" RowDefinitions="Auto">
-                <Button Text="Start rest" FontSize="Medium" HeightRequest="38"
-                 HorizontalOptions="Fill" VerticalOptions="Center" CornerRadius="20"
-                 BackgroundColor="{DynamicResource Gray600}" TextColor="White"
-                 ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE425;', Color=White, Size=16}"
-                 ContentLayout="Left,8"  IsVisible="{Binding ShowStart}" Command="{Binding StartCommand}"/>
-                <Grid RowDefinitions="Auto" ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" IsVisible="{Binding ShowRunning}">
-                    <Border Grid.Column="0" HeightRequest="50" WidthRequest="50" BackgroundColor="{DynamicResource Gray600}"
-                            StrokeThickness="0" Padding="8">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="25"/>
-                        </Border.StrokeShape>
-                        <Image>
-                            <Image.Source>
-                                <FontImageSource FontFamily="MaterialRound" Glyph="&#xE425;" Color="White" Size="18"/>
-                            </Image.Source>
-                        </Image>
+
+        <Border x:Name="StopwatchCard" x:DataType="vm:RestStopwatchViewModel" StrokeThickness="0"
+                StrokeShape="RoundRectangle 32" BackgroundColor="{DynamicResource Gray800}" Padding="8"
+                IsVisible="{Binding IsAvailable}">
+            <Grid>
+                <Button Text="Start rest" FontSize="Small" FontAttributes="Bold"
+                        HeightRequest="48" CornerRadius="24" HorizontalOptions="Fill" VerticalOptions="Center"
+                        BackgroundColor="{DynamicResource Gray100}" TextColor="{DynamicResource Gray950}"
+                        ContentLayout="Left,8"
+                        IsVisible="{Binding ShowStart}" Command="{Binding StartCommand}">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="MaterialRound" Glyph="&#xE425;" Color="{DynamicResource Gray950}" Size="22"/>
+                    </Button.ImageSource>
+                </Button>
+
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" VerticalOptions="Center"
+                      IsVisible="{Binding ShowRunning}">
+                    <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
+                        <Label Text="&#xE425;" FontFamily="MaterialRound" FontSize="22" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
                     </Border>
-                    <Label Grid.Column="1" Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
-                            FontSize="Medium" FontAttributes="Bold" TextColor="White"
-                            HorizontalOptions="Center" VerticalOptions="Center"/>
-                    <ImageButton Grid.Column="2" HeightRequest="50" WidthRequest="50"
-                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE047;', Color=White, Size=18}"
-                            BackgroundColor="{DynamicResource DeleteColor}" CornerRadius="25" Padding="8"
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="Rest" FontSize="Micro" TextColor="{DynamicResource Gray300}"/>
+                        <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
+                               FontSize="Large" FontAttributes="Bold" TextColor="White"/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2" Text="&#xE047;" FontFamily="MaterialRound" FontSize="22"
+                            WidthRequest="48" HeightRequest="48" Padding="0" CornerRadius="24"
+                            BackgroundColor="{DynamicResource DeleteColor}" TextColor="White"
                             Command="{Binding StopCommand}"/>
                 </Grid>
-                <Grid RowDefinitions="Auto" ColumnDefinitions="*,*" ColumnSpacing="12"
-                        VerticalOptions="Center" IsVisible="{Binding ShowStopped}">
-                    <Button Grid.Column="0" Text="Resume" FontSize="Small" HeightRequest="38"
-                            VerticalOptions="Center" CornerRadius="20" BackgroundColor="{DynamicResource Gray600}" TextColor="White"
-                            ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size=16}"
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" VerticalOptions="Center"
+                      IsVisible="{Binding ShowStopped}">
+                    <Button Grid.Column="0" Text="Resume" FontSize="Small" FontAttributes="Bold"
+                            HeightRequest="48" CornerRadius="24" VerticalOptions="Center"
+                            BackgroundColor="{DynamicResource Gray100}" TextColor="{DynamicResource Gray950}"
                             ContentLayout="Left,6"
-                            Command="{Binding ResumeCommand}"/>
-                    <Button Grid.Column="1" Text="Reset" FontSize="Small" HeightRequest="38"
-                            VerticalOptions="Center" CornerRadius="20" BackgroundColor="{DynamicResource Gray500}" TextColor="White"
-                            ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5D5;', Color=White, Size=16}"
+                            Command="{Binding ResumeCommand}">
+                        <Button.ImageSource>
+                            <FontImageSource FontFamily="MaterialRound" Glyph="&#xE037;" Color="{DynamicResource Gray950}" Size="22"/>
+                        </Button.ImageSource>
+                    </Button>
+                    <Button Grid.Column="1" Text="Reset" FontSize="Small" FontAttributes="Bold"
+                            HeightRequest="48" CornerRadius="24" VerticalOptions="Center"
+                            BackgroundColor="{DynamicResource Gray600}" TextColor="{DynamicResource Gray100}"
                             ContentLayout="Left,6"
-                            Command="{Binding RestartCommand}"/>
+                            Command="{Binding RestartCommand}">
+                        <Button.ImageSource>
+                            <FontImageSource FontFamily="MaterialRound" Glyph="&#xE5D5;" Color="{DynamicResource Gray100}" Size="22"/>
+                        </Button.ImageSource>
+                    </Button>
                 </Grid>
             </Grid>
         </Border>
-        <Border x:Name="PartnerStopwatchCard" StrokeThickness="0" StrokeShape="RoundRectangle 25"
-            BackgroundColor="{DynamicResource Gray800}" IsVisible="{Binding ShowPartnerRestCard}">
-            <Grid Padding="16,12" RowDefinitions="Auto">
-                <Grid RowDefinitions="Auto" ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" IsVisible="{Binding ShowPartnerRunningRest}">
-                    <Border Grid.Column="0" HeightRequest="50" WidthRequest="50" BackgroundColor="{DynamicResource Gray600}"
-                            StrokeThickness="0" Padding="8">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="25"/>
-                        </Border.StrokeShape>
-                        <Image>
-                            <Image.Source>
-                                <FontImageSource FontFamily="MaterialRound" Glyph="&#xE425;" Color="White" Size="18"/>
-                            </Image.Source>
-                        </Image>
-                    </Border>
-                    <Label Grid.Column="1" Text="{Binding PartnerRestElapsed, StringFormat='{0:mm\\:ss}'}"
-                            FontSize="Medium" FontAttributes="Bold" TextColor="White"
-                            HorizontalOptions="Center" VerticalOptions="Center"/>
-                </Grid>
-                <Label Text="Paused" FontSize="Medium" FontAttributes="Bold" TextColor="White"
-                       HorizontalOptions="Center" VerticalOptions="Center" Padding="0,8"
-                       IsVisible="{Binding ShowPartnerPaused}"/>
+
+        <Border x:Name="PartnerStopwatchCard" StrokeThickness="0" StrokeShape="RoundRectangle 32"
+                BackgroundColor="{DynamicResource Gray800}" Padding="8"
+                IsVisible="{Binding ShowPartnerRestCard}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" VerticalOptions="Center">
+                <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
+                    <Label Text="&#xE425;" FontFamily="MaterialRound" FontSize="22" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding ShowPartnerPaused}" Value="True">
+                                <Setter Property="Text" Value="&#xE034;"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                    <Label Text="Partner rest" FontSize="Micro" TextColor="{DynamicResource Gray300}"/>
+                    <Label Text="{Binding PartnerRestElapsed, StringFormat='{0:mm\\:ss}'}"
+                           FontSize="Large" FontAttributes="Bold" TextColor="White">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding ShowPartnerPaused}" Value="True">
+                                <Setter Property="Text" Value="Paused"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
             </Grid>
         </Border>
     </VerticalStackLayout>
