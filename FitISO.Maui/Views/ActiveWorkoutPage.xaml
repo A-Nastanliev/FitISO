@@ -170,14 +170,13 @@
                                     </ScrollView>
                                 </VerticalStackLayout>
 
-                                <CollectionView Grid.Row="2" VerticalOptions="Fill" ItemsSource="{Binding Sets}"
-                                    Margin="0" SelectionMode="None" VerticalScrollBarVisibility="Never">
-                                    <CollectionView.ItemTemplate>
+                                <VerticalStackLayout Grid.Row="2" BindableLayout.ItemsSource="{Binding Sets}">
+                                    <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="models:Set">
                                             <Grid>
                                                 <Grid.Behaviors>
                                                     <behaviors:SetCompleteBehavior PunchTarget="{x:Reference SetValues}"
-                                              Ripple="{x:Reference SetRipple}" ColorKey="ChartAccentColor"/>
+                                                        Ripple="{x:Reference SetRipple}" ColorKey="ChartAccentColor"/>
                                                 </Grid.Behaviors>
                                                 <Grid x:Name="SetValues" Margin="12,4,12,2" ColumnDefinitions="*,*" ColumnSpacing="10">
                                                     <Entry Text="{Binding Weight, StringFormat='{0:0.##}', Mode=TwoWay,
@@ -194,8 +193,8 @@
                                                 <views:SetRippleView x:Name="SetRipple"/>
                                             </Grid>
                                         </DataTemplate>
-                                    </CollectionView.ItemTemplate>
-                                </CollectionView>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
                             </Grid>
                         </Border>
                     </Grid>
