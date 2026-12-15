@@ -15,13 +15,13 @@ namespace FitISO.Maui.Services
 
         readonly IConnectionsClient _client;
         readonly string _localId = Guid.NewGuid().ToString("N")[..8];
-        readonly LifecycleCallback _lifecycle;
-        readonly DiscoveryCallback _discovery;
-        readonly PayloadHandler _payloads;
+        readonly NearbyLifecycleCallback _lifecycle;
+        readonly NearbyDiscoveryCallback _discovery;
+        readonly NearbyPayloadHandler _payloads;
 
-        string? _endpointId;     
+        string? _endpointId;
         string? _partnerId;
-        string? _pendingName;  
+        string? _pendingName;
         string? _pendingId;
         bool _running;
         bool _stopping;
@@ -30,9 +30,9 @@ namespace FitISO.Maui.Services
         public NearbyWorkoutTransport()
         {
             _client = NearbyClass.GetConnectionsClient(global::Android.App.Application.Context);
-            _lifecycle = new LifecycleCallback(this);
-            _discovery = new DiscoveryCallback(this);
-            _payloads = new PayloadHandler(this);
+            _lifecycle = new NearbyLifecycleCallback(this);
+            _discovery = new NearbyDiscoveryCallback(this);
+            _payloads = new NearbyPayloadHandler(this);
         }
 
         public TransportState State { get; private set; } = TransportState.Disconnected;
@@ -167,7 +167,7 @@ namespace FitISO.Maui.Services
             return i < 0 ? (endpointName, endpointName) : (endpointName[..i], endpointName[(i + 1)..]);
         }
 
-        void OnEndpointFound(string endpointId, DiscoveredEndpointInfo info)
+        internal void OnEndpointFound(string endpointId, DiscoveredEndpointInfo info)
         {
             if (_endpointId is not null) return;
 
@@ -180,7 +180,7 @@ namespace FitISO.Maui.Services
             _client.RequestConnection($"{DeviceInfo.Name}|{_localId}", endpointId, _lifecycle);
         }
 
-        void OnConnectionInitiated(string endpointId, ConnectionInfo info)
+        internal void OnConnectionInitiated(string endpointId, ConnectionInfo info)
         {
             if (_endpointId is not null)
             {
@@ -212,7 +212,7 @@ namespace FitISO.Maui.Services
                 Reject: () => _client.RejectConnection(endpointId)));
         }
 
-        void OnConnectionResult(string endpointId, ConnectionResolution resolution)
+        internal void OnConnectionResult(string endpointId, ConnectionResolution resolution)
         {
             if (resolution.Status.StatusCode != ConnectionsStatusCodes.StatusOk)
             {
@@ -238,7 +238,7 @@ namespace FitISO.Maui.Services
             SetState(TransportState.Connected);
         }
 
-        void OnEndpointDisconnected(string endpointId)
+        internal void OnEndpointDisconnected(string endpointId)
         {
             if (endpointId != _endpointId) return;
 
@@ -253,55 +253,13 @@ namespace FitISO.Maui.Services
             BeginReconnect();
         }
 
-        void OnBytes(byte[] bytes) => PayloadReceived?.Invoke(this, bytes);
+        internal void OnBytes(byte[] bytes) => PayloadReceived?.Invoke(this, bytes);
 
         void SetState(TransportState state)
         {
             if (State == state) return;
             State = state;
             StateChanged?.Invoke(this, state);
-        }
-
-        sealed class LifecycleCallback : ConnectionLifecycleCallback
-        {
-            readonly NearbyWorkoutTransport _owner;
-            public LifecycleCallback(NearbyWorkoutTransport owner) => _owner = owner;
-
-            public override void OnConnectionInitiated(string endpointId, ConnectionInfo info)
-            {
-                _owner.OnConnectionInitiated(endpointId, info);
-            }
-
-            public override void OnConnectionResult(string endpointId, ConnectionResolution resolution) =>
-                _owner.OnConnectionResult(endpointId, resolution);
-
-            public override void OnDisconnected(string endpointId) =>
-                _owner.OnEndpointDisconnected(endpointId);
-        }
-
-        sealed class DiscoveryCallback : EndpointDiscoveryCallback
-        {
-            readonly NearbyWorkoutTransport _owner;
-            public DiscoveryCallback(NearbyWorkoutTransport owner) => _owner = owner;
-
-            public override void OnEndpointFound(string endpointId, DiscoveredEndpointInfo info) =>
-                _owner.OnEndpointFound(endpointId, info);
-
-            public override void OnEndpointLost(string endpointId) { }
-        }
-
-        sealed class PayloadHandler : PayloadCallback
-        {
-            readonly NearbyWorkoutTransport _owner;
-            public PayloadHandler(NearbyWorkoutTransport owner) => _owner = owner;
-
-            public override void OnPayloadReceived(string endpointId, Payload payload)
-            {
-                if (payload.PayloadType == Payload.Type.Bytes && payload.AsBytes() is { } bytes)
-                    _owner.OnBytes(bytes);
-            }
-
-            public override void OnPayloadTransferUpdate(string endpointId, PayloadTransferUpdate update) { }
         }
     }
 }

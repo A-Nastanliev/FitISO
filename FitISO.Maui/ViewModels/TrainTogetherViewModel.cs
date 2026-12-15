@@ -156,9 +156,15 @@ namespace FitISO.Maui.ViewModels
             }
             catch (Exception ex)
             {
-                await ShowAlertAsync("Train together",
+                var message =
                     "Couldn't start searching for a partner. Make sure Bluetooth and Wi-Fi are on" +
-                    " (and Location on Android 11 or older).\n\n" + ex.Message);
+                    " (and Location on Android 11 or older), then try again.";
+
+#if DEBUG
+                message += $"\n\n{ex}";
+#endif
+
+                await ShowAlertAsync("Train together", message);
                 Refresh();
             }
             finally

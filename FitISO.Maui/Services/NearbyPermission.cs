@@ -24,6 +24,9 @@ namespace FitISO.Maui.Services
                 if (OperatingSystem.IsAndroidVersionAtLeast(33))
                     list.Add((global::Android.Manifest.Permission.NearbyWifiDevices, true));
 
+                if (OperatingSystem.IsAndroidVersionAtLeast(37))
+                    list.Add(("android.permission.ACCESS_LOCAL_NETWORK", true));
+
                 return list.ToArray();
             }
         }
