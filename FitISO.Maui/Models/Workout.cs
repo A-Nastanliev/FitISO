@@ -18,9 +18,13 @@ namespace FitISO.Maui.Models
         [ObservableProperty]
         DateTime? endTime;
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(TotalSets))]
         ObservableCollection<WorkoutExercise> workoutExercises = new();
         [ObservableProperty]
         bool isFavorite;
+        [ObservableProperty]
+        bool isExpanded;
+        public int TotalSets => WorkoutExercises.Sum(e => e.SetCount);
 
         public Workout() { }
         

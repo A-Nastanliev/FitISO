@@ -93,6 +93,17 @@ namespace FitISO.Maui.ViewModels
         }
 
         [RelayCommand]
+        public void ToggleExpanded(Workout workout)
+        {
+            bool expand = !workout.IsExpanded;
+
+            foreach (var w in Items)
+                w.IsExpanded = false;
+
+            workout.IsExpanded = expand;
+        }
+
+        [RelayCommand]
         public async Task EditWorkoutTemplate(Workout workout)
         {
             await Shell.Current.GoToAsync(nameof(WorkoutFormPage), true,
