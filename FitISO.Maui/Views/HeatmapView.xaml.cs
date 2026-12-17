@@ -47,7 +47,7 @@ namespace FitISO.Maui.Views
         {
             if (heatmapViewModel is null) return;
 
-            heatmapViewModel.PropertyChanged -= OnHeatmapViewModelPropertyChanged; 
+            heatmapViewModel.PropertyChanged -= OnHeatmapViewModelPropertyChanged;
             heatmapViewModel.PropertyChanged += OnHeatmapViewModelPropertyChanged;
         }
 
@@ -95,7 +95,7 @@ namespace FitISO.Maui.Views
         static (SKColor workout, SKColor rest, SKColor future) ResolveHeatmapColors()
         {
             SKColor Get(string key) => ((Color)Application.Current!.Resources[key]).ToSKColor();
-            return (Get("ChartAccentColor"), Get("Gray700"), Get("Gray900"));
+            return (Get("ChartAccentColor"), Get("Gray700"), Get("Gray700").WithAlpha(110));
         }
 
         void OnHeatmapPreviewPaintSurface(object? sender, SKPaintSurfaceEventArgs e)

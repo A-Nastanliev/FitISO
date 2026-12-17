@@ -11,18 +11,17 @@
              xmlns:models="clr-namespace:FitISO.Maui.Models">
 
     <Shell.TitleView>
-        <Grid Padding="0" ColumnDefinitions="*, 56" >
-            <Label Text="History" FontSize="Medium" Grid.Column="0" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
-        </Grid>
+        <Label Text="History" FontSize="Title" VerticalTextAlignment="Center"/>
     </Shell.TitleView>
 
-    <Grid SafeAreaEdges="None">
+    <Grid SafeAreaEdges="None" IsClippedToBounds="True">
         <views:HeatmapView 
             x:Name="HeatmapSection" Margin="2,14,2,0" VerticalOptions="Start" ZIndex="1"/>
         <CollectionView VerticalOptions="Fill"
-                   ItemsSource="{Binding Items}" Margin="6"
-                   RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
-                   RemainingItemsThresholdReachedCommand="{Binding LoadCommand}">
+            Scrolled="OnHistoryScrolled"
+            ItemsSource="{Binding Items}" Margin="6"
+            RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
+            RemainingItemsThresholdReachedCommand="{Binding LoadCommand}">
 
             <CollectionView.Header>
                 <BoxView Color="Transparent" BackgroundColor="Transparent" Background="Transparent">
@@ -37,76 +36,88 @@
 
             <CollectionView.EmptyView>
                 <Label  Text="No workouts found"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
+                    FontSize="Medium"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
             </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Workout">
-                    <Grid Margin="8">
-                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 25" BackgroundColor="{DynamicResource Gray900}">
-                            <Grid RowDefinitions="Auto, Auto, Auto, Auto" RowSpacing="4" Padding="0,4">
-                                <Label Grid.Row="0" FontSize="Medium" Text="{Binding Name}" HorizontalTextAlignment="Center"
-                                    HorizontalOptions="Center" Padding="12,4,12,0"/>
-                                <Grid Grid.Row="1" ColumnDefinitions="Auto, Auto" HorizontalOptions="Center" ColumnSpacing="16" Margin="0,0,0,4">
-                                    <Border Grid.Column="0" Padding="10,1"
-                                    StrokeThickness="0" StrokeShape="RoundRectangle 25" Background="{DynamicResource Gray700}">
-                                        <Label Text="{Binding StartTime, Converter={StaticResource DateConverter}}" FontSize="Small"/>
+                    <Grid Margin="8,6">
+                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 28" BackgroundColor="{DynamicResource Gray900}">
+                            <VerticalStackLayout Spacing="12" Padding="16">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Name}" FontSize="Title"/>
+                                    <Label FontSize="Small" TextColor="{DynamicResource Gray300}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding StartTime, Converter={StaticResource DateConverter}}"/>
+                                                <Span Text="  ·  "/>
+                                                <Span Text="{Binding StartTime, Converter={StaticResource TimeConverter}}"/>
+                                                <Span Text=" – "/>
+                                                <Span Text="{Binding EndTime, Converter={StaticResource TimeConverter}}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+
+                                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="2">
+                                    <Border Grid.Column="0" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 24,8,24,8"
+                                        BackgroundColor="{DynamicResource Gray700}">
+                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE15A;', Size=22, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
+                                            Command="{Binding BindingContext.StartWorkoutCommand, Source={x:Reference Root}}"
+                                            CommandParameter="{Binding .}"/>
                                     </Border>
-                                    <Border Grid.Column="1" Padding="10,1"
-                                    StrokeThickness="0" StrokeShape="RoundRectangle 25" Background="{DynamicResource Gray600}">
-                                        <Grid ColumnDefinitions="Auto, Auto, Auto" ColumnSpacing="4">
-                                            <Label Text="{Binding StartTime, Converter={StaticResource TimeConverter}}" FontSize="Small"
-                                            Grid.Column="0"/>
-                                            <Label Text="&#xE01f;" FontFamily="MaterialRound" FontSize="Small" Grid.Column="1" VerticalOptions="Center"/>
-                                            <Label Text="{Binding EndTime, Converter={StaticResource TimeConverter}}" FontSize="Small"
-                                            Grid.Column="2"/>
-                                        </Grid>
+                                    <Border Grid.Column="1" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 8"
+                                        BackgroundColor="{DynamicResource Gray700}">
+                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE866;', Size=22, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
+                                            Command="{Binding BindingContext.SaveAsTemplateCommand, Source={x:Reference Root}}"
+                                            CommandParameter="{Binding .}"/>
+                                    </Border>
+                                    <Border Grid.Column="2" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 8"
+                                            BackgroundColor="{DynamicResource Gray700}">
+                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size=22, Color={DynamicResource Gray200}}" 
+                                            BackgroundColor="Transparent" Aspect="Center"
+                                            Command="{Binding BindingContext.ExportWorkoutImageCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                            CommandParameter="{Binding .}"/>
+                                    </Border>
+                                    <Border Grid.Column="3" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 8,24,8,24"
+                                        BackgroundColor="{DynamicResource Gray700}">
+                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size=22, Color={DynamicResource Gray200}}" 
+                                            BackgroundColor="Transparent" Aspect="Center"
+                                            Command="{Binding BindingContext.ExportWorkoutPdfCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                            CommandParameter="{Binding .}"/>
                                     </Border>
                                 </Grid>
-                                <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*" Margin="0,8" Padding="24,0">
-                                    <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe15a;', Size=20, Color={DynamicResource Gray400}}"
-                                        BackgroundColor="Transparent" Aspect="Center" HorizontalOptions="Center"
-                                        Command="{Binding BindingContext.StartWorkoutCommand, Source={x:Reference Root}}"
-                                        CommandParameter="{Binding .}"/>
-                                    <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe866;', Size=20, Color={DynamicResource Gray400}}"
-                                        Aspect="Center" Grid.Column="1" HorizontalOptions="Center"
-                                        Command="{Binding BindingContext.SaveAsTemplateCommand, Source={x:Reference Root}}"
-                                        CommandParameter="{Binding .}"/>
-                                    <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size=20, Color={DynamicResource Gray400}}"
-                                       Aspect="Center" Grid.Column="2" HorizontalOptions="Center"
-                                       Command="{Binding BindingContext.ExportWorkoutImageCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
-                                       CommandParameter="{Binding .}"/>
-                                    <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size=20, Color={DynamicResource Gray400}}"
-                                        Aspect="Center" Grid.Column="3" HorizontalOptions="Center"
-                                        Command="{Binding BindingContext.ExportWorkoutPdfCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
-                                        CommandParameter="{Binding .}"/>
-                                </Grid>
-                                <CollectionView Grid.Row="3" ItemsSource="{Binding WorkoutExercises}" VerticalScrollBarVisibility="Never"
-                                VerticalOptions="Fill">
-                                    <CollectionView.ItemTemplate>
+
+                                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding WorkoutExercises}">
+                                    <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="models:WorkoutExercise">
-                                            <Grid RowDefinitions="Auto, Auto">
-                                                <Label Text="{Binding Exercise.Name}" HorizontalOptions="Fill" HorizontalTextAlignment="Center"
-                                                   FontSize="Small" BackgroundColor="{DynamicResource Gray700}"/>
-                                                <CollectionView ItemsSource="{Binding Sets}" VerticalScrollBarVisibility="Never"
-                                                VerticalOptions="Fill" Grid.Row="1">
-                                                    <CollectionView.ItemTemplate>
-                                                        <DataTemplate x:DataType="models:Set">
-                                                            <Grid ColumnDefinitions="1.15*,40,2*" ColumnSpacing="12">
-                                                                <Label Text="{Binding Weight, StringFormat='{0:0.##}'}" FontSize="Small"
-                                                                       HorizontalTextAlignment="End"/>
-                                                                <Label Text="kg" FontSize="Small" Grid.Column="1" TextColor="{DynamicResource Gray400}"/>
-                                                                <Label Grid.Column="2" Text="{Binding Reps, StringFormat='{0:0.##}'}" HorizontalTextAlignment="Center" FontSize="Small"/>
-                                                            </Grid>
-                                                        </DataTemplate>
-                                                    </CollectionView.ItemTemplate>
-                                                </CollectionView>
-                                            </Grid>
+                                            <Border StrokeThickness="0" StrokeShape="RoundRectangle 18">
+                                                <VerticalStackLayout Spacing="2">
+                                                    <Label Text="{Binding Exercise.Name}" Padding="18,10" FontAttributes="Bold"
+                                                        FontSize="Body" BackgroundColor="{DynamicResource Gray700}"/>
+                                                    <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding Sets}">
+                                                        <BindableLayout.ItemTemplate>
+                                                            <DataTemplate x:DataType="models:Set">
+                                                                <Border StrokeThickness="0" StrokeShape="RoundRectangle 6">
+                                                                    <Grid>
+                                                                        <BoxView Color="{DynamicResource Gray700}" BackgroundColor="Transparent" Opacity="0.45"/>
+                                                                        <Grid ColumnDefinitions="*,Auto" Padding="18,7">
+                                                                            <Label Text="{Binding Weight, StringFormat='{0:0.##} kg'}" FontSize="Body"/>
+                                                                            <Label Grid.Column="1" Text="{Binding Reps, StringFormat='× {0:0.##}'}" FontSize="Body"/>
+                                                                        </Grid>
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </BindableLayout.ItemTemplate>
+                                                    </VerticalStackLayout>
+                                                </VerticalStackLayout>
+                                            </Border>
                                         </DataTemplate>
-                                    </CollectionView.ItemTemplate>
-                                </CollectionView>
-                            </Grid>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
                         </Border>
                     </Grid>
                 </DataTemplate>
