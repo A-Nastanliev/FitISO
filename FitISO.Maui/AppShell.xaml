@@ -10,10 +10,7 @@
     FlyoutBehavior="Flyout">
 
     <Shell.FlyoutHeader>
-        <Label Text="FitISO"
-           Padding="28,28,28,16"
-           FontSize="Title"
-           TextColor="{DynamicResource White}"/>
+        <views:FlyoutHeaderView x:Name="HeaderSection" />
     </Shell.FlyoutHeader>
 
     <Shell.FlyoutFooter>

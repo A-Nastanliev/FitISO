@@ -157,6 +157,9 @@
 	  <MauiXaml Update="Views\ActiveWorkoutPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\FlyoutHeaderView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\HeatmapView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

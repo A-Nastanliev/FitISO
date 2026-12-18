@@ -89,6 +89,8 @@ namespace FitISO.Maui
             builder.Services.AddSingleton<VoiceLoggingSettingsService>();
             builder.Services.AddSingleton<VoiceRecognitionService>();
 
+            builder.Services.AddSingleton<FlyoutHeaderViewModel>();
+
 #if ANDROID
             builder.Services.AddSingleton<NearbyWorkoutTransport>();
             builder.Services.AddSingleton<IPairingTransport>(sp =>

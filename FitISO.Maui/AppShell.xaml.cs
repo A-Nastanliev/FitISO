@@ -1,5 +1,6 @@
 ﻿using FitISO.Maui.ViewModels;
 using FitISO.Maui.Views;
+using System.ComponentModel;
 
 namespace FitISO.Maui
 {
@@ -7,7 +8,7 @@ namespace FitISO.Maui
     {
         public static string? PendingRoute { get; set; }
 
-        public AppShell(BackupSettingsViewModel backup)
+        public AppShell(BackupSettingsViewModel backup, FlyoutHeaderViewModel flyoutHeader)
         {
             InitializeComponent();
 #if ANDROID
@@ -15,6 +16,10 @@ namespace FitISO.Maui
 #endif
 
             BackupFooter.BindingContext = backup;
+            HeaderSection.BindingContext = flyoutHeader;
+            _ = flyoutHeader.RefreshAsync();
+
+            PropertyChanged += OnShellPropertyChanged;
 
             Routing.RegisterRoute(nameof(WorkoutFormPage), typeof(WorkoutFormPage));
             Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));
@@ -40,6 +45,12 @@ namespace FitISO.Maui
         {
             FlyoutIsPresented = false;
             await GoToAsync(route);
+        }
+
+        private void OnShellPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(FlyoutIsPresented))
+                HeaderSection.OnFlyoutPresentedChanged(FlyoutIsPresented);
         }
     }
 }

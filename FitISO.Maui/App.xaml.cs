@@ -14,17 +14,20 @@ namespace FitISO.Maui
         private readonly WorkoutService _workoutService;
         private readonly AccentThemeService _accentThemeService;
         private readonly BackupSettingsViewModel _backupViewModel;
+        private readonly FlyoutHeaderViewModel _flyoutHeaderViewModel;
 
         public const string DatabaseFileName = "fitiso.db3";
 
         public static string DatabasePath => Path.Combine(FileSystem.AppDataDirectory, DatabaseFileName);
 
-        public App(WorkoutService workoutService, AccentThemeService accentThemeService, BackupSettingsViewModel backupSettingsViewModel)
+        public App(WorkoutService workoutService, AccentThemeService accentThemeService, BackupSettingsViewModel backupSettingsViewModel,
+            FlyoutHeaderViewModel flyoutHeaderViewModel)
         {
             InitializeComponent();
             _workoutService = workoutService;
             _accentThemeService = accentThemeService;
             _backupViewModel = backupSettingsViewModel;
+            _flyoutHeaderViewModel = flyoutHeaderViewModel;
 
             ApplySavedAccentTheme(accentThemeService);
 
@@ -81,7 +84,7 @@ namespace FitISO.Maui
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            var window = new Window(new AppShell(_backupViewModel));
+            var window = new Window(new AppShell(_backupViewModel, _flyoutHeaderViewModel));
 
             window.Created += async (sender, args) =>
             {
