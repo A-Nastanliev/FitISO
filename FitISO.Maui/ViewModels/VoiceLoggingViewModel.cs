@@ -18,7 +18,7 @@ namespace FitISO.Maui.ViewModels
         readonly IActiveWorkoutProvider activeWorkout;
 
         CancellationTokenSource? voiceCts;
-        WorkoutExercise? lastExercise;
+        WorkoutExercise lastExercise;
 
         [ObservableProperty]
         bool isEnabled;
@@ -83,7 +83,7 @@ namespace FitISO.Maui.ViewModels
             }
 
             var exercises = activeWorkout.Workout.WorkoutExercises;
-            WorkoutExercise? workoutExercise;
+            WorkoutExercise workoutExercise;
 
             if (command.ExerciseName is null)
             {

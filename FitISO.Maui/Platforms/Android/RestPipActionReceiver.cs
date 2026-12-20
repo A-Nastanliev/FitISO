@@ -13,7 +13,7 @@ namespace FitISO.Maui.Platforms.Android
             this.onReset = onReset;
         }
 
-        public override void OnReceive(Context? context, Intent? intent)
+        public override void OnReceive(Context context, Intent intent)
         {
             switch (intent?.Action)
             {

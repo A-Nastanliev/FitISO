@@ -7,7 +7,7 @@ public partial class ActiveWorkoutPage : ContentPage
 {
     readonly ActiveWorkoutViewModel viewModel;
     readonly VoiceLoggingViewModel voiceLogging;
-    readonly TrainTogetherViewModel? trainTogether;
+    readonly TrainTogetherViewModel trainTogether;
 
     public ActiveWorkoutPage(ActiveWorkoutViewModel activeWorkoutViewModel, VoiceLoggingViewModel voiceLoggingViewModel,
         RestStopwatchViewModel restStopwatchViewModel)

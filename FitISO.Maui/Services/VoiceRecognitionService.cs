@@ -10,9 +10,9 @@ namespace FitISO.Maui.Services
         static readonly TimeSpan NativeCallTimeout = TimeSpan.FromSeconds(2);
         static readonly TimeSpan OutcomeTimeout = TimeSpan.FromSeconds(2);
 
-        ISpeechToText? current;
+        ISpeechToText current;
 
-        public async Task<string?> ListenOnceAsync(CultureInfo culture, CancellationToken cancellationToken = default)
+        public async Task<string> ListenOnceAsync(CultureInfo culture, CancellationToken cancellationToken = default)
         {
             if (current is not null) return null;
 
@@ -21,7 +21,7 @@ namespace FitISO.Maui.Services
 
             bool started = false;
             var outcome = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-            var tcs = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var tcs = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
 
             void OnCompleted(object? sender, SpeechToTextRecognitionResultCompletedEventArgs e)
             {

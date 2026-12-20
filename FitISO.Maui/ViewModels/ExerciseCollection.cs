@@ -102,7 +102,7 @@ namespace FitISO.Maui.ViewModels
             }
         }
 
-        private static bool IsBetterSet(Set candidate, Set? currentBest)
+        private static bool IsBetterSet(Set candidate, Set currentBest)
         {
             if (candidate.Weight > currentBest.Weight)
                 return true;

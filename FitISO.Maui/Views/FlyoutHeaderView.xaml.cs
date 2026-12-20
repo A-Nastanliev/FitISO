@@ -35,8 +35,7 @@ namespace FitISO.Maui.Views
         static void OnCanvasColorChanged(BindableObject bindable, object oldValue, object newValue)
             => ((FlyoutHeaderView)bindable).MiniHeatmapCanvas?.InvalidateSurface();
 
-        FlyoutHeaderViewModel? viewModel;
-
+        FlyoutHeaderViewModel viewModel;
         double heatmapAmount;
         double measuredWidth;
         double lastWorkoutHeight;

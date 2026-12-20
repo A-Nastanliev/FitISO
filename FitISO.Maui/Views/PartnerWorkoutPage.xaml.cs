@@ -5,8 +5,8 @@ namespace FitISO.Maui.Views
 {
     public partial class PartnerWorkoutPage : ContentPage
     {
-        readonly TrainTogetherViewModel? trainTogether;
-        readonly PartnerWorkoutViewModel? partnerWorkout;
+        readonly TrainTogetherViewModel trainTogether;
+        readonly PartnerWorkoutViewModel partnerWorkout;
 
         public PartnerWorkoutPage()
         {

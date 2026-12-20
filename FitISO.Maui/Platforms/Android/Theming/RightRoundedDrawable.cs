@@ -26,7 +26,7 @@ namespace FitISO.Maui.Platforms.Android
 
         public override void SetAlpha(int alpha) => _paint.Alpha = alpha;
 
-        public override void SetColorFilter(ColorFilter? colorFilter) => _paint.SetColorFilter(colorFilter);
+        public override void SetColorFilter(ColorFilter colorFilter) => _paint.SetColorFilter(colorFilter);
 
         public override void Draw(Canvas canvas)
         {

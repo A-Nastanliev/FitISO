@@ -110,7 +110,7 @@ namespace FitISO.Maui.Services
             values.Put(MediaStore.MediaColumns.DisplayName, fileName);
             values.Put(MediaStore.MediaColumns.MimeType, "application/octet-stream");
 
-            AndroidUri? collection;
+            AndroidUri collection;
 
             if (Build.VERSION.SdkInt >= BuildVersionCodes.Q)
             {

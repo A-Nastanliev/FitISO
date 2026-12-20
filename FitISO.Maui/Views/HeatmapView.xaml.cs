@@ -12,10 +12,10 @@ namespace FitISO.Maui.Views
         const double RubberBandLimit = 24;
         const double UncachedDragCapFraction = 0.15;
 
-        HeatmapViewModel? heatmapViewModel;
+        HeatmapViewModel heatmapViewModel;
         int panDirection;
         int previewYear, previewMonth;
-        HashSet<int>? previewDays;
+        HashSet<int> previewDays;
         bool committing;
 
         public HeatmapView()

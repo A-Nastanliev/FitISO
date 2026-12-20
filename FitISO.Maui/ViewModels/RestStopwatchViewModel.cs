@@ -19,8 +19,8 @@ namespace FitISO.Maui.ViewModels
         readonly IActiveWorkoutProvider activeWorkout;
 
         IDispatcherTimer? timer;
-        WorkoutExercise? triggerExercise;
-        Set? triggerSet;
+        WorkoutExercise triggerExercise;
+        Set triggerSet;
         bool restoring;
 
         [ObservableProperty]
@@ -179,7 +179,7 @@ namespace FitISO.Maui.ViewModels
             triggerSet = null;
         }
 
-        void SetTrigger(WorkoutExercise? exercise, Set? set)
+        void SetTrigger(WorkoutExercise exercise, Set set)
         {
             triggerExercise = exercise;
             triggerSet = set;

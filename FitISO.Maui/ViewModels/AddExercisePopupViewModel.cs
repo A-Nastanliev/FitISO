@@ -36,7 +36,7 @@ namespace FitISO.Maui.ViewModels
                 resultSource.TrySetResult(new Models.Exercise(exercise));
                 await Shell.Current.Navigation.PopModalAsync();
             }
-            catch (Exception ex)
+            catch(Exception)
             {
                 await Shell.Current.DisplayAlertAsync("Exercise already exists", $"{Name} already exists. Try a different name.", "OK");
             }

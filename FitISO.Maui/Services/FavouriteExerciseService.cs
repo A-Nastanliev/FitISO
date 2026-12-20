@@ -76,7 +76,7 @@ namespace FitISO.Maui.Services
         }
 
 #if ANDROID
-        static void WriteWidgetSnapshot(Exercise? exercise)
+        static void WriteWidgetSnapshot(Exercise exercise)
         {
             var prefs = global::Android.App.Application.Context.GetSharedPreferences(
                 FavouriteExerciseHistoryWidgetProvider.PrefsName, FileCreationMode.Private);
@@ -94,7 +94,7 @@ namespace FitISO.Maui.Services
             editor!.Apply();
         }
 
-        static Exercise? ReadWidgetSnapshot()
+        static Exercise ReadWidgetSnapshot()
         {
             var prefs = global::Android.App.Application.Context.GetSharedPreferences(
                 FavouriteExerciseHistoryWidgetProvider.PrefsName, FileCreationMode.Private);

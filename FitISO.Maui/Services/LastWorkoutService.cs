@@ -109,7 +109,7 @@ namespace FitISO.Maui.Services
             editor!.Apply();
         }
 
-        static FitISO.Maui.Models.Workout? ReadLastWorkoutSnapshot()
+        static FitISO.Maui.Models.Workout ReadLastWorkoutSnapshot()
         {
             var prefs = global::Android.App.Application.Context.GetSharedPreferences(
                 FavouriteExerciseHistoryWidgetProvider.PrefsName, FileCreationMode.Private);

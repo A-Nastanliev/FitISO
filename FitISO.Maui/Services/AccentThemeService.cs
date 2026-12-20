@@ -51,7 +51,7 @@ namespace FitISO.Maui.Services
 #endif
 
 #if ANDROID
-        static Handler? pendingRefresh;
+        static Handler pendingRefresh;
 
         public static void ScheduleDynamicRefresh(global::Android.Content.Context context)
         {

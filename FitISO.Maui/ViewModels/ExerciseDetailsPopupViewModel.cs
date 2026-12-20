@@ -202,7 +202,7 @@ namespace FitISO.Maui.ViewModels
                 closedSource.TrySetResult();
                 await Shell.Current.Navigation.PopModalAsync();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 await Shell.Current.DisplayAlertAsync("Couldn't delete", $"{Exercise.Name} couldn't be deleted. Try again.", "OK");
             }
@@ -268,7 +268,7 @@ namespace FitISO.Maui.ViewModels
                 IsEditingName = false;
                 WeakReferenceMessenger.Default.Send(new ExerciseUpdatedMessage(Exercise));
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Exercise.Name = nameBeforeEdit;
                 await Shell.Current.DisplayAlertAsync("Couldn't rename", $"The exercise couldn't be renamed. Try again.", "OK");

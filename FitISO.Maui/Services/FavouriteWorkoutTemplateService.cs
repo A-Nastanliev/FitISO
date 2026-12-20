@@ -137,7 +137,7 @@ namespace FitISO.Maui.Services
         }
 
 #if ANDROID
-        static Workout? ReadWidgetSnapshot()
+        static Workout ReadWidgetSnapshot()
         {
             var prefs = global::Android.App.Application.Context.GetSharedPreferences(
                 FavouriteWorkoutStartWidgetProvider.PrefsName, FileCreationMode.Private);
@@ -147,7 +147,7 @@ namespace FitISO.Maui.Services
                 : JsonSerializer.Deserialize<Workout>(json);
         }
 
-        static void WriteWidgetSnapshot(Workout? template)
+        static void WriteWidgetSnapshot(Workout template)
         {
             var prefs = global::Android.App.Application.Context.GetSharedPreferences(
                 FavouriteWorkoutStartWidgetProvider.PrefsName, FileCreationMode.Private);

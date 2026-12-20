@@ -61,7 +61,7 @@ namespace FitISO.Maui.Services
         [GeneratedRegex(@"[^\p{L}\p{N}. ]")]
         private static partial Regex Punctuation();
 
-        public static VoiceSetCommand? Parse(string? text)
+        public static VoiceSetCommand? Parse(string text)
         {
             if (string.IsNullOrWhiteSpace(text)) return null;
 
@@ -75,7 +75,7 @@ namespace FitISO.Maui.Services
             while (nameTokens.Count > 0 && FillerWords.Contains(nameTokens[^1]))
                 nameTokens.RemoveAt(nameTokens.Count - 1);
 
-            string? exerciseName = nameTokens.Count == 0 ? null : string.Join(' ', nameTokens);
+            string exerciseName = nameTokens.Count == 0 ? null : string.Join(' ', nameTokens);
 
             double? weight = null;
             int? reps = null;
@@ -85,7 +85,7 @@ namespace FitISO.Maui.Services
             {
                 if (!TryNumber(tokens[i], out double n)) continue;
 
-                string? next = i + 1 < tokens.Count ? tokens[i + 1] : null;
+                string next = i + 1 < tokens.Count ? tokens[i + 1] : null;
 
                 if (next is not null && RepsWords.Contains(next)) reps = (int)Math.Round(n);
                 else if (next is not null && WeightWords.Contains(next)) weight = n;

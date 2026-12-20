@@ -49,7 +49,7 @@ namespace FitISO.Maui.Rendering
             return SKColor.Parse(fallback);
         }
 
-        static float Render(SKCanvas? canvas, Workout workout)
+        static float Render(SKCanvas canvas, Workout workout)
         {
             using var semiBold = SKTypeface.FromFamilyName(null, SKFontStyleWeight.SemiBold,
                 SKFontStyleWidth.Normal, SKFontStyleSlant.Upright);
@@ -122,7 +122,7 @@ namespace FitISO.Maui.Rendering
             return y + CardPadding + OuterMargin;
         }
 
-        static void DrawBlock(SKCanvas? canvas, SKRect rect, float topRadius, float bottomRadius, SKPaint paint)
+        static void DrawBlock(SKCanvas canvas, SKRect rect, float topRadius, float bottomRadius, SKPaint paint)
         {
             if (canvas is null) return;
 
