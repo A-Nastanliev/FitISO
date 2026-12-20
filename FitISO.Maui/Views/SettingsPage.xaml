@@ -73,7 +73,7 @@
                         FontAttributes="Bold" />
 
                     <Label
-                        Text="Export a backup of your data or import a previously exported backup. Importing will replace all current data and close the app."
+                        Text="Export a backup of your data or import a previously exported backup. Importing will replace all current data."
                         FontSize="Small" HorizontalTextAlignment="Justify"
                         TextColor="{DynamicResource Gray500}" />
                 </VerticalStackLayout>

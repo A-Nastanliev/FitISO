@@ -18,25 +18,28 @@ namespace FitISO.Maui.ViewModels
 
         public bool IsNotBusy => !IsBusy;
 
-        public DateTime? LastBackupUtc => autoBackupService.LastBackupUtc;
+        public DateTime? LastBackupUtc => backupService.LastBackupUtc;
 
         [ObservableProperty]
         bool autoSaveEnabled;
 
+        readonly BackupService backupService;
         readonly AutoBackupService autoBackupService;
 
-        public BackupSettingsViewModel(AutoBackupService autoBackupService)
+        public BackupSettingsViewModel(BackupService backupService, AutoBackupService autoBackupService)
         {
+            this.backupService = backupService;
             this.autoBackupService = autoBackupService;
-            this.autoBackupService.PropertyChanged += AutoBackupService_PropertyChanged;
 
-            AutoSaveEnabled = autoBackupService.AutoSaveEnabled;
+            this.backupService.PropertyChanged += BackupService_PropertyChanged;
+
+            autoSaveEnabled = autoBackupService.AutoSaveEnabled;
         }
 
-        void AutoBackupService_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        void BackupService_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName is nameof(AutoBackupService.LastBackupUtc))
-                OnPropertyChanged(e.PropertyName);
+            if (e.PropertyName is nameof(BackupService.LastBackupUtc))
+                OnPropertyChanged(nameof(LastBackupUtc));
         }
 
         partial void OnAutoSaveEnabledChanged(bool value) => autoBackupService.AutoSaveEnabled = value;
@@ -51,38 +54,27 @@ namespace FitISO.Maui.ViewModels
             {
                 IsBusy = true;
 
-                var dbPath = App.DatabasePath;
-                if (!File.Exists(dbPath))
+                if (!backupService.TryPrepareDatabase(out var dbPath))
                 {
                     await Shell.Current.DisplayAlertAsync("Export failed", "No database file was found.", "OK");
                     return;
                 }
 
-                SqliteConnection.ClearAllPools();
-
-                var fileName = $"fitiso_backup_{DateTime.Now:yyyyMMdd_HHmmss}.db3";
-
                 using var stream = File.OpenRead(dbPath);
-                var result = await FileSaver.Default.SaveAsync(fileName, stream, CancellationToken.None);
+                var result = await FileSaver.Default.SaveAsync(backupService.CreateFileName(), stream, CancellationToken.None);
 
                 if (result.IsSuccessful)
                 {
-                    autoBackupService.LastBackupUtc = DateTime.UtcNow;
+                    backupService.RecordBackup();
 
                     _ = Toast.Make("Database exported").Show();
                 }
-                else if (result.Exception is not null)
+                else if (result.Exception is not null and not OperationCanceledException)
                 {
-                    if (result.Exception is OperationCanceledException)
-                        return;
-
                     await Shell.Current.DisplayAlertAsync("Export failed", result.Exception.Message, "OK");
                 }
             }
-            catch (OperationCanceledException)
-            {
-            }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 await Shell.Current.DisplayAlertAsync("Export failed", ex.Message, "OK");
             }
@@ -136,9 +128,9 @@ namespace FitISO.Maui.ViewModels
                     await sourceStream.CopyToAsync(destinationStream);
                 }
 
-                autoBackupService.LastBackupUtc = null;
+                backupService.ResetLastBackup();
 
-                _ = Toast.Make($"Database imported").Show();
+                _ = Toast.Make("Database imported").Show();
                 WeakReferenceMessenger.Default.Send(new DbImportedMessage());
             }
             catch (Exception ex)
