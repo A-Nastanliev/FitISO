@@ -7,7 +7,8 @@
     xmlns:views="clr-namespace:FitISO.Maui.Views"
     Title="FitISO.Maui"
     FlyoutBackgroundColor="{DynamicResource Gray950}"
-    FlyoutBehavior="Flyout">
+    FlyoutBehavior="Flyout"
+    x:Name="Root">
 
     <Shell.FlyoutHeader>
         <views:FlyoutHeaderView x:Name="HeaderSection" />
@@ -21,6 +22,25 @@
                 LastBackupUtc="{Binding LastBackupUtc}" />
         </VerticalStackLayout>
     </Shell.FlyoutFooter>
+
+    <Shell.MenuItemTemplate>
+        <DataTemplate x:DataType="{x:Null}">
+            <Grid HeightRequest="56"
+                  Padding="24,0"
+                  ColumnDefinitions="24,*"
+                  ColumnSpacing="12">
+                <Image Source="{Binding Icon}"
+                       HeightRequest="24"
+                       WidthRequest="24"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Text="{Binding Text}"
+                       FontSize="Small"
+                       TextColor="{DynamicResource Gray100}"
+                       VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
 
     <TabBar Route="main" >
         <Tab Title="Workouts" Route="workouts"
@@ -39,11 +59,13 @@
             <ShellContent ContentTemplate="{DataTemplate views:HistoryPage}" />
         </Tab>
     </TabBar>
-
+    
     <MenuItem Text="Exercises" 
-              IconImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xEB43;'}"
-              Clicked="OnExercisesClicked" />
+              IconImageSource="{FontImageSource FontFamily=MaterialRound, Color={DynamicResource Gray100}, Glyph='&#xEB43;'}"
+              Command="{Binding GoToPageCommand, Source={x:Reference Root}}"
+              CommandParameter="{x:Type views:ExercisesPage}"/>
     <MenuItem Text="Settings"
-              IconImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe8b8;'}"
-              Clicked="OnSettingsClicked" />
+              IconImageSource="{FontImageSource FontFamily=MaterialRound, Color={DynamicResource Gray100}, Glyph='&#xe8b8;'}"
+              Command="{Binding GoToPageCommand, Source={x:Reference Root}}"
+              CommandParameter="{x:Type views:SettingsPage}"/>
 </Shell>

@@ -1,4 +1,5 @@
-﻿using FitISO.Maui.ViewModels;
+﻿using CommunityToolkit.Mvvm.Input;
+using FitISO.Maui.ViewModels;
 using FitISO.Maui.Views;
 using System.ComponentModel;
 
@@ -38,13 +39,11 @@ namespace FitISO.Maui
             }
         }
 
-        private async void OnSettingsClicked(object? sender, EventArgs e) => await GoToFromFlyoutAsync(nameof(SettingsPage));
-        private async void OnExercisesClicked(object? sender, EventArgs e) => await GoToFromFlyoutAsync(nameof(ExercisesPage));
-
-        private async Task GoToFromFlyoutAsync(string route)
+        [RelayCommand]
+        private async Task GoToPageAsync(Type pageType)
         {
             FlyoutIsPresented = false;
-            await GoToAsync(route);
+            await GoToAsync(pageType.Name);
         }
 
         private void OnShellPropertyChanged(object? sender, PropertyChangedEventArgs e)

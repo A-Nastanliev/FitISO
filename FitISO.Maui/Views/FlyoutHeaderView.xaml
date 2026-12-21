@@ -9,7 +9,7 @@
              RestColor="{DynamicResource Gray700}">
 
     <VerticalStackLayout>
-        <VerticalStackLayout Padding="28,28,28,16" Spacing="10">
+        <VerticalStackLayout Padding="24,28,24,16" Spacing="10">
 
             <Label Text="FitISO" FontSize="Title"
                 TextColor="{DynamicResource White}" />
