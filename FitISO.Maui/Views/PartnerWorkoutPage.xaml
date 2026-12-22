@@ -13,10 +13,10 @@
 
     <Grid SafeAreaEdges="None">
         <VerticalStackLayout x:Name="TopCards" Margin="8,16,8,0" Spacing="12" VerticalOptions="Start" ZIndex="1" SafeAreaEdges="None">
-            <views:WorkoutRingView x:Name="WorkoutRing"/>
-            <views:WorkoutCompactBarView x:Name="CompactBar"/>
-            <views:WorkoutSegmentedView x:Name="Segmented"/>
-            <views:WorkoutClassicView x:Name="Classic"/>
+            <views:WorkoutRingView x:Name="WorkoutRing" IsReadOnly="True"/>
+            <views:WorkoutCompactBarView x:Name="CompactBar" IsReadOnly="True"/>
+            <views:WorkoutSegmentedView x:Name="Segmented" IsReadOnly="True"/>
+            <views:WorkoutClassicView x:Name="Classic" IsReadOnly="True"/>
         </VerticalStackLayout>
 
         <ScrollView VerticalScrollBarVisibility="Never">

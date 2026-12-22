@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<views:BaseContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              xmlns:progressBar="clr-namespace:Syncfusion.Maui.Toolkit.ProgressBar;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:views="clr-namespace:FitISO.Maui.Views"
              x:Class="FitISO.Maui.Views.WorkoutSegmentedView"
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
              IsVisible="{Binding IsSegmentedLayout}">
@@ -26,9 +27,16 @@
 
             <Border Grid.Column="1" x:Name="OwnRestTile" x:DataType="vm:RestStopwatchViewModel"
                     StrokeThickness="2" Stroke="Transparent" StrokeShape="RoundRectangle 25"
-                    BackgroundColor="{DynamicResource Gray800}" Padding="16,0"
-                    IsVisible="{Binding IsAvailable}">
+                    BackgroundColor="{DynamicResource Gray800}" Padding="16,0">
                 <Border.Triggers>
+                    <DataTrigger TargetType="Border" Value="False"
+                                 Binding="{Binding IsEnabled}">
+                        <Setter Property="IsVisible" Value="False"/>
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border" Value="True"
+                                 Binding="{Binding IsReadOnly, Source={RelativeSource AncestorType={x:Type views:BaseContentView}}, x:DataType=views:BaseContentView}">
+                        <Setter Property="IsVisible" Value="False"/>
+                    </DataTrigger>
                     <DataTrigger TargetType="Border" Binding="{Binding ShowRunning}" Value="True">
                         <Setter Property="Stroke" Value="{DynamicResource DeleteColor}" />
                     </DataTrigger>
@@ -95,4 +103,4 @@
             </Border>
         </Border>
     </VerticalStackLayout>
-</ContentView>
+</views:BaseContentView>

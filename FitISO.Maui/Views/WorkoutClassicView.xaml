@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<views:BaseContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
+             xmlns:views="clr-namespace:FitISO.Maui.Views"
              x:Class="FitISO.Maui.Views.WorkoutClassicView"
              xmlns:m="clr-namespace:FitISO.Maui.Models"
              x:DataType="m:IWorkoutDisplay"
@@ -59,8 +60,17 @@
         </Border>
 
         <Border x:Name="StopwatchCard" x:DataType="vm:RestStopwatchViewModel" StrokeThickness="0"
-                StrokeShape="RoundRectangle 32" BackgroundColor="{DynamicResource Gray800}" Padding="8"
-                IsVisible="{Binding IsAvailable}">
+                StrokeShape="RoundRectangle 32" BackgroundColor="{DynamicResource Gray800}" Padding="8">
+            <Border.Triggers>
+                <DataTrigger TargetType="Border" Value="False"
+                             Binding="{Binding IsEnabled}">
+                    <Setter Property="IsVisible" Value="False"/>
+                </DataTrigger>
+                <DataTrigger TargetType="Border" Value="True"
+                             Binding="{Binding IsReadOnly, Source={RelativeSource AncestorType={x:Type views:BaseContentView}}, x:DataType=views:BaseContentView}">
+                    <Setter Property="IsVisible" Value="False"/>
+                </DataTrigger>
+            </Border.Triggers>
             <Grid>
                 <Button Text="Start rest" FontSize="Small" FontAttributes="Bold"
                         HeightRequest="48" CornerRadius="24" HorizontalOptions="Fill" VerticalOptions="Center"
@@ -143,4 +153,4 @@
             </Grid>
         </Border>
     </VerticalStackLayout>
-</ContentView>
+</views:BaseContentView>

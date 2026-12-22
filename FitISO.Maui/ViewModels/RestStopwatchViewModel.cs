@@ -24,7 +24,6 @@ namespace FitISO.Maui.ViewModels
         bool restoring;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(IsAvailable))]
         bool isEnabled;
 
         [ObservableProperty]
@@ -41,7 +40,6 @@ namespace FitISO.Maui.ViewModels
         [NotifyPropertyChangedFor(nameof(ShowStopped))]
         bool isStopped;
 
-        public bool IsAvailable => IsEnabled && !ActiveWorkoutState.Instance.IsViewingPartner;
         public bool ShowStart => StartTime is null;
         public bool ShowRunning => StartTime is not null && !IsStopped;
         public bool ShowStopped => StartTime is not null && IsStopped;
@@ -55,7 +53,6 @@ namespace FitISO.Maui.ViewModels
             IsEnabled = settings.RestStopwatchEnabled;
 
             WeakReferenceMessenger.Default.RegisterAll(this);
-            ActiveWorkoutState.Instance.PropertyChanged += ActiveWorkoutState_PropertyChanged;
             activeWorkout.PropertyChanged += ActiveWorkout_PropertyChanged;
 
             RestoreFor(activeWorkout.Workout);
@@ -75,12 +72,6 @@ namespace FitISO.Maui.ViewModels
         {
             if (StartTime is not null)
                 Begin();
-        }
-
-        void ActiveWorkoutState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-        {
-            if (e.PropertyName == nameof(ActiveWorkoutState.IsViewingPartner))
-                OnPropertyChanged(nameof(IsAvailable));
         }
 
         void ActiveWorkout_PropertyChanged(object? sender, PropertyChangedEventArgs e)

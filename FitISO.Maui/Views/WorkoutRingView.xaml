@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<views:BaseContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:mhr="http://mhrastegari.com/progressring"
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
+             xmlns:views="clr-namespace:FitISO.Maui.Views"
              x:Class="FitISO.Maui.Views.WorkoutRingView"
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
              xmlns:m="clr-namespace:FitISO.Maui.Models"
@@ -35,7 +36,17 @@
                        HorizontalTextAlignment="Center" />
 
                 <VerticalStackLayout Grid.Row="1" x:Name="RestTimer" x:DataType="vm:RestStopwatchViewModel"
-                                     VerticalOptions="Start" IsVisible="{Binding IsAvailable}">
+                                     VerticalOptions="Start">
+                    <VerticalStackLayout.Triggers>
+                        <DataTrigger TargetType="VerticalStackLayout" Value="False"
+                                     Binding="{Binding IsEnabled}">
+                            <Setter Property="IsVisible" Value="False"/>
+                        </DataTrigger>
+                        <DataTrigger TargetType="VerticalStackLayout" Value="True"
+                                     Binding="{Binding IsReadOnly, Source={RelativeSource AncestorType={x:Type views:BaseContentView}}, x:DataType=views:BaseContentView}">
+                            <Setter Property="IsVisible" Value="False"/>
+                        </DataTrigger>
+                    </VerticalStackLayout.Triggers>
                     <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
                            FontSize="Large" TextColor="{DynamicResource Gray400}"
                            HorizontalTextAlignment="Center">
@@ -64,8 +75,17 @@
         </Grid>
 
         <VerticalStackLayout Grid.Column="2" x:Name="RestControls" x:DataType="vm:RestStopwatchViewModel"
-                             Spacing="12" HorizontalOptions="Center" VerticalOptions="Center"
-                             IsVisible="{Binding IsAvailable}">
+                             Spacing="12" HorizontalOptions="Center" VerticalOptions="Center">
+            <VerticalStackLayout.Triggers>
+                <DataTrigger TargetType="VerticalStackLayout" Value="False"
+                             Binding="{Binding IsEnabled}">
+                    <Setter Property="IsVisible" Value="False"/>
+                </DataTrigger>
+                <DataTrigger TargetType="VerticalStackLayout" Value="True"
+                             Binding="{Binding IsReadOnly, Source={RelativeSource AncestorType={x:Type views:BaseContentView}}, x:DataType=views:BaseContentView}">
+                    <Setter Property="IsVisible" Value="False"/>
+                </DataTrigger>
+            </VerticalStackLayout.Triggers>
             <ImageButton HeightRequest="50" WidthRequest="50" CornerRadius="25" Padding="8"
                          BackgroundColor="{DynamicResource Gray600}"
                          Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size=18}"
@@ -88,4 +108,4 @@
             </VerticalStackLayout>
         </VerticalStackLayout>
     </Grid>
-</ContentView>
+</views:BaseContentView>

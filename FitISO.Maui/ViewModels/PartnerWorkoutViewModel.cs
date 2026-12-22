@@ -84,8 +84,6 @@ namespace FitISO.Maui.ViewModels
         {
             Deactivate();
 
-            ActiveWorkoutState.Instance.IsViewingPartner = true;
-
             coordinator.PartnerUpdated += OnPartnerUpdated;
             ApplySnapshot(coordinator.PartnerSnapshot);
 
@@ -105,7 +103,6 @@ namespace FitISO.Maui.ViewModels
             }
 
             coordinator.PartnerUpdated -= OnPartnerUpdated;
-            ActiveWorkoutState.Instance.IsViewingPartner = false;
         }
 
         void OnTimerTick(object? sender, EventArgs e) => RefreshPartnerTimes();

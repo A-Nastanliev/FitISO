@@ -3,7 +3,7 @@ using FitISO.Maui.ViewModels;
 
 namespace FitISO.Maui.Views
 {
-    public partial class WorkoutSegmentedView : ContentView
+    public partial class WorkoutSegmentedView : BaseContentView
     {
         public WorkoutSegmentedView()
         {

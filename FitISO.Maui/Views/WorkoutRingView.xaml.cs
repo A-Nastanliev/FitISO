@@ -2,8 +2,7 @@ using FitISO.Maui.ViewModels;
 
 namespace FitISO.Maui.Views
 {
-
-    public partial class WorkoutRingView : ContentView
+    public partial class WorkoutRingView : BaseContentView
     {
         public WorkoutRingView()
         {

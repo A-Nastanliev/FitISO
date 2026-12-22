@@ -2,7 +2,7 @@ using FitISO.Maui.ViewModels;
 
 namespace FitISO.Maui.Views
 {
-    public partial class WorkoutCompactBarView : ContentView
+    public partial class WorkoutCompactBarView : BaseContentView
     {
         public WorkoutCompactBarView()
         {
