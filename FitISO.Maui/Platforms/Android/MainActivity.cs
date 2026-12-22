@@ -31,6 +31,7 @@ namespace FitISO.Maui
 
         RestPipActionReceiver? pipReceiver;
         RestStopwatchViewModel? restStopwatch;
+        IActiveWorkoutProvider? activeWorkout;
 
         protected override void AttachBaseContext(Context @base)
         {
@@ -62,14 +63,19 @@ namespace FitISO.Maui
             if (restStopwatch is not null)
                 restStopwatch.PropertyChanged += RestStopwatch_PropertyChanged;
 
-            ActiveWorkoutState.Instance.PropertyChanged += ActiveWorkoutState_PropertyChanged;
-            if (ActiveWorkoutState.Instance.HasActiveWorkout)
-                RequestNotificationPermissionIfNeeded();
+            activeWorkout = IPlatformApplication.Current?.Services.GetService<IActiveWorkoutProvider>();
+            if (activeWorkout is not null)
+            {
+                activeWorkout.PropertyChanged += ActiveWorkout_PropertyChanged;
+                if (activeWorkout.HasActiveWorkout)
+                    RequestNotificationPermissionIfNeeded();
+            }
         }
 
         protected override void OnDestroy()
         {
-            ActiveWorkoutState.Instance.PropertyChanged -= ActiveWorkoutState_PropertyChanged;
+            if (activeWorkout is not null)
+                activeWorkout.PropertyChanged -= ActiveWorkout_PropertyChanged;
 
             if (restStopwatch is not null)
                 restStopwatch.PropertyChanged -= RestStopwatch_PropertyChanged;
@@ -107,9 +113,9 @@ namespace FitISO.Maui
             _ = service.TryStartFavouriteWorkoutAsync();
         }
 
-        void ActiveWorkoutState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        void ActiveWorkout_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(ActiveWorkoutState.HasActiveWorkout) && ActiveWorkoutState.Instance.HasActiveWorkout)
+            if (e.PropertyName == nameof(IActiveWorkoutProvider.HasActiveWorkout) && activeWorkout?.HasActiveWorkout == true)
                 RequestNotificationPermissionIfNeeded();
         }
 

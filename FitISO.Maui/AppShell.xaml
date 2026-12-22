@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:FitISO.Maui"
     xmlns:views="clr-namespace:FitISO.Maui.Views"
+    xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
     Title="FitISO.Maui"
     FlyoutBackgroundColor="{DynamicResource Gray950}"
     FlyoutBehavior="Flyout"
@@ -48,9 +49,9 @@
             <ShellContent ContentTemplate="{DataTemplate views:WorkoutTemplatesPage}" />
         </Tab>
 
-        <Tab Title="Active" Route="active" Shell.FlyoutBehavior="Disabled"
+        <Tab x:Name="ActiveTab" Title="Active" Route="active" Shell.FlyoutBehavior="Disabled"
              Icon="{FontImageSource FontFamily=MaterialRound, Glyph='&#xe1c4;'}"
-             IsVisible="{Binding Source={x:Static local:ActiveWorkoutState.Instance}, Path=HasActiveWorkout}">
+             IsVisible="{Binding HasActiveWorkout, x:DataType=vm:IActiveWorkoutProvider}">
             <ShellContent ContentTemplate="{DataTemplate views:ActiveWorkoutPage}" />
         </Tab>
 
@@ -59,8 +60,8 @@
             <ShellContent ContentTemplate="{DataTemplate views:HistoryPage}" />
         </Tab>
     </TabBar>
-    
-    <MenuItem Text="Exercises" 
+
+    <MenuItem Text="Exercises"
               IconImageSource="{FontImageSource FontFamily=MaterialRound, Color={DynamicResource Gray100}, Glyph='&#xEB43;'}"
               Command="{Binding GoToPageCommand, Source={x:Reference Root}}"
               CommandParameter="{x:Type views:ExercisesPage}"/>

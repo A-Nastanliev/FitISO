@@ -11,9 +11,6 @@ namespace FitISO.Maui
         }
 
         [ObservableProperty]
-        bool hasActiveWorkout;
-
-        [ObservableProperty]
         bool isActiveWorkoutPageVisible;
 
         [ObservableProperty]

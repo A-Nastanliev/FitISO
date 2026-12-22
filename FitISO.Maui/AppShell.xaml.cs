@@ -9,7 +9,7 @@ namespace FitISO.Maui
     {
         public static string? PendingRoute { get; set; }
 
-        public AppShell(BackupSettingsViewModel backup, FlyoutHeaderViewModel flyoutHeader)
+        public AppShell(BackupSettingsViewModel backup, FlyoutHeaderViewModel flyoutHeader, IActiveWorkoutProvider activeWorkout)
         {
             InitializeComponent();
 #if ANDROID
@@ -18,6 +18,7 @@ namespace FitISO.Maui
 
             BackupFooter.BindingContext = backup;
             HeaderSection.BindingContext = flyoutHeader;
+            ActiveTab.BindingContext = activeWorkout;
             _ = flyoutHeader.RefreshAsync();
 
             PropertyChanged += OnShellPropertyChanged;

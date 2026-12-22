@@ -14,7 +14,7 @@ namespace FitISO.Maui.Platforms.Android
 
         readonly Context context;
         readonly NotificationManager? notificationManager;
-        ActiveWorkoutViewModel? viewModel;
+        IActiveWorkoutProvider? activeWorkout;
         Workout? observedWorkout;
 
         public static WorkoutNotificationManager? Instance { get; private set; }
@@ -37,30 +37,22 @@ namespace FitISO.Maui.Platforms.Android
         {
             CreateChannel();
 
-            viewModel = IPlatformApplication.Current?.Services.GetService<ActiveWorkoutViewModel>();
+            activeWorkout = IPlatformApplication.Current?.Services.GetService<IActiveWorkoutProvider>();
 
-            ActiveWorkoutState.Instance.PropertyChanged += ActiveWorkoutState_PropertyChanged;
-
-            if (viewModel is not null)
+            if (activeWorkout is not null)
             {
-                viewModel.PropertyChanged += ViewModel_PropertyChanged;
-                ObserveWorkout(viewModel.Workout);
+                activeWorkout.PropertyChanged += ActiveWorkout_PropertyChanged;
+                ObserveWorkout(activeWorkout.Workout);
             }
 
             Update();
         }
 
-        void ActiveWorkoutState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        void ActiveWorkout_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(ActiveWorkoutState.HasActiveWorkout))
-                Update();
-        }
+            if (e.PropertyName != nameof(IActiveWorkoutProvider.Workout)) return;
 
-        void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-        {
-            if (e.PropertyName != nameof(ActiveWorkoutViewModel.Workout)) return;
-
-            ObserveWorkout(viewModel?.Workout);
+            ObserveWorkout(activeWorkout?.Workout);
             Update();
         }
 
@@ -85,9 +77,9 @@ namespace FitISO.Maui.Platforms.Android
 
         public void Update()
         {
-            var workout = viewModel?.Workout;
+            var workout = activeWorkout?.Workout;
 
-            if (!ActiveWorkoutState.Instance.HasActiveWorkout || workout?.StartTime is not DateTime start)
+            if (activeWorkout?.HasActiveWorkout != true || workout?.StartTime is not DateTime start)
             {
                 notificationManager?.Cancel(NotificationId);
                 return;

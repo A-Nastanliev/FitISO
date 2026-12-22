@@ -14,10 +14,12 @@ namespace FitISO.Maui.ViewModels
           IRecipient<WorkoutFinishedMessage>, IRecipient<ExerciseUpdatedMessage>, IRecipient<DbImportedMessage>
     {
         readonly WorkoutService workoutService;
+        readonly IActiveWorkoutProvider activeWorkout;
 
-        public HistoryPageViewModel(WorkoutService workoutService)
+        public HistoryPageViewModel(WorkoutService workoutService, IActiveWorkoutProvider activeWorkout)
         {
             this.workoutService = workoutService;
+            this.activeWorkout = activeWorkout;
         }
 
         protected override int BatchSize => 6;
@@ -75,13 +77,12 @@ namespace FitISO.Maui.ViewModels
         [RelayCommand]
         public async Task StartWorkout(Workout workout)
         {
-            if (ActiveWorkoutState.Instance.HasActiveWorkout) return;
+            if (activeWorkout.HasActiveWorkout) return;
 
             try
             {
                 Workout startWorkout = new Workout(await workoutService.StartFromWorkoutAsync(workout.Id));
                 WeakReferenceMessenger.Default.Send(new WorkoutStartedMessage(startWorkout));
-                ActiveWorkoutState.Instance.HasActiveWorkout = true;
                 await Shell.Current.GoToAsync("//active");
             }
             catch (Exception ex)

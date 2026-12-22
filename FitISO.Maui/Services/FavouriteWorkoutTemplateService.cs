@@ -2,6 +2,8 @@
 using FitISO.Maui.Messages;
 using FitISO.Maui.Models;
 using FitISO.Services;
+using FitISO.Maui.ViewModels;
+
 #if ANDROID
 using Android.Content;
 using FitISO.Maui.Platforms.Android;
@@ -15,10 +17,12 @@ namespace FitISO.Maui.Services
         const string FavoriteTemplateIdKey = "FavouriteWorkoutTemplateId";
 
         readonly WorkoutService workoutService;
+        readonly IActiveWorkoutProvider activeWorkout;
 
-        public FavouriteWorkoutTemplateService(WorkoutService workoutService)
+        public FavouriteWorkoutTemplateService(WorkoutService workoutService, IActiveWorkoutProvider activeWorkout)
         {
             this.workoutService = workoutService;
+            this.activeWorkout = activeWorkout;
             WeakReferenceMessenger.Default.RegisterAll(this);
 #if ANDROID
             FavouriteWorkoutShortcutHelper.Update(ReadWidgetSnapshot());
@@ -59,7 +63,7 @@ namespace FitISO.Maui.Services
 
         public async Task TryStartFavouriteWorkoutAsync()
         {
-            if (ActiveWorkoutState.Instance.HasActiveWorkout)
+            if (activeWorkout.HasActiveWorkout)
                 return;
 
             var templateId = await GetFavoriteTemplateIdAsync();
@@ -70,14 +74,13 @@ namespace FitISO.Maui.Services
             {
                 var started = new Workout(await workoutService.StartFromTemplateAsync(templateId.Value));
 
-                if (ActiveWorkoutState.Instance.HasActiveWorkout)
+                if (activeWorkout.HasActiveWorkout)
                 {
                     await workoutService.DeleteAsync(started.Id);
                     return;
                 }
 
                 WeakReferenceMessenger.Default.Send(new WorkoutStartedMessage(started));
-                ActiveWorkoutState.Instance.HasActiveWorkout = true;
 
                 await WaitForShellAsync();
             }

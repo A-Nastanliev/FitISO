@@ -22,7 +22,10 @@ namespace FitISO.Maui.ViewModels
         IRecipient<WorkoutLayoutChangedMessage>, IActiveWorkoutProvider, IWorkoutDisplay
     {
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasActiveWorkout))]
         Workout workout = new();
+
+        public bool HasActiveWorkout => Workout.Id != 0;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(DisplayDuration))]
@@ -370,7 +373,6 @@ namespace FitISO.Maui.ViewModels
             {
                 Stop();
                 await workoutService.DeleteAsync(Workout.Id);
-                ActiveWorkoutState.Instance.HasActiveWorkout = false;
                 _ = Toast.Make($"{Workout.Name} terminated").Show();
                 Workout = new();
             }
@@ -393,7 +395,7 @@ namespace FitISO.Maui.ViewModels
             Stop();
             await Shell.Current.GoToAsync("//main/history");
             WeakReferenceMessenger.Default.Send(new WorkoutFinishedMessage(Workout));
-            ActiveWorkoutState.Instance.HasActiveWorkout = false;
+            Workout = new();
         }
 
         [RelayCommand]
@@ -430,14 +432,14 @@ namespace FitISO.Maui.ViewModels
         {
             var activeWorkout = await workoutService.GetActiveWorkoutAsync();
 
-            if (activeWorkout != null && activeWorkout?.Id != 0)
+            if (activeWorkout != null && activeWorkout.Id != 0)
             {
                 Workout = new Workout(activeWorkout);
-                ActiveWorkoutState.Instance.HasActiveWorkout = true;
             }
             else
             {
-                ActiveWorkoutState.Instance.HasActiveWorkout = false;
+                Stop();
+                Workout = new();
             }
         }
 

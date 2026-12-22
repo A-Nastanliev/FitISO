@@ -15,19 +15,21 @@ namespace FitISO.Maui
         private readonly AccentThemeService _accentThemeService;
         private readonly BackupSettingsViewModel _backupViewModel;
         private readonly FlyoutHeaderViewModel _flyoutHeaderViewModel;
+        private readonly IActiveWorkoutProvider _activeWorkoutProvider;
 
         public const string DatabaseFileName = "fitiso.db3";
 
         public static string DatabasePath => Path.Combine(FileSystem.AppDataDirectory, DatabaseFileName);
 
         public App(WorkoutService workoutService, AccentThemeService accentThemeService, BackupSettingsViewModel backupSettingsViewModel,
-            FlyoutHeaderViewModel flyoutHeaderViewModel)
+            FlyoutHeaderViewModel flyoutHeaderViewModel, IActiveWorkoutProvider activeWorkoutProvider)
         {
             InitializeComponent();
             _workoutService = workoutService;
             _accentThemeService = accentThemeService;
             _backupViewModel = backupSettingsViewModel;
             _flyoutHeaderViewModel = flyoutHeaderViewModel;
+            _activeWorkoutProvider = activeWorkoutProvider;
 
             ApplySavedAccentTheme(accentThemeService);
 
@@ -84,17 +86,14 @@ namespace FitISO.Maui
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            var window = new Window(new AppShell(_backupViewModel, _flyoutHeaderViewModel));
+            var window = new Window(new AppShell(_backupViewModel, _flyoutHeaderViewModel, _activeWorkoutProvider));
 
             window.Created += async (sender, args) =>
             {
                 var activeWorkout = await _workoutService.GetActiveWorkoutAsync();
 
-                if (activeWorkout != null && activeWorkout?.Id != 0)
-                {
+                if (activeWorkout != null && activeWorkout.Id != 0)
                     WeakReferenceMessenger.Default.Send(new WorkoutStartedMessage(new FitISO.Maui.Models.Workout(activeWorkout)));
-                    ActiveWorkoutState.Instance.HasActiveWorkout = true;
-                }
             };
 
             return window;

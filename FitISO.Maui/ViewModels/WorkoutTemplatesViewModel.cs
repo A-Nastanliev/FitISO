@@ -19,13 +19,15 @@ namespace FitISO.Maui.ViewModels
         readonly WorkoutService workoutService;
         readonly WorkoutExerciseService workoutExerciseService;
         readonly FavouriteWorkoutTemplateService favoriteWorkoutTemplateService;
+        readonly IActiveWorkoutProvider activeWorkout;
 
         public WorkoutTemplatesViewModel(WorkoutService workoutService, WorkoutExerciseService workoutExerciseService,
-            FavouriteWorkoutTemplateService favoriteWorkoutTemplateService)
+            FavouriteWorkoutTemplateService favoriteWorkoutTemplateService, IActiveWorkoutProvider activeWorkout)
         {
             this.workoutService = workoutService;
             this.workoutExerciseService = workoutExerciseService;
             this.favoriteWorkoutTemplateService = favoriteWorkoutTemplateService;
+            this.activeWorkout = activeWorkout;
             Items.CollectionChanged += Items_CollectionChanged;
         }
 
@@ -113,13 +115,12 @@ namespace FitISO.Maui.ViewModels
         [RelayCommand]
         public async Task StartWorkout(Workout workout)
         {
-            if (ActiveWorkoutState.Instance.HasActiveWorkout) return;
+            if (activeWorkout.HasActiveWorkout) return;
 
             try
             {
                 Workout startWorkout = new Workout(await workoutService.StartFromTemplateAsync(workout.Id));
                 WeakReferenceMessenger.Default.Send(new WorkoutStartedMessage(startWorkout));
-                ActiveWorkoutState.Instance.HasActiveWorkout = true;
                 await Shell.Current.GoToAsync("//active");
             }
             catch (Exception ex)
