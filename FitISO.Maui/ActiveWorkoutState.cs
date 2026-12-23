@@ -11,9 +11,6 @@ namespace FitISO.Maui
         }
 
         [ObservableProperty]
-        bool isActiveWorkoutPageVisible;
-
-        [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsNotInPipMode))]
         bool isInPipMode;
 

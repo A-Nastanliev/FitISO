@@ -34,7 +34,6 @@ public partial class ActiveWorkoutPage : ContentPage
     {
         base.OnAppearing();
         viewModel.EnsureTimerRunning();
-        ActiveWorkoutState.Instance.IsActiveWorkoutPageVisible = true;
 
         if (trainTogether is not null)
         {
@@ -48,7 +47,6 @@ public partial class ActiveWorkoutPage : ContentPage
         base.OnDisappearing();
         viewModel.Stop();
         voiceLogging.Cancel();
-        ActiveWorkoutState.Instance.IsActiveWorkoutPageVisible = false;
 
         if (trainTogether is not null)
             trainTogether.PropertyChanged -= OnTrainTogetherPropertyChanged;

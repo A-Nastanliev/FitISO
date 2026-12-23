@@ -9,6 +9,7 @@ using AndroidX.Core.Content;
 using FitISO.Maui.Platforms.Android;
 using FitISO.Maui.Services;
 using FitISO.Maui.ViewModels;
+using FitISO.Maui.Views;
 using System.ComponentModel;
 
 namespace FitISO.Maui
@@ -140,7 +141,7 @@ namespace FitISO.Maui
             base.OnUserLeaveHint();
 
             if (!OperatingSystem.IsAndroidVersionAtLeast(26)) return;
-            if (!ActiveWorkoutState.Instance.IsActiveWorkoutPageVisible) return;
+            if (Shell.Current?.CurrentPage is not ActiveWorkoutPage) return;
             if (restStopwatch?.StartTime is null) return;
 
             ActiveWorkoutState.Instance.IsInPipMode = true;
