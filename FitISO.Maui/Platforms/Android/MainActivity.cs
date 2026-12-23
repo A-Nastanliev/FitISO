@@ -11,6 +11,8 @@ using FitISO.Maui.Services;
 using FitISO.Maui.ViewModels;
 using FitISO.Maui.Views;
 using System.ComponentModel;
+using CommunityToolkit.Mvvm.Messaging;
+using FitISO.Maui.Messages;
 
 namespace FitISO.Maui
 {
@@ -144,17 +146,20 @@ namespace FitISO.Maui
             if (Shell.Current?.CurrentPage is not ActiveWorkoutPage) return;
             if (restStopwatch?.StartTime is null) return;
 
-            ActiveWorkoutState.Instance.IsInPipMode = true;
+            SendPipMode(true);
 
             if (!EnterPictureInPictureMode(BuildPipParams()))
-                ActiveWorkoutState.Instance.IsInPipMode = false;
+                SendPipMode(false);
         }
 
         public override void OnPictureInPictureModeChanged(bool isInPictureInPictureMode, Configuration? newConfig)
         {
             base.OnPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
-            ActiveWorkoutState.Instance.IsInPipMode = isInPictureInPictureMode;
+            SendPipMode(isInPictureInPictureMode);
         }
+
+        static void SendPipMode(bool isInPipMode) =>
+            WeakReferenceMessenger.Default.Send(new PipModeChangedMessage(isInPipMode));
 
         void RestStopwatch_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {

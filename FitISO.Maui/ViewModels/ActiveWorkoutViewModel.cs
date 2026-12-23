@@ -19,13 +19,19 @@ namespace FitISO.Maui.ViewModels
 {
     public partial class ActiveWorkoutViewModel : ObservableObject, IRecipient<WorkoutStartedMessage>, IRecipient<DbImportedMessage>,
         IRecipient<ExerciseUpdatedMessage>, IRecipient<RestStopwatchEnabledChangedMessage>, IRecipient<ProgressCardEnabledChangedMessage>,
-        IRecipient<WorkoutLayoutChangedMessage>, IActiveWorkoutProvider, IWorkoutDisplay
+        IRecipient<WorkoutLayoutChangedMessage>, IRecipient<PipModeChangedMessage>, IActiveWorkoutProvider, IWorkoutDisplay
     {
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasActiveWorkout))]
         Workout workout = new();
 
         public bool HasActiveWorkout => Workout.Id != 0;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsNotInPipMode))]
+        bool isInPipMode;
+
+        public bool IsNotInPipMode => !IsInPipMode;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(DisplayDuration))]
@@ -455,5 +461,7 @@ namespace FitISO.Maui.ViewModels
             }
             RaiseStateChanged();
         }
+
+        public void Receive(PipModeChangedMessage message) => IsInPipMode = message.Value;
     }
 }

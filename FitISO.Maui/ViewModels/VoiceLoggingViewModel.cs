@@ -10,7 +10,7 @@ using System.Globalization;
 
 namespace FitISO.Maui.ViewModels
 {
-    public partial class VoiceLoggingViewModel : ObservableObject, IRecipient<VoiceLoggingEnabledChangedMessage>
+    public partial class VoiceLoggingViewModel : ObservableObject, IRecipient<VoiceLoggingEnabledChangedMessage>, IRecipient<PipModeChangedMessage>
     {
         static readonly CultureInfo VoiceCulture = new("en-US");
 
@@ -35,16 +35,9 @@ namespace FitISO.Maui.ViewModels
             IsEnabled = voiceLoggingSettingsService.VoiceLoggingEnabled;
 
             WeakReferenceMessenger.Default.RegisterAll(this);
-            ActiveWorkoutState.Instance.PropertyChanged += ActiveWorkoutState_PropertyChanged;
         }
 
         public void Receive(VoiceLoggingEnabledChangedMessage message) => IsEnabled = message.Value;
-
-        void ActiveWorkoutState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-        {
-            if (e.PropertyName == nameof(ActiveWorkoutState.IsInPipMode) && ActiveWorkoutState.Instance.IsInPipMode)
-                Cancel();
-        }
 
         public void Cancel() => voiceCts?.Cancel();
 
@@ -127,6 +120,12 @@ namespace FitISO.Maui.ViewModels
             int setNumber = workoutExercise.Sets.IndexOf(set) + 1;
             string weightText = set.Weight is double w ? $"{w:0.##} kg" : "no weight";
             _ = Toast.Make($"{workoutExercise.Exercise.Name} · set {setNumber}: {weightText} × {set.Reps}").Show();
+        }
+
+        public void Receive(PipModeChangedMessage message)
+        {
+            if (message.Value)
+                Cancel();
         }
     }
 }

@@ -11,8 +11,8 @@
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
              x:Name="Root"
              Title="Active"
-             Shell.TabBarIsVisible="{Binding IsNotInPipMode, Source={x:Static local:ActiveWorkoutState.Instance}, x:DataType='local:ActiveWorkoutState'}"
-             Shell.NavBarIsVisible="{Binding IsNotInPipMode, Source={x:Static local:ActiveWorkoutState.Instance}, x:DataType='local:ActiveWorkoutState'}">
+             Shell.TabBarIsVisible="{Binding IsNotInPipMode}"
+             Shell.NavBarIsVisible="{Binding IsNotInPipMode}">
 
     <Shell.TitleView>
         <Grid Padding="10,0">
@@ -25,13 +25,13 @@
 
     <Grid SafeAreaEdges="None">
         <VerticalStackLayout x:Name="TopCards" Margin="8,16,8,0" Spacing="12" VerticalOptions="Start" ZIndex="1" SafeAreaEdges="None"
-            IsVisible="{Binding IsNotInPipMode, Source={x:Static local:ActiveWorkoutState.Instance}, x:DataType='local:ActiveWorkoutState'}">
+            IsVisible="{Binding IsNotInPipMode}">
             <views:WorkoutRingView x:Name="WorkoutRing"/>
             <views:WorkoutCompactBarView x:Name="CompactBar"/>
             <views:WorkoutSegmentedView x:Name="Segmented"/>
             <views:WorkoutClassicView x:Name="Classic"/>
         </VerticalStackLayout>
-        <Grid IsVisible="{Binding IsInPipMode, Source={x:Static local:ActiveWorkoutState.Instance}, x:DataType='local:ActiveWorkoutState'}"
+        <Grid IsVisible="{Binding IsInPipMode}"
             BackgroundColor="{DynamicResource Gray900}">
             <Grid x:Name="PipRest" x:DataType="vm:RestStopwatchViewModel">
                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8" IsVisible="{Binding ShowRunning}">
@@ -47,14 +47,14 @@
             </Grid>
         </Grid>
         <CollectionView VerticalOptions="Fill"
-            IsVisible="{Binding IsNotInPipMode, Source={x:Static local:ActiveWorkoutState.Instance}, x:DataType='local:ActiveWorkoutState'}"
+            IsVisible="{Binding IsNotInPipMode}"
             ItemsSource="{Binding Workout.WorkoutExercises}" Margin="0,0,0,6" SelectionMode="None" VerticalScrollBarVisibility="Never">
             <CollectionView.Header>
                 <VerticalStackLayout>
                     <BoxView Color="Transparent" BackgroundColor="Transparent" Background="Transparent">
                         <BoxView.HeightRequest>
                             <MultiBinding Converter="{StaticResource VisibilityAwareHeightConverter}" ConverterParameter="32">
-                                <Binding Path="IsNotInPipMode" Source="{x:Static local:ActiveWorkoutState.Instance}"/>
+                                <Binding Path="IsNotInPipMode"/>
                                 <Binding Path="Height" Source="{x:Reference TopCards}"/>
                             </MultiBinding>
                         </BoxView.HeightRequest>
