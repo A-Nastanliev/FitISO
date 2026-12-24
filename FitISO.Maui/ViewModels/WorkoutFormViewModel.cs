@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
 using FitISO.Maui.Models;
+using FitISO.Maui.Views;
 using FitISO.Services;
 using System;
 using System.Collections.Generic;
@@ -21,20 +22,21 @@ namespace FitISO.Maui.ViewModels
         Workout navigationWorkout = new();
 
         [ObservableProperty]
-        ExerciseCollection exerciseCollection;
-
-        [ObservableProperty]
-        Exercise selectedExercise;
+        int totalSets;
 
         bool isEditMode;
 
         readonly WorkoutService workoutService;
 
-        public WorkoutFormViewModel(WorkoutService workoutService, ExerciseCollection exerciseCollection)
+        readonly IServiceProvider serviceProvider;
+
+        public WorkoutFormViewModel(WorkoutService workoutService, IServiceProvider serviceProvider)
         {
             this.workoutService = workoutService;
-            ExerciseCollection = exerciseCollection;
+            this.serviceProvider = serviceProvider;
         }
+
+        void UpdateTotalSets() => TotalSets = Workout.WorkoutExercises.Sum(we => we.SetCount);
 
         [RelayCommand]
         public async Task Save()
@@ -87,7 +89,7 @@ namespace FitISO.Maui.ViewModels
                     await NavigateBack();
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 await Shell.Current.DisplayAlertAsync(ex.Message, ex.InnerException?.ToString(), "ok");
             }
@@ -99,6 +101,7 @@ namespace FitISO.Maui.ViewModels
         {
             workoutExercise.Sets.Add(new Set());
             workoutExercise.SetCount = workoutExercise.Sets.Count;
+            UpdateTotalSets();
         }
 
 
@@ -111,6 +114,7 @@ namespace FitISO.Maui.ViewModels
             {
                 Workout.WorkoutExercises.Remove(workoutExercise);
             }
+            UpdateTotalSets();
         }
 
         [RelayCommand]
@@ -120,23 +124,34 @@ namespace FitISO.Maui.ViewModels
         }
 
 
-        partial void OnSelectedExerciseChanged(Exercise value)
+        [RelayCommand]
+        public async Task AddExercise()
         {
-            if(value is not null)
+            var popup = serviceProvider.GetRequiredService<SelectExercisePopupPage>();
+            var viewModel = (SelectExercisePopupViewModel)popup.BindingContext;
+
+            await Shell.Current.Navigation.PushModalAsync(popup);
+
+            var exercise = await viewModel.Result;
+
+            await Task.Yield();
+
+            if (exercise is null) return;
+
+            Workout.WorkoutExercises.Add(new WorkoutExercise
             {
-                Workout.WorkoutExercises.Add(new WorkoutExercise
-                {
-                    Exercise = value,
-                    Sets = new ObservableCollection<Set> { new Set() },
-                    SetCount = 1
-                });
-                SelectedExercise = null;
-            }
+                Exercise = exercise,
+                Sets = new ObservableCollection<Set> { new Set() },
+                SetCount = 1
+            });
+            UpdateTotalSets();
         }
 
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)
         {
+            if (isEditMode) return;
+
             if (query.TryGetValue($"{nameof(NavigationWorkout)}", out var obj) && obj is Workout workout)
             {
                 NavigationWorkout = workout;
@@ -160,6 +175,7 @@ namespace FitISO.Maui.ViewModels
                 }
                 Workout.Id = workout.Id;
                 Workout.Name = workout.Name;
+                UpdateTotalSets();
             }
         }
     }

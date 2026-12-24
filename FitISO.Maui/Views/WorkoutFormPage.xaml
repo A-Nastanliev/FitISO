@@ -6,75 +6,103 @@
              xmlns:views="clr-namespace:FitISO.Maui.Views"
              xmlns:models="clr-namespace:FitISO.Maui.Models"
              x:DataType="vm:WorkoutFormViewModel"
-             xmlns:local="clr-namespace:FitISO.Maui"
              Shell.TabBarIsVisible="False"
              Shell.FlyoutBehavior="Disabled"
              x:Name="Root" >
 
     <Shell.TitleView>
-        <Grid ColumnDefinitions="*, 56">
-            <Entry Placeholder="Workout Name" FontSize="Medium" MaxLength="40" Text="{Binding Workout.Name}" Grid.Column="0"
-                VerticalTextAlignment="Center" HorizontalTextAlignment="Center" HorizontalOptions="Fill"/>
-            <ImageButton HorizontalOptions="Center" VerticalOptions="Center"  
-                Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE161;', Size=32}" Grid.Column="1" Command="{Binding SaveCommand}"/>
+        <Grid Padding="0,0,16,0">
+            <Button Text="Save" Command="{Binding SaveCommand}"
+                HorizontalOptions="End" VerticalOptions="Center"
+                HeightRequest="40" CornerRadius="20" Padding="24,0"
+                FontAttributes="Bold"
+                BackgroundColor="{DynamicResource ChartAccentColor}"
+                TextColor="{DynamicResource Gray950}"/>
         </Grid>
     </Shell.TitleView>
 
-    <Grid>
-        <CollectionView VerticalOptions="Fill"  RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
-            ItemsUpdatingScrollMode="KeepScrollOffset"
-            ItemsSource="{Binding ExerciseCollection.Items}" Margin="16,6" SelectionMode="Single" SelectedItem="{Binding SelectedExercise}"
-            RemainingItemsThresholdReachedCommand="{Binding ExerciseCollection.LoadCommand}">
+    <Grid SafeAreaEdges="Container">
+        <ScrollView VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Padding="16,16,16,96">
 
-            <CollectionView.EmptyView>
-                <Label  Text="No exercises found"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"/>
-            </CollectionView.EmptyView>
+                <views:TitleEntry Text="{Binding Workout.Name}" Placeholder="Workout name"
+                                  MaxLength="40" FontSize="32"
+                                  BackgroundColor="Transparent"
+                                  Margin="8,0"/>
 
-            <CollectionView.Header>
-                <VerticalStackLayout>
-                    <CollectionView  VerticalOptions="Fill"  RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never" 
-                        ItemsSource="{Binding Workout.WorkoutExercises}" SelectionMode="None">
-                        <CollectionView.ItemTemplate>
+                <HorizontalStackLayout Margin="8,0,8,20">
+                    <Label Text="{Binding Workout.WorkoutExercises.Count, StringFormat='{0} exercises'}"
+                           FontSize="Small" TextColor="{DynamicResource Gray300}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding Workout.WorkoutExercises.Count}" Value="1">
+                                <Setter Property="Text" Value="1 exercise"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Label Text="{Binding TotalSets, StringFormat=' · {0} sets'}"
+                           FontSize="Small" TextColor="{DynamicResource Gray300}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding TotalSets}" Value="1">
+                                <Setter Property="Text" Value=" · 1 set"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </HorizontalStackLayout>
+                <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" BackgroundColor="Transparent">
+                    <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding Workout.WorkoutExercises}">
+                        <BindableLayout.EmptyView>
+                            <Label Text="No exercises yet" TextColor="{DynamicResource Gray400}"
+                                   HorizontalOptions="Center" Margin="0,48"/>
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:WorkoutExercise">
                                 <SwipeView>
                                     <SwipeView.RightItems>
                                         <SwipeItems Mode="Execute">
                                             <SwipeItem Text="" BackgroundColor="Transparent"
-                                              Command="{Binding BindingContext.DecreaseSetsCommand, Source={x:Reference Root}}"
-                                              CommandParameter="{Binding .}" />
+                                                Command="{Binding BindingContext.DecreaseSetsCommand, Source={x:Reference Root}}"
+                                                CommandParameter="{Binding .}"/>
                                         </SwipeItems>
                                     </SwipeView.RightItems>
                                     <SwipeView.LeftItems>
                                         <SwipeItems Mode="Execute">
                                             <SwipeItem Text="" BackgroundColor="Transparent"
-                                              Command="{Binding BindingContext.IncreaseSetsCommand, Source={x:Reference Root}}"
-                                              CommandParameter="{Binding .}" />
+                                                Command="{Binding BindingContext.IncreaseSetsCommand, Source={x:Reference Root}}"
+                                                CommandParameter="{Binding .}"/>
                                         </SwipeItems>
                                     </SwipeView.LeftItems>
 
-                                    <Border StrokeShape="RoundRectangle 20" StrokeThickness="0" BackgroundColor="{DynamicResource Gray700}" Margin="0,4">
-                                        <Grid Padding="12,8" ColumnDefinitions="10*, *" >
-                                            <Label Text="{Binding Exercise.Name}" TextColor="White" VerticalOptions="Center"/>
-                                            <Label Grid.Column="1" Text="{Binding SetCount}" TextColor="White" VerticalOptions="Center"/>
+                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 6"
+                                            BackgroundColor="{DynamicResource Gray900}">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12"
+                                              Padding="20,12" MinimumHeightRequest="56">
+                                            <Label Text="{Binding Exercise.Name}" TextColor="White"
+                                                   FontAttributes="Bold" VerticalOptions="Center"
+                                                   LineBreakMode="TailTruncation" MaxLines="1"/>
+                                            <Label Grid.Column="1" Text="{Binding SetCount, StringFormat='{0} sets'}"
+                                                   TextColor="{DynamicResource Gray200}" VerticalOptions="Center">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding SetCount}" Value="1">
+                                                        <Setter Property="Text" Value="1 set"/>
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
                                         </Grid>
                                     </Border>
                                 </SwipeView>
                             </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-                    <BoxView HeightRequest="1" Margin="0,6" Color="{DynamicResource Gray600}"/>
-                </VerticalStackLayout>
-            </CollectionView.Header>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
 
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <views:ExerciseView
-                                   x:DataType="views:ExerciseView" Margin="0,4" />
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-
-        </CollectionView>
+        <Button Text="Add exercise" Command="{Binding AddExerciseCommand}"
+                HorizontalOptions="End" VerticalOptions="End" Margin="16"
+                HeightRequest="56" CornerRadius="16" Padding="20,0"
+                ContentLayout="Left,12"
+                ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size=24, Color={DynamicResource Gray950}}"
+                BackgroundColor="{DynamicResource ChartAccentColor}"
+                TextColor="{DynamicResource Gray950}"/>
     </Grid>
 </ContentPage>
