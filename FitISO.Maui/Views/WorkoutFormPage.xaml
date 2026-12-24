@@ -20,57 +20,61 @@
         </Grid>
     </Shell.TitleView>
 
-    <ScrollView VerticalScrollBarVisibility="Never">
-        <VerticalStackLayout Padding="0, 4" Spacing="6">
-            <CollectionView  VerticalOptions="Fill"  RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never" Margin="16,6"
-                       ItemsSource="{Binding Workout.WorkoutExercises}" SelectionMode="None">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="models:WorkoutExercise">
-                        <SwipeView>
-                            <SwipeView.RightItems>
-                                <SwipeItems Mode="Execute">
-                                    <SwipeItem Text="" BackgroundColor="Transparent"
-                                               Command="{Binding BindingContext.DecreaseSetsCommand, Source={x:Reference Root}}"
-                                               CommandParameter="{Binding .}" />
-                                </SwipeItems>
-                            </SwipeView.RightItems>
-                            <SwipeView.LeftItems>
-                                <SwipeItems Mode="Execute">
-                                    <SwipeItem Text="" BackgroundColor="Transparent"
-                                               Command="{Binding BindingContext.IncreaseSetsCommand, Source={x:Reference Root}}"
-                                               CommandParameter="{Binding .}" />
-                                </SwipeItems>
-                            </SwipeView.LeftItems>
+    <Grid>
+        <CollectionView VerticalOptions="Fill"  RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
+            ItemsUpdatingScrollMode="KeepScrollOffset"
+            ItemsSource="{Binding ExerciseCollection.Items}" Margin="16,6" SelectionMode="Single" SelectedItem="{Binding SelectedExercise}"
+            RemainingItemsThresholdReachedCommand="{Binding ExerciseCollection.LoadCommand}">
 
-                            <Border StrokeShape="RoundRectangle 20" StrokeThickness="0" BackgroundColor="{DynamicResource Gray700}" Margin="0,4">
-                                <Grid Padding="12,8" ColumnDefinitions="10*, *" >
-                                    <Label Text="{Binding Exercise.Name}" TextColor="White" VerticalOptions="Center"/>
-                                    <Label Grid.Column="1" Text="{Binding SetCount}" TextColor="White" VerticalOptions="Center"/>
-                                </Grid>
-                            </Border>
-                        </SwipeView>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-            <BoxView HeightRequest="1" Color="{DynamicResource Gray600}"/>
-            <CollectionView VerticalOptions="Fill"  RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
-                       ItemsSource="{Binding ExerciseCollection.Items}" Margin="16,6" SelectionMode="Single" SelectedItem="{Binding SelectedExercise}"
-                       RemainingItemsThresholdReachedCommand="{Binding ExerciseCollection.LoadCommand}">
+            <CollectionView.EmptyView>
+                <Label  Text="No exercises found"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+            </CollectionView.EmptyView>
 
-                <CollectionView.EmptyView>
-                    <Label  Text="No exercises found"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
-                </CollectionView.EmptyView>
+            <CollectionView.Header>
+                <VerticalStackLayout>
+                    <CollectionView  VerticalOptions="Fill"  RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never" 
+                        ItemsSource="{Binding Workout.WorkoutExercises}" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:WorkoutExercise">
+                                <SwipeView>
+                                    <SwipeView.RightItems>
+                                        <SwipeItems Mode="Execute">
+                                            <SwipeItem Text="" BackgroundColor="Transparent"
+                                              Command="{Binding BindingContext.DecreaseSetsCommand, Source={x:Reference Root}}"
+                                              CommandParameter="{Binding .}" />
+                                        </SwipeItems>
+                                    </SwipeView.RightItems>
+                                    <SwipeView.LeftItems>
+                                        <SwipeItems Mode="Execute">
+                                            <SwipeItem Text="" BackgroundColor="Transparent"
+                                              Command="{Binding BindingContext.IncreaseSetsCommand, Source={x:Reference Root}}"
+                                              CommandParameter="{Binding .}" />
+                                        </SwipeItems>
+                                    </SwipeView.LeftItems>
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <views:ExerciseView
-                               x:DataType="views:ExerciseView" Margin="0,4" />
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
+                                    <Border StrokeShape="RoundRectangle 20" StrokeThickness="0" BackgroundColor="{DynamicResource Gray700}" Margin="0,4">
+                                        <Grid Padding="12,8" ColumnDefinitions="10*, *" >
+                                            <Label Text="{Binding Exercise.Name}" TextColor="White" VerticalOptions="Center"/>
+                                            <Label Grid.Column="1" Text="{Binding SetCount}" TextColor="White" VerticalOptions="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </SwipeView>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <BoxView HeightRequest="1" Margin="0,6" Color="{DynamicResource Gray600}"/>
+                </VerticalStackLayout>
+            </CollectionView.Header>
 
-            </CollectionView>
-        </VerticalStackLayout>
-    </ScrollView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <views:ExerciseView
+                                   x:DataType="views:ExerciseView" Margin="0,4" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Grid>
 </ContentPage>

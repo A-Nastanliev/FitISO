@@ -19,7 +19,7 @@
     </Shell.TitleView>
 
     <Grid RowDefinitions="*">
-        <CollectionView VerticalOptions="Fill"
+        <CollectionView VerticalOptions="Fill" ItemsUpdatingScrollMode="KeepScrollOffset"
                         ItemsSource="{Binding ExerciseCollection.Items}" Margin="6,0,6,6" SelectionMode="Single" SelectedItem="{Binding SelectedExercise, Mode=TwoWay}"
                         RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
                         RemainingItemsThresholdReachedCommand="{Binding ExerciseCollection.LoadCommand}">

@@ -27,7 +27,6 @@ namespace FitISO.Maui
                 .UseMauiCommunityToolkit()
                 .UseProgressRing()
                 .UseNaluLayouts()
-                .UseLiveCharts()
                 .ConfigureSyncfusionToolkit()
                 .ConfigureFonts(fonts =>
                 {

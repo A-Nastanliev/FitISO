@@ -13,7 +13,9 @@
     </Shell.TitleView>
 
     <Grid SafeAreaEdges="None">
-        <CollectionView ItemsSource="{Binding Items}" Margin="8,0" SelectionMode="None"
+        <CollectionView 
+            ItemsUpdatingScrollMode="KeepScrollOffset"
+            ItemsSource="{Binding Items}" Margin="8,0" SelectionMode="None"
             RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
             RemainingItemsThresholdReachedCommand="{Binding LoadCommand}">
 

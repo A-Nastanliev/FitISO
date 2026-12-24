@@ -19,6 +19,7 @@
             x:Name="HeatmapSection" Margin="2,14,2,0" VerticalOptions="Start" ZIndex="1"/>
         <CollectionView VerticalOptions="Fill"
             Scrolled="OnHistoryScrolled"
+            ItemsUpdatingScrollMode="KeepScrollOffset"
             ItemsSource="{Binding Items}" Margin="6"
             RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
             RemainingItemsThresholdReachedCommand="{Binding LoadCommand}">
