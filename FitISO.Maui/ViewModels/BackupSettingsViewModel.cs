@@ -25,11 +25,14 @@ namespace FitISO.Maui.ViewModels
 
         readonly BackupService backupService;
         readonly AutoBackupService autoBackupService;
+        readonly DatabaseImportService databaseImportService;
 
-        public BackupSettingsViewModel(BackupService backupService, AutoBackupService autoBackupService)
+        public BackupSettingsViewModel(BackupService backupService, AutoBackupService autoBackupService,
+            DatabaseImportService databaseImportService)
         {
             this.backupService = backupService;
             this.autoBackupService = autoBackupService;
+            this.databaseImportService = databaseImportService;
 
             this.backupService.PropertyChanged += BackupService_PropertyChanged;
 
@@ -111,22 +114,8 @@ namespace FitISO.Maui.ViewModels
 
                 IsBusy = true;
 
-                var dbPath = App.DatabasePath;
-
-                SqliteConnection.ClearAllPools();
-
-                foreach (var suffix in new[] { "-wal", "-shm" })
-                {
-                    var sidecarPath = dbPath + suffix;
-                    if (File.Exists(sidecarPath))
-                        File.Delete(sidecarPath);
-                }
-
                 await using (var sourceStream = await pickResult.OpenReadAsync())
-                await using (var destinationStream = File.Create(dbPath))
-                {
-                    await sourceStream.CopyToAsync(destinationStream);
-                }
+                    await databaseImportService.ImportAsync(sourceStream);
 
                 backupService.ResetLastBackup();
 

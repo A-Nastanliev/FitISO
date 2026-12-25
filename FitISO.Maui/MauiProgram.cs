@@ -80,6 +80,7 @@ namespace FitISO.Maui
             builder.Services.AddSingleton<LastWorkoutService>();
             builder.Services.AddSingleton<FavouriteWorkoutTemplateService>();
             builder.Services.AddSingleton<MonthlyHeatmapService>();
+            builder.Services.AddSingleton<DatabaseImportService>();
             builder.Services.AddSingleton<BackupService>();
             builder.Services.AddSingleton<AutoBackupService>();
             builder.Services.AddSingleton<WorkoutSettingsService>();
