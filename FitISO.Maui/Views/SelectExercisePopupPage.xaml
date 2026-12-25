@@ -4,16 +4,16 @@
              xmlns:nlayouts="https://nalu-development.github.com/nalu/layouts"
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              xmlns:models="clr-namespace:FitISO.Maui.Models"
-             xmlns:views="clr-namespace:FitISO.Maui.Views"
              x:Class="FitISO.Maui.Views.SelectExercisePopupPage"
              x:DataType="vm:SelectExercisePopupViewModel"
+             x:Name="Root"
              CloseOnScrimTapped="True">
 
     <nlayouts:PopupPageBase.Resources>
         <Style TargetType="nlayouts:PopupContainer">
-            <Setter Property="Background" Value="{DynamicResource Gray800}" />
+            <Setter Property="Background" Value="{DynamicResource Gray900}" />
             <Setter Property="Margin" Value="0" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 24,24,0,0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 28,28,0,0" />
             <Setter Property="StrokeThickness" Value="0" />
             <Setter Property="VerticalOptions" Value="End" />
             <Setter Property="HorizontalOptions" Value="Fill" />
@@ -21,25 +21,79 @@
         </Style>
     </nlayouts:PopupPageBase.Resources>
 
-    <Grid Padding="20,20,20,4" RowDefinitions="Auto, Auto, *" RowSpacing="12">
+    <Grid Padding="14,12,14,4" RowDefinitions="Auto,Auto,*">
 
-        <Label Text="Select" Grid.Row="0"
-               FontSize="Medium" FontAttributes="Bold"
-               HorizontalOptions="Center" />
+        <BoxView WidthRequest="32" HeightRequest="4" CornerRadius="2"
+                 HorizontalOptions="Center" Color="{DynamicResource Gray500}"/>
 
-        <BoxView Grid.Row="1" Margin="-20,0" HeightRequest="1" Color="{DynamicResource Gray400}" />
+        <Label Grid.Row="1" Text="Select exercise" Margin="10,18,10,16"
+               FontSize="Large" FontAttributes="Bold"/>
 
-        <CollectionView Grid.Row="2" ItemsSource="{Binding ExerciseCollection.Items}"
-            SelectionMode="Single" SelectedItem="{Binding SelectedExercise, Mode=TwoWay}"
+        <CollectionView Grid.Row="2"
+            ItemsSource="{Binding ExerciseCollection.Items}"
+            SelectionMode="Single"
+            SelectedItem="{Binding SelectedExercise, Mode=TwoWay}"
             ItemsUpdatingScrollMode="KeepScrollOffset"
             RemainingItemsThreshold="5"
             RemainingItemsThresholdReachedCommand="{Binding ExerciseCollection.LoadCommand}"
             VerticalScrollBarVisibility="Never">
 
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="2"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="No exercises yet" TextColor="{DynamicResource Gray400}"
+                       HorizontalTextAlignment="Center" Margin="0,24"/>
+            </CollectionView.EmptyView>
+
             <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <views:ExerciseView
-                     x:DataType="views:ExerciseView" Margin="0,4" />
+                <DataTemplate x:DataType="models:Exercise">
+                    <Border StrokeThickness="0" Padding="16,10" MinimumHeightRequest="58">
+                        <Border.StrokeShape>
+                            <MultiBinding Converter="{StaticResource GroupedCornersConverter}">
+                                <Binding Path="."/>
+                                <Binding Path="BindingContext.ExerciseCollection.Items" Source="{x:Reference Root}" x:DataType="{x:Null}"/>
+                                <Binding Path="BindingContext.ExerciseCollection.Items.Count" Source="{x:Reference Root}" x:DataType="{x:Null}"/>
+                            </MultiBinding>
+                        </Border.StrokeShape>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource Gray700}"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource Gray500}"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="White"
+                                   LineBreakMode="TailTruncation" MaxLines="1">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding LastSetsDate}" Value="{x:Null}">
+                                        <Setter Property="TextColor" Value="{DynamicResource Gray400}"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label Text="{Binding LastSetsDate, Converter={StaticResource DateConverter}}"
+                                   FontSize="Small" TextColor="{DynamicResource Gray300}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding LastSetsDate}" Value="{x:Null}">
+                                        <Setter Property="IsVisible" Value="False"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 
