@@ -36,6 +36,9 @@ namespace FitISO.Maui.ViewModels
                    string.Compare(Items[index].Name, exercise.Name, StringComparison.OrdinalIgnoreCase) < 0)
                 index++;
 
+            if (index == Items.Count && canLoadMore)
+                return;
+
             Items.Insert(index, exercise);
             SyncCursorToTail();
         }
@@ -54,8 +57,12 @@ namespace FitISO.Maui.ViewModels
                     index++;
             }
 
-            if (index != currentIndex)
+            if (index == Items.Count - 1 && canLoadMore)
+                Items.RemoveAt(currentIndex);
+            else if (index != currentIndex)
                 Items.Move(currentIndex, index);
+
+            SyncCursorToTail();
         }
 
         public void Remove(Exercise exercise)
