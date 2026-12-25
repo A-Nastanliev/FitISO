@@ -3,40 +3,122 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FitISO.Maui.Views.ExercisesPage"
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
+             xmlns:models="clr-namespace:FitISO.Maui.Models"
+             xmlns:converters="clr-namespace:FitISO.Maui.Converters"
              x:DataType="vm:ExercisePageViewModel"
-             xmlns:views="clr-namespace:FitISO.Maui.Views"
-             xmlns:local="clr-namespace:FitISO.Maui"
+             x:Name="Root"
              Shell.NavBarIsVisible="True"
              Shell.TabBarIsVisible="False">
 
     <Shell.TitleView>
-        <Grid ColumnDefinitions="*, 56" >
-            <Label Text="Exercises" FontSize="Medium" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
-            <ImageButton Background="Transparent" Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center"
-                Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size=32, Color={DynamicResource White}}"
-                Command="{Binding AddExerciseCommand}"/>
-        </Grid>
+        <Label Text="Exercises" FontSize="Large" FontAttributes="Bold" VerticalTextAlignment="Center"/>
     </Shell.TitleView>
 
-    <Grid RowDefinitions="*">
-        <CollectionView VerticalOptions="Fill" ItemsUpdatingScrollMode="KeepScrollOffset"
-                        ItemsSource="{Binding ExerciseCollection.Items}" Margin="6,0,6,6" SelectionMode="Single" SelectedItem="{Binding SelectedExercise, Mode=TwoWay}"
-                        RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
-                        RemainingItemsThresholdReachedCommand="{Binding ExerciseCollection.LoadCommand}">
+    <ContentPage.Resources>
+        <converters:GroupedCornersConverter x:Key="GroupedCorners"/>
+    </ContentPage.Resources>
+
+    <Grid>
+        <CollectionView Margin="14,8,14,0"
+            ItemsSource="{Binding ExerciseCollection.Items}"
+            SelectionMode="Single"
+            SelectedItem="{Binding SelectedExercise, Mode=TwoWay}"
+            ItemsUpdatingScrollMode="KeepScrollOffset"
+            VerticalScrollBarVisibility="Never"
+            RemainingItemsThreshold="3"
+            RemainingItemsThresholdReachedCommand="{Binding ExerciseCollection.LoadCommand}">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="2"/>
+            </CollectionView.ItemsLayout>
 
             <CollectionView.EmptyView>
-                <Label  Text="No exercises found"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"/>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
+                    <Label Text="No exercises yet" FontSize="Medium" FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"/>
+                    <Label Text="Tap + to add your first exercise" TextColor="{DynamicResource Gray400}"
+                        HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
             </CollectionView.EmptyView>
 
+            <CollectionView.Footer>
+                <BoxView HeightRequest="88" Color="Transparent" BackgroundColor="Transparent"/>
+            </CollectionView.Footer>
+
             <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <views:ExerciseView
-                        x:DataType="views:ExerciseView" Margin="0,4" />
+                <DataTemplate x:DataType="models:Exercise">
+                    <Border StrokeThickness="0" Padding="16,10" MinimumHeightRequest="58">
+                        <Border.StrokeShape>
+                            <MultiBinding Converter="{StaticResource GroupedCorners}">
+                                <Binding Path="."/>
+                                <Binding Path="BindingContext.ExerciseCollection.Items" Source="{x:Reference Root}" x:DataType="{x:Null}"/>
+                                <Binding Path="BindingContext.ExerciseCollection.Items.Count" Source="{x:Reference Root}" x:DataType="{x:Null}"/>
+                            </MultiBinding>
+                        </Border.StrokeShape>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource Gray800}"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource Gray500}"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="White"
+                                           LineBreakMode="TailTruncation" MaxLines="1">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding LastSetsDate}" Value="{x:Null}">
+                                            <Setter Property="TextColor" Value="{DynamicResource Gray400}"/>
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Label Text="{Binding LastSetsDate, Converter={StaticResource DateConverter}}"
+                                           FontSize="Small" TextColor="{DynamicResource Gray300}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding LastSetsDate}" Value="{x:Null}">
+                                            <Setter Property="IsVisible" Value="False"/>
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </VerticalStackLayout>
+
+                            <Border Grid.Column="1" IsVisible="{Binding VisibleSets}"
+                                VerticalOptions="Center" Padding="10,3" StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10" BackgroundColor="Transparent"
+                                Stroke="{DynamicResource ChartAccentColor}">
+                                <Label FontSize="Small" FontAttributes="Bold"
+                                           TextColor="{DynamicResource ChartAccentColor}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="PR  "/>
+                                            <Span Text="{Binding BestSet.Weight, StringFormat='{0:0.##}'}"/>
+                                            <Span Text=" kg × "/>
+                                            <Span Text="{Binding BestSet.Reps, StringFormat='{0:0.##}'}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </Border>
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-
         </CollectionView>
+
+        <ImageButton WidthRequest="56" HeightRequest="56" CornerRadius="16" Margin="16"
+            HorizontalOptions="End" VerticalOptions="End" Aspect="Center"
+            BackgroundColor="{DynamicResource ChartAccentColor}"
+            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size=28, Color={DynamicResource Gray950}}"
+            Command="{Binding AddExerciseCommand}"/>
     </Grid>
 </ContentPage>
