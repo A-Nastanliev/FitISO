@@ -4,7 +4,6 @@
              x:Class="FitISO.Maui.Views.ExercisesPage"
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              xmlns:models="clr-namespace:FitISO.Maui.Models"
-             xmlns:converters="clr-namespace:FitISO.Maui.Converters"
              x:DataType="vm:ExercisePageViewModel"
              x:Name="Root"
              Shell.NavBarIsVisible="True"
@@ -14,9 +13,6 @@
         <Label Text="Exercises" FontSize="Large" FontAttributes="Bold" VerticalTextAlignment="Center"/>
     </Shell.TitleView>
 
-    <ContentPage.Resources>
-        <converters:GroupedCornersConverter x:Key="GroupedCorners"/>
-    </ContentPage.Resources>
 
     <Grid>
         <CollectionView Margin="14,8,14,0"
@@ -49,7 +45,7 @@
                 <DataTemplate x:DataType="models:Exercise">
                     <Border StrokeThickness="0" Padding="16,10" MinimumHeightRequest="58">
                         <Border.StrokeShape>
-                            <MultiBinding Converter="{StaticResource GroupedCorners}">
+                            <MultiBinding Converter="{StaticResource GroupedCornersConverter}">
                                 <Binding Path="."/>
                                 <Binding Path="BindingContext.ExerciseCollection.Items" Source="{x:Reference Root}" x:DataType="{x:Null}"/>
                                 <Binding Path="BindingContext.ExerciseCollection.Items.Count" Source="{x:Reference Root}" x:DataType="{x:Null}"/>

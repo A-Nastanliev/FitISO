@@ -60,7 +60,10 @@ namespace FitISO.Maui.ViewModels
             if (index == Items.Count - 1 && canLoadMore)
                 Items.RemoveAt(currentIndex);
             else if (index != currentIndex)
-                Items.Move(currentIndex, index);
+            {
+                Items.RemoveAt(currentIndex);
+                Items.Insert(index, exercise);
+            }
 
             SyncCursorToTail();
         }
