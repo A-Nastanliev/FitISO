@@ -27,6 +27,9 @@ namespace FitISO.Maui.Platforms.Android
         protected override IShellBottomNavViewAppearanceTracker CreateBottomNavViewAppearanceTracker(ShellItem shellItem) =>
             new AccentBottomNavTracker(this, shellItem);
 
+        protected override IShellToolbarAppearanceTracker CreateToolbarAppearanceTracker() =>
+            new AccentToolbarAppearanceTracker(this);
+
         private static DrawerLayout FindDrawer(AView view)
         {
             if (view is DrawerLayout drawer)
