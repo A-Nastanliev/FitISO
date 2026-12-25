@@ -7,6 +7,7 @@ namespace FitISO.Maui.ViewModels
     public partial class AddExercisePopupViewModel : ObservableObject
     {
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(AddCommand))]
         string name;
 
         [ObservableProperty]
@@ -22,10 +23,12 @@ namespace FitISO.Maui.ViewModels
             this.exerciseService = exerciseService;
         }
 
-        [RelayCommand]
+        bool CanAdd() => Name?.Trim().Length >= 4;
+
+        [RelayCommand(CanExecute = nameof(CanAdd))]
         async Task Add()
         {
-            if (string.IsNullOrWhiteSpace(Name) || Name?.Length < 4 || Busy)
+            if (!CanAdd() || Busy)
                 return;
 
             Busy = true;
@@ -36,7 +39,7 @@ namespace FitISO.Maui.ViewModels
                 resultSource.TrySetResult(new Models.Exercise(exercise));
                 await Shell.Current.Navigation.PopModalAsync();
             }
-            catch(Exception)
+            catch (Exception)
             {
                 await Shell.Current.DisplayAlertAsync("Exercise already exists", $"{Name} already exists. Try a different name.", "OK");
             }
