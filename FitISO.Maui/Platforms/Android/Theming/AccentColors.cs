@@ -3,6 +3,7 @@ using Android.Widget;
 using Android.Graphics.Drawables;
 using FitISO.Maui.Views;
 using Google.Android.Material.ProgressIndicator;
+using Microsoft.Maui.Controls.Internals;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
 
@@ -52,6 +53,9 @@ namespace FitISO.Maui.Platforms.Android
                     indicator.TrackStopIndicatorSize = 0;
                 }
             });
+
+            builder.Services.AddKeyedSingleton<Func<Page, AlertArguments, Task<bool>>>(
+                "Microsoft.Maui.Controls.DisplayAlert", AccentAlertDialog.ShowAsync);
         }
 
         static void TintTextControls(EditText editText)
