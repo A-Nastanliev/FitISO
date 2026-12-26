@@ -141,7 +141,7 @@ namespace FitISO.Maui.ViewModels
                     {
                         SKTypeface = SKFontManager.Default.MatchFamily("OpenSans-Semibold")
                     },
-                    DataLabelsSize = 14,
+                    DataLabelsSize = (double)Application.Current.Resources["TextSmall"],
                     DataLabelsPosition = DataLabelsPosition.Top,
                     DataLabelsFormatter = point => $"{point.Model!.Weight:0.##}×{point.Model!.Reps:0.##}",
                     YToolTipLabelFormatter = point => $"{point.Model!.Weight:0.##} kg × {point.Model!.Reps:0.##} reps",

@@ -30,7 +30,7 @@
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="6,6,0,0">
                 <VerticalStackLayout Spacing="6" VerticalOptions="Center">
                     <Grid MinimumHeightRequest="32">
-                        <Label Text="{Binding Exercise.Name}" FontSize="Large" FontAttributes="Bold"
+                        <Label Text="{Binding Exercise.Name}" FontSize="{StaticResource TextLarge}" FontAttributes="Bold"
                                VerticalOptions="Center">
                             <Label.Triggers>
                                 <DataTrigger TargetType="Label" Binding="{Binding IsEditingName}" Value="True">
@@ -40,7 +40,7 @@
                         </Label>
 
                         <views:TitleEntry Text="{Binding NameDraft}" MaxLength="100" Flush="True"
-                            FontSize="Large" FontAttributes="Bold" VerticalOptions="Center"
+                            FontSize="{StaticResource TextLarge}" FontAttributes="Bold" VerticalOptions="Center"
                             HeightRequest="32" MinimumHeightRequest="0"
                             FontFamily="OpenSansRegular"
                             TextColor="{StaticResource White}"
@@ -52,7 +52,7 @@
                     <Border IsVisible="{Binding Exercise.VisibleSets}" HorizontalOptions="Start"
                         Padding="10,3" StrokeThickness="1" StrokeShape="RoundRectangle 10"
                         BackgroundColor="Transparent" Stroke="{DynamicResource ChartAccentColor}">
-                        <Label FontSize="Small" FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
+                        <Label FontSize="{StaticResource TextSmall}" FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
                             <Label.FormattedText>
                                 <FormattedString>
                                     <Span Text="PR  "/>
@@ -86,37 +86,37 @@
                 <FlexLayout HeightRequest="48">
                     <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="0,0,1,0"
                      CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size=22, Color={DynamicResource Gray200}}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
                      IsVisible="{Binding IsNotEditingName}"
                      Command="{Binding StartRenameCommand}"/>
 
                     <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="0,0,1,0"
                      CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5CD;', Size=22, Color={DynamicResource Gray200}}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5CD;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
                      IsVisible="{Binding IsEditingName}"
                      Command="{Binding CancelRenameCommand}"/>
 
                     <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0"
                      CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE876;', Size=22, Color={DynamicResource Gray200}}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE876;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
                      IsVisible="{Binding IsEditingName}"
                      Command="{Binding SaveRenameCommand}"/>
 
                     <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0"
                      CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size=22, Color={DynamicResource Gray200}}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
                      IsVisible="{Binding HasHistory}"
                      Command="{Binding ExportChartImageCommand}"/>
 
                     <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0"
                      CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size=22, Color={DynamicResource Gray200}}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
                      IsVisible="{Binding HasHistory}"
                      Command="{Binding ExportChartPdfCommand}"/>
 
                     <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0,0,0"
                      CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource DeleteColor}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE872;', Size=22, Color={DynamicResource Gray950}}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE872;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
                      IsVisible="{Binding Deletable}" IsEnabled="{Binding IsNotBusy}"
                      Command="{Binding DeleteCommand}"/>
                 </FlexLayout>
@@ -133,7 +133,7 @@
 
         <VerticalStackLayout Grid.Row="2" Spacing="8" IsVisible="{Binding Exercise.VisibleSets}">
             <Label Text="{Binding Exercise.LastSetsDate, Converter={StaticResource DateConverter}}"
-                   Margin="6,0" FontSize="Small" FontAttributes="Bold" TextColor="{DynamicResource Gray300}"/>
+                   Margin="6,0" FontSize="{StaticResource TextSmall}" FontAttributes="Bold" TextColor="{DynamicResource Gray300}"/>
 
             <ScrollView MaximumHeightRequest="152" VerticalScrollBarVisibility="Never">
                 <VerticalStackLayout Spacing="2" Padding="0,0,0,16" BindableLayout.ItemsSource="{Binding Exercise.LastSets}">

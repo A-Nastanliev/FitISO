@@ -9,9 +9,7 @@
              Shell.TabBarIsVisible="False">
 
     <Shell.TitleView>
-        <Grid Padding="0" ColumnDefinitions="*, 56" >
-            <Label Text="Settings" FontSize="Medium" Grid.Column="0" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
-        </Grid>
+        <Label Text="Settings" FontSize="{StaticResource TextLarge}" VerticalTextAlignment="Center"/>
     </Shell.TitleView>
 
     <ScrollView VerticalScrollBarVisibility="Never" HorizontalScrollBarVisibility="Never" Padding="0">
@@ -21,12 +19,12 @@
                 <VerticalStackLayout Spacing="8">
                     <Label
                      Text="Appearance"
-                     FontSize="Medium"
+                     FontSize="{StaticResource TextMedium}"
                      FontAttributes="Bold" />
 
                     <Label
                      Text="Pick an accent color."
-                     FontSize="Small"
+                     FontSize="{StaticResource TextSmall}"
                      TextColor="{DynamicResource Gray500}" />
                 </VerticalStackLayout>
 
@@ -69,12 +67,12 @@
                 <VerticalStackLayout Spacing="8">
                     <Label
                         Text="Backup &amp; Restore"
-                        FontSize="Medium"
+                        FontSize="{StaticResource TextMedium}"
                         FontAttributes="Bold" />
 
                     <Label
                         Text="Export a backup of your data or import a previously exported backup. Importing will replace all current data."
-                        FontSize="Small" HorizontalTextAlignment="Justify"
+                        FontSize="{StaticResource TextSmall}" HorizontalTextAlignment="Justify"
                         TextColor="{DynamicResource Gray500}" />
                 </VerticalStackLayout>
 
@@ -87,7 +85,7 @@
                     <Button
                         Text="Export Database" CornerRadius="24"
                         Command="{Binding ExportDatabaseCommand}"
-                        IsEnabled="{Binding IsNotBusy}" FontSize="Small">
+                        IsEnabled="{Binding IsNotBusy}" FontSize="{StaticResource TextSmall}">
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroupList>
                                 <VisualStateGroup x:Name="CommonStates">
@@ -111,7 +109,7 @@
                     <Button
                         Text="Import Database" CornerRadius="24" Grid.Column="1"
                         Command="{Binding ImportDatabaseCommand}"
-                        IsEnabled="{Binding IsNotBusy}" FontSize="Small">
+                        IsEnabled="{Binding IsNotBusy}" FontSize="{StaticResource TextSmall}">
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroupList>
                                 <VisualStateGroup x:Name="CommonStates">
@@ -143,10 +141,10 @@
                     <VerticalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
                         <Label
                             Text="Auto-save"
-                            FontSize="Medium" />
+                            FontSize="{StaticResource TextMedium}" />
                         <Label
                             Text="Silently backs up your database to Downloads when a workout finishes."
-                            FontSize="Small"  HorizontalTextAlignment="Justify"
+                            FontSize="{StaticResource TextSmall}"  HorizontalTextAlignment="Justify"
                             TextColor="{DynamicResource Gray500}" />
                     </VerticalStackLayout>
                     <Switch
@@ -161,10 +159,10 @@
 
             <VerticalStackLayout x:Name="WorkoutSettingsSection" Spacing="16">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Workout Layout" FontSize="Medium" />
+                    <Label Text="Workout Layout" FontSize="{StaticResource TextMedium}" />
                     <Label
                         Text="Choose how the workout stopwatch, progress bar and rest stopwatch are shown during your workout."
-                        FontSize="Small" HorizontalTextAlignment="Justify"
+                        FontSize="{StaticResource TextSmall}" HorizontalTextAlignment="Justify"
                         TextColor="{DynamicResource Gray500}" />
                 </VerticalStackLayout>
 
@@ -269,7 +267,7 @@
                                         </VerticalStackLayout>
                                     </Grid>
 
-                                    <Label Text="{Binding Title}" FontSize="Small" HorizontalOptions="Center" />
+                                    <Label Text="{Binding Title}" FontSize="{StaticResource TextSmall}" HorizontalOptions="Center" />
                                 </VerticalStackLayout>
 
                                 <VisualStateManager.VisualStateGroups>
@@ -295,10 +293,10 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                     <VerticalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
                         <Label
-                            Text="Progress Card" FontSize="Medium" />
+                            Text="Progress Card" FontSize="{StaticResource TextMedium}" />
                         <Label
                             Text="Show a card with your set completion progress during your workout."
-                            FontSize="Small" HorizontalTextAlignment="Justify"
+                            FontSize="{StaticResource TextSmall}" HorizontalTextAlignment="Justify"
                             TextColor="{DynamicResource Gray500}" />
                     </VerticalStackLayout>
                     <Switch
@@ -314,10 +312,10 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                     <VerticalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
                         <Label
-                            Text="Rest Stopwatch" FontSize="Medium" />
+                            Text="Rest Stopwatch" FontSize="{StaticResource TextMedium}" />
                         <Label
                             Text="Track rest time between sets with a stopwatch during your workout."
-                            FontSize="Small" HorizontalTextAlignment="Justify"
+                            FontSize="{StaticResource TextSmall}" HorizontalTextAlignment="Justify"
                             TextColor="{DynamicResource Gray500}" />
                     </VerticalStackLayout>
                     <Switch
@@ -333,10 +331,10 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                     <VerticalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
                         <Label
-                            Text="Auto-Start Rest" FontSize="Medium" />
+                            Text="Auto-Start Rest" FontSize="{StaticResource TextMedium}" />
                         <Label
                             Text="Automatically restart the rest stopwatch when you finish an exercise."
-                            FontSize="Small" HorizontalTextAlignment="Justify"
+                            FontSize="{StaticResource TextSmall}" HorizontalTextAlignment="Justify"
                             TextColor="{DynamicResource Gray500}" />
                     </VerticalStackLayout>
                     <Switch
@@ -355,10 +353,10 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                     <VerticalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
                         <Label
-                            Text="Voice Logging" FontSize="Medium" />
+                            Text="Voice Logging" FontSize="{StaticResource TextMedium}" />
                         <Label
                             Text="Show a microphone button on the workout page to log sets by voice. Say the exercise, the weight and the reps."
-                            FontSize="Small" HorizontalTextAlignment="Justify"
+                            FontSize="{StaticResource TextSmall}" HorizontalTextAlignment="Justify"
                             TextColor="{DynamicResource Gray500}" />
                     </VerticalStackLayout>
                     <Switch
@@ -376,10 +374,10 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                     <VerticalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
                         <Label
-                            Text="Start Week on Monday" FontSize="Medium" />
+                            Text="Start Week on Monday" FontSize="{StaticResource TextMedium}" />
                         <Label
                             Text="Disable to start your week on Sunday instead."
-                            FontSize="Small" HorizontalTextAlignment="Justify"
+                            FontSize="{StaticResource TextSmall}" HorizontalTextAlignment="Justify"
                             TextColor="{DynamicResource Gray500}" />
                     </VerticalStackLayout>
                     <Switch
@@ -395,10 +393,10 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                     <VerticalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
                         <Label
-                            Text="GitHub-Style Heatmap" FontSize="Medium" />
+                            Text="GitHub-Style Heatmap" FontSize="{StaticResource TextMedium}" />
                         <Label
                             Text="Show the heatmap as 7 rows of weekdays with weeks running left to right, like GitHub's contribution graph."
-                            FontSize="Small" HorizontalTextAlignment="Justify"
+                            FontSize="{StaticResource TextSmall}" HorizontalTextAlignment="Justify"
                             TextColor="{DynamicResource Gray500}" />
                     </VerticalStackLayout>
                     <Switch

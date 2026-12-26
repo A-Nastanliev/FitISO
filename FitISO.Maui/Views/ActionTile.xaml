@@ -35,15 +35,15 @@
                     <Border.StrokeShape>
                         <RoundRectangle x:Name="DiscShape" CornerRadius="20" />
                     </Border.StrokeShape>
-                    <Label x:Name="Icon" Text="{Binding Glyph}" FontFamily="MaterialRound" FontSize="22"
+                    <Label x:Name="Icon" Text="{Binding Glyph}" FontFamily="MaterialRound" FontSize="{StaticResource IconMedium}"
                        TextColor="{DynamicResource White}"
                        HorizontalOptions="Center" VerticalOptions="Center" />
                 </Border>
 
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                    <Label x:Name="TitleLabel" Text="{Binding Text}" FontSize="Small" FontAttributes="Bold"
+                    <Label x:Name="TitleLabel" Text="{Binding Text}" FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
                        TextColor="{DynamicResource White}" LineBreakMode="TailTruncation" />
-                    <Label x:Name="SubLabel" Text="{Binding SubText}" FontSize="Micro"
+                    <Label x:Name="SubLabel" Text="{Binding SubText}" FontSize="{StaticResource TextCaption}"
                        TextColor="{DynamicResource Gray300}" IsVisible="False"
                        LineBreakMode="TailTruncation" />
                 </VerticalStackLayout>

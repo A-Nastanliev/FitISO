@@ -27,7 +27,7 @@
                  HorizontalOptions="Center" Color="{DynamicResource Gray500}"/>
 
         <Label Grid.Row="1" Text="Select exercise" Margin="10,18,10,16"
-               FontSize="Large" FontAttributes="Bold"/>
+               FontSize="{StaticResource TextLarge}" FontAttributes="Bold"/>
 
         <CollectionView Grid.Row="2"
             ItemsSource="{Binding ExerciseCollection.Items}"
@@ -85,7 +85,7 @@
                                 </Label.Triggers>
                             </Label>
                             <Label Text="{Binding LastSetsDate, Converter={StaticResource DateConverter}}"
-                                   FontSize="Small" TextColor="{DynamicResource Gray300}">
+                                   FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
                                 <Label.Triggers>
                                     <DataTrigger TargetType="Label" Binding="{Binding LastSetsDate}" Value="{x:Null}">
                                         <Setter Property="IsVisible" Value="False"/>

@@ -20,7 +20,7 @@
                     </DataTrigger>
                 </Border.Triggers>
                 <Label Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}"
-                       FontSize="Title" FontAttributes="Bold" TextColor="White"
+                       FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"
                        HorizontalOptions="Center" VerticalOptions="Center"
                        HorizontalTextAlignment="Center" />
             </Border>
@@ -46,15 +46,15 @@
                 </Border.Triggers>
                 <Grid>
                     <Image HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding ShowStart}"
-                           Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size=32}" />
+                           Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size={StaticResource IconLarge}}" />
 
                     <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
-                           FontSize="Title" FontAttributes="Bold" TextColor="White"
+                           FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"
                            HorizontalOptions="Center" VerticalOptions="Center"
                            IsVisible="{Binding ShowRunning}" />
 
                     <Image HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding ShowStopped}"
-                           Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE034;', Color=White, Size=32}" />
+                           Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE034;', Color=White, Size={StaticResource IconLarge}}" />
                 </Grid>
             </Border>
 
@@ -71,11 +71,11 @@
                 </Border.Triggers>
                 <Grid>
                     <Label Text="{Binding PartnerRestElapsed, StringFormat='{0:mm\\:ss}'}"
-                          FontSize="Title" FontAttributes="Bold" TextColor="White"
+                          FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"
                            HorizontalOptions="Center" VerticalOptions="Center"
                            IsVisible="{Binding ShowPartnerRunningRest}" />
                     <Image HorizontalOptions="Center"  VerticalOptions="Center" IsVisible="{Binding ShowPartnerPaused}"
-                               Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE034;', Color=White, Size=32}" />
+                               Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE034;', Color=White, Size={StaticResource IconLarge}}" />
                 </Grid>
             </Border>
         </Grid>

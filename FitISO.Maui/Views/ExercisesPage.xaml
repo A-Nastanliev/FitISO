@@ -10,9 +10,8 @@
              Shell.TabBarIsVisible="False">
 
     <Shell.TitleView>
-        <Label Text="Exercises" FontSize="Large" FontAttributes="Bold" VerticalTextAlignment="Center"/>
+        <Label Text="Exercises" FontSize="{StaticResource TextLarge}" VerticalTextAlignment="Center"/>
     </Shell.TitleView>
-
 
     <Grid>
         <CollectionView Margin="14,8,14,0"
@@ -30,7 +29,7 @@
 
             <CollectionView.EmptyView>
                 <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
-                    <Label Text="No exercises yet" FontSize="Medium" FontAttributes="Bold"
+                    <Label Text="No exercises yet" FontSize="{StaticResource TextMedium}" FontAttributes="Bold"
                         HorizontalTextAlignment="Center"/>
                     <Label Text="Tap + to add your first exercise" TextColor="{DynamicResource Gray400}"
                         HorizontalTextAlignment="Center"/>
@@ -80,7 +79,7 @@
                                     </Label.Triggers>
                                 </Label>
                                 <Label Text="{Binding LastSetsDate, Converter={StaticResource DateConverter}}"
-                                           FontSize="Small" TextColor="{DynamicResource Gray300}">
+                                    FontSize="{StaticResource TextCaption}" TextColor="{DynamicResource Gray300}">
                                     <Label.Triggers>
                                         <DataTrigger TargetType="Label" Binding="{Binding LastSetsDate}" Value="{x:Null}">
                                             <Setter Property="IsVisible" Value="False"/>
@@ -93,7 +92,7 @@
                                 VerticalOptions="Center" Padding="10,3" StrokeThickness="1"
                                 StrokeShape="RoundRectangle 10" BackgroundColor="Transparent"
                                 Stroke="{DynamicResource ChartAccentColor}">
-                                <Label FontSize="Small" FontAttributes="Bold"
+                                <Label FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
                                            TextColor="{DynamicResource ChartAccentColor}">
                                     <Label.FormattedText>
                                         <FormattedString>
@@ -114,7 +113,7 @@
         <ImageButton WidthRequest="56" HeightRequest="56" CornerRadius="16" Margin="16"
             HorizontalOptions="End" VerticalOptions="End" Aspect="Center"
             BackgroundColor="{DynamicResource ChartAccentColor}"
-            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size=28, Color={DynamicResource Gray950}}"
+            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size={StaticResource IconLarge}, Color={DynamicResource Gray950}}"
             Command="{Binding AddExerciseCommand}"/>
     </Grid>
 </ContentPage>

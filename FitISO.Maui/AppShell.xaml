@@ -36,7 +36,7 @@
                        VerticalOptions="Center" />
                 <Label Grid.Column="1"
                        Text="{Binding Text}"
-                       FontSize="Small"
+                       FontSize="{StaticResource TextSmall}"
                        TextColor="{DynamicResource Gray100}"
                        VerticalOptions="Center" />
             </Grid>

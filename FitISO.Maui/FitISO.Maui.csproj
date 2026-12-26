@@ -216,4 +216,10 @@
 		<PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.7.0" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <None Update="Resources\Styles\FontSizes.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </None>
+	</ItemGroup>
+
 </Project>

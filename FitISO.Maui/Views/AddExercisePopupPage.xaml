@@ -19,17 +19,17 @@
     </nlayouts:PopupPageBase.Resources>
 
     <VerticalStackLayout Padding="24" Spacing="20">
-        <Label Text="New exercise" FontSize="Large" FontAttributes="Bold"/>
+        <Label Text="New exercise" FontSize="{StaticResource TextLarge}" FontAttributes="Bold"/>
 
         <Entry Placeholder="e.g. Bench press" Text="{Binding Name}"
-               MaxLength="100" FontSize="Small"/>
+               MaxLength="100" FontSize="{StaticResource TextSmall}"/>
 
         <HorizontalStackLayout HorizontalOptions="End" Spacing="8">
-            <Button Text="Cancel" HeightRequest="48" CornerRadius="24" FontSize="Small"
+            <Button Text="Cancel" HeightRequest="48" CornerRadius="24" FontSize="{StaticResource TextSmall}"
                     BackgroundColor="Transparent" TextColor="{DynamicResource Gray100}"
                     Command="{Binding CancelCommand}"/>
             <Button Text="Add" HeightRequest="48" CornerRadius="24" Padding="28,0"
-                    FontSize="Small" FontAttributes="Bold"
+                    FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
                     BackgroundColor="{DynamicResource ChartAccentColor}"
                     TextColor="{DynamicResource Gray950}"
                     Command="{Binding AddCommand}">

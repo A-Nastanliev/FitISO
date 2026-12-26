@@ -37,11 +37,6 @@ public partial class LastBackupView : ContentView
         set => SetValue(OneLineProperty, value);
     }
 
-    static readonly FontSizeConverter FontSizeConverter = new();
-
-    static readonly double SmallFontSize = (double)FontSizeConverter.ConvertFromInvariantString("Small")!;
-    static readonly double MicroFontSize = (double)FontSizeConverter.ConvertFromInvariantString("Micro")!;
-
     public LastBackupView()
     {
         InitializeComponent();
@@ -62,7 +57,7 @@ public partial class LastBackupView : ContentView
         TextStack.Spacing = OneLine ? 6 : 0;
 
         CaptionLabel.Text = OneLine ? "Last backup:" : "Last backup";
-        CaptionLabel.FontSize = OneLine ? SmallFontSize : MicroFontSize;
+        CaptionLabel.SetDynamicResource(Label.FontSizeProperty, OneLine ? "TextSmall" : "TextCaption");
         CaptionLabel.IsVisible = hasBackup;
 
         ValueLabel.Text = hasBackup

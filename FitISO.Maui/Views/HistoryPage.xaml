@@ -11,7 +11,7 @@
              xmlns:models="clr-namespace:FitISO.Maui.Models">
 
     <Shell.TitleView>
-        <Label Text="History" FontSize="Title" VerticalTextAlignment="Center"/>
+        <Label Text="History" FontSize="{StaticResource TextLarge}" VerticalTextAlignment="Center"/>
     </Shell.TitleView>
 
     <Grid SafeAreaEdges="None" IsClippedToBounds="True">
@@ -37,7 +37,7 @@
 
             <CollectionView.EmptyView>
                 <Label  Text="No workouts found"
-                    FontSize="Medium"
+                    FontSize="{StaticResource TextMedium}"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"/>
             </CollectionView.EmptyView>
@@ -48,8 +48,8 @@
                         <Border StrokeThickness="0" StrokeShape="RoundRectangle 28" BackgroundColor="{DynamicResource Gray900}">
                             <VerticalStackLayout Spacing="12" Padding="16">
                                 <VerticalStackLayout>
-                                    <Label Text="{Binding Name}" FontSize="Title"/>
-                                    <Label FontSize="Small" TextColor="{DynamicResource Gray300}">
+                                    <Label Text="{Binding Name}" FontSize="{StaticResource TextLarge}"/>
+                                    <Label FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
                                         <Label.FormattedText>
                                             <FormattedString>
                                                 <Span Text="{Binding StartTime, Converter={StaticResource DateConverter}}"/>
@@ -65,26 +65,26 @@
                                 <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="2">
                                     <Border Grid.Column="0" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 24,8,24,8"
                                         BackgroundColor="{DynamicResource Gray700}">
-                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE15A;', Size=22, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
+                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE15A;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
                                             Command="{Binding BindingContext.StartWorkoutCommand, Source={x:Reference Root}}"
                                             CommandParameter="{Binding .}"/>
                                     </Border>
                                     <Border Grid.Column="1" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 8"
                                         BackgroundColor="{DynamicResource Gray700}">
-                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE866;', Size=22, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
+                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE866;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
                                             Command="{Binding BindingContext.SaveAsTemplateCommand, Source={x:Reference Root}}"
                                             CommandParameter="{Binding .}"/>
                                     </Border>
                                     <Border Grid.Column="2" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 8"
                                             BackgroundColor="{DynamicResource Gray700}">
-                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size=22, Color={DynamicResource Gray200}}" 
+                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" 
                                             BackgroundColor="Transparent" Aspect="Center"
                                             Command="{Binding BindingContext.ExportWorkoutImageCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
                                             CommandParameter="{Binding .}"/>
                                     </Border>
                                     <Border Grid.Column="3" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 8,24,8,24"
                                         BackgroundColor="{DynamicResource Gray700}">
-                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size=22, Color={DynamicResource Gray200}}" 
+                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" 
                                             BackgroundColor="Transparent" Aspect="Center"
                                             Command="{Binding BindingContext.ExportWorkoutPdfCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
                                             CommandParameter="{Binding .}"/>
@@ -97,7 +97,7 @@
                                             <Border StrokeThickness="0" StrokeShape="RoundRectangle 18">
                                                 <VerticalStackLayout Spacing="2">
                                                     <Label Text="{Binding Exercise.Name}" Padding="18,10" FontAttributes="Bold"
-                                                        FontSize="Body" BackgroundColor="{DynamicResource Gray700}"/>
+                                                        FontSize="{StaticResource TextMedium}" BackgroundColor="{DynamicResource Gray700}"/>
                                                     <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding Sets}">
                                                         <BindableLayout.ItemTemplate>
                                                             <DataTemplate x:DataType="models:Set">
@@ -105,8 +105,8 @@
                                                                     <Grid>
                                                                         <BoxView Color="{DynamicResource Gray700}" BackgroundColor="Transparent" Opacity="0.45"/>
                                                                         <Grid ColumnDefinitions="*,Auto" Padding="18,7">
-                                                                            <Label Text="{Binding Weight, StringFormat='{0:0.##} kg'}" FontSize="Body"/>
-                                                                            <Label Grid.Column="1" Text="{Binding Reps, StringFormat='× {0:0.##}'}" FontSize="Body"/>
+                                                                            <Label Text="{Binding Weight, StringFormat='{0:0.##} kg'}" FontSize="{StaticResource TextSmall}"/>
+                                                                            <Label Grid.Column="1" Text="{Binding Reps, StringFormat='× {0:0.##}'}" FontSize="{StaticResource TextSmall}"/>
                                                                         </Grid>
                                                                     </Grid>
                                                                 </Border>

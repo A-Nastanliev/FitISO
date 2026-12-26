@@ -15,7 +15,7 @@
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto,*" Padding="22,12,16,10" >
                 <Label Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Start"
                        Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}"
-                       FontSize="Title" FontAttributes="Bold" TextColor="White"
+                       FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"
                        VerticalTextAlignment="Center">
                     <Label.Triggers>
                         <DataTrigger TargetType="Label" Binding="{Binding IsRestAreaVisible}" Value="False">
@@ -37,7 +37,7 @@
                         </DataTrigger>
                     </VerticalStackLayout.Triggers>
                     <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
-                           FontSize="Large" TextColor="{DynamicResource Gray400}"
+                           FontSize="{StaticResource TextLarge}" TextColor="{DynamicResource Gray400}"
                            HorizontalTextAlignment="Center">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding IsStopped}" Value="True">
@@ -57,9 +57,9 @@
                     VerticalOptions="Center" HorizontalOptions="Center"
                     IsVisible="{Binding PartnerRestInline}">
                     <Label Text="{Binding PartnerRestElapsed, StringFormat='{0:mm\\:ss}'}"
-                           FontSize="Large" TextColor="{DynamicResource Gray400}"
+                           FontSize="{StaticResource TextLarge}" TextColor="{DynamicResource Gray400}"
                            HorizontalTextAlignment="Center" IsVisible="{Binding ShowPartnerRunningRest}" />
-                    <Label Text="Paused" FontSize="Medium" TextColor="{DynamicResource Gray400}"
+                    <Label Text="Paused" FontSize="{StaticResource TextMedium}" TextColor="{DynamicResource Gray400}"
                            HorizontalTextAlignment="Center" IsVisible="{Binding ShowPartnerPaused}" />
                 </VerticalStackLayout>
 
@@ -77,20 +77,20 @@
                     </HorizontalStackLayout.Triggers>
                     <ImageButton HeightRequest="50" WidthRequest="50" CornerRadius="25" Padding="8"
                         BackgroundColor="{DynamicResource Gray600}"
-                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size=18}"
+                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size={StaticResource IconSmall}}"
                         IsVisible="{Binding ShowStart}" Command="{Binding StartCommand}" />
                     <ImageButton HeightRequest="50" WidthRequest="50" CornerRadius="25" Padding="8"
                         BackgroundColor="{DynamicResource DeleteColor}"
-                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE047;', Color=White, Size=18}"
+                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE047;', Color=White, Size={StaticResource IconSmall}}"
                         IsVisible="{Binding ShowRunning}" Command="{Binding StopCommand}" />
                     <HorizontalStackLayout Spacing="12" IsVisible="{Binding ShowStopped}">
                         <ImageButton HeightRequest="50" WidthRequest="50" CornerRadius="25" Padding="8"
                             BackgroundColor="{DynamicResource Gray600}"
-                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size=18}"
+                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size={StaticResource IconSmall}}"
                             Command="{Binding ResumeCommand}" />
                         <ImageButton HeightRequest="50" WidthRequest="50" CornerRadius="25" Padding="8"
                             BackgroundColor="{DynamicResource Gray500}"
-                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5D5;', Color=White, Size=18}"
+                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5D5;', Color=White, Size={StaticResource IconSmall}}"
                             Command="{Binding RestartCommand}" />
                     </HorizontalStackLayout>
                 </HorizontalStackLayout>

@@ -17,7 +17,7 @@
     <Shell.TitleView>
         <Grid Padding="10,0">
             <Entry Text="{Binding Workout.Name, Mode=TwoWay}"
-                   FontSize="Medium" MaxLength="40" FontAttributes="Bold"
+                   FontSize="{StaticResource TextMedium}" MaxLength="40" FontAttributes="Bold"
                    HorizontalTextAlignment="Start" VerticalTextAlignment="Center" VerticalOptions="Center"/>
         </Grid>
     </Shell.TitleView>
@@ -36,13 +36,13 @@
             <Grid x:Name="PipRest" x:DataType="vm:RestStopwatchViewModel">
                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8" IsVisible="{Binding ShowRunning}">
                     <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
-                       FontSize="48" FontAttributes="Bold" TextColor="White"
+                       FontSize="{StaticResource TextDisplay}" FontAttributes="Bold" TextColor="White"
                        HorizontalTextAlignment="Center"/>
-                    <Label Text="Resting" FontSize="Small" TextColor="{DynamicResource Gray400}" HorizontalTextAlignment="Center"/>
+                    <Label Text="Resting" FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray400}" HorizontalTextAlignment="Center"/>
                 </VerticalStackLayout>
                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8"
                     IsVisible="{Binding ShowStopped}">
-                    <Label Text="Paused" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalTextAlignment="Center"/>
+                    <Label Text="Paused" FontSize="{StaticResource TextHeadline}" FontAttributes="Bold" TextColor="White" HorizontalTextAlignment="Center"/>
                 </VerticalStackLayout>
             </Grid>
         </Grid>
@@ -117,7 +117,7 @@
                                         </SwipeItems>
                                     </SwipeView.LeftItems>
                                     <Label HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center"
-                                    LineBreakMode="WordWrap" Text="{Binding Exercise.Name}" FontSize="Medium" Padding="0,12,0,4"/>
+                                    LineBreakMode="WordWrap" Text="{Binding Exercise.Name}" FontSize="{StaticResource TextMedium}" Padding="0,12,0,4"/>
                                 </SwipeView>
 
                                 <VerticalStackLayout Grid.Row="1" Spacing="8" Margin="0,2,0,6"
@@ -125,7 +125,7 @@
 
                                     <Border HorizontalOptions="Center" StrokeShape="RoundRectangle 10" StrokeThickness="1"
                                         Stroke="{DynamicResource ChartAccentColor}" BackgroundColor="Transparent" Padding="10,3">
-                                        <Label FontSize="Small" FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
+                                        <Label FontSize="{StaticResource TextSmall}" FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
                                             <Label.FormattedText>
                                                 <FormattedString>
                                                     <Span Text="PR  "/>
@@ -143,7 +143,7 @@
                                             <Border VerticalOptions="Center" StrokeShape="RoundRectangle 10" StrokeThickness="0"
                                                 BackgroundColor="{DynamicResource Gray600}" Padding="10,3">
                                                 <Label Text="{Binding Exercise.LastSetsDate, Converter={StaticResource DateConverter}}"
-                                                    FontSize="Small" FontAttributes="Bold" TextColor="White"/>
+                                                    FontSize="{StaticResource TextSmall}" FontAttributes="Bold" TextColor="White"/>
                                             </Border>
 
                                             <HorizontalStackLayout Spacing="6" VerticalOptions="Center"
@@ -152,7 +152,7 @@
                                                     <DataTemplate x:DataType="models:Set">
                                                         <Border StrokeShape="RoundRectangle 10" StrokeThickness="1"
                                                             Stroke="{DynamicResource Gray500}" BackgroundColor="Transparent" Padding="10,3">
-                                                            <Label FontSize="Small" TextColor="White">
+                                                            <Label FontSize="{StaticResource TextSmall}" TextColor="White">
                                                                 <Label.FormattedText>
                                                                     <FormattedString>
                                                                         <Span Text="{Binding Weight, StringFormat='{0:0.##}'}"/>
@@ -183,12 +183,12 @@
                                                         Converter={StaticResource NullableDoubleConverter}}"
                                                         Keyboard="Numeric" MaxLength="7" BackgroundColor="Transparent"
                                                         Placeholder="Weight" PlaceholderColor="{DynamicResource Gray400}"
-                                                        HorizontalTextAlignment="Center" FontSize="Small"/>
+                                                        HorizontalTextAlignment="Center" FontSize="{StaticResource TextSmall}"/>
                                                     <Entry Grid.Column="1" Text="{Binding Reps, StringFormat='{0:0.##}', Mode=TwoWay,
                                                         Converter={StaticResource NullableDoubleConverter}}"
                                                         Keyboard="Numeric" MaxLength="5"
                                                         Placeholder="Reps" PlaceholderColor="{DynamicResource Gray400}"
-                                                        HorizontalTextAlignment="Center" FontSize="Small"/>
+                                                        HorizontalTextAlignment="Center" FontSize="{StaticResource TextSmall}"/>
                                                 </Grid>
                                                 <views:SetRippleView x:Name="SetRipple"/>
                                             </Grid>

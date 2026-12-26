@@ -26,13 +26,13 @@
             <VerticalStackLayout Padding="16,16,16,96">
 
                 <views:TitleEntry Text="{Binding Workout.Name}" Placeholder="Workout name"
-                                  MaxLength="40" FontSize="32"
+                                  MaxLength="40" FontSize="{StaticResource TextHeadline}"
                                   BackgroundColor="Transparent"
                                   Margin="8,0"/>
 
                 <HorizontalStackLayout Margin="8,0,8,20">
                     <Label Text="{Binding Workout.WorkoutExercises.Count, StringFormat='{0} exercises'}"
-                           FontSize="Small" TextColor="{DynamicResource Gray300}">
+                           FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding Workout.WorkoutExercises.Count}" Value="1">
                                 <Setter Property="Text" Value="1 exercise"/>
@@ -40,7 +40,7 @@
                         </Label.Triggers>
                     </Label>
                     <Label Text="{Binding TotalSets, StringFormat=' · {0} sets'}"
-                           FontSize="Small" TextColor="{DynamicResource Gray300}">
+                           FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding TotalSets}" Value="1">
                                 <Setter Property="Text" Value=" · 1 set"/>
@@ -101,7 +101,7 @@
                 HorizontalOptions="End" VerticalOptions="End" Margin="16"
                 HeightRequest="56" CornerRadius="16" Padding="20,0"
                 ContentLayout="Left,12"
-                ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size=24, Color={DynamicResource Gray950}}"
+                ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
                 BackgroundColor="{DynamicResource ChartAccentColor}"
                 TextColor="{DynamicResource Gray950}"/>
     </Grid>

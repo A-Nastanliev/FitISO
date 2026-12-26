@@ -11,7 +11,7 @@
     <VerticalStackLayout>
         <VerticalStackLayout Padding="24,28,24,16" Spacing="10">
 
-            <Label Text="FitISO" FontSize="Title"
+            <Label Text="FitISO" FontSize="{StaticResource TextLarge}"
                 TextColor="{DynamicResource White}" />
 
             <Grid x:Name="SwapHost" IsClippedToBounds="True">
@@ -21,7 +21,7 @@
 
                 <Label x:Name="LastWorkoutPanel"
                        Text="{Binding LastWorkoutText}"
-                       FontSize="Small"
+                       FontSize="{StaticResource TextSmall}"
                        TextColor="{DynamicResource Gray300}"
                        VerticalOptions="Start" />
 
@@ -37,10 +37,10 @@
 
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                         <Label Text="{Binding MonthName}"
-                               FontSize="Small"
+                               FontSize="{StaticResource TextSmall}"
                                TextColor="{DynamicResource Gray100}" />
                         <Label Text="{Binding WorkoutCountText}"
-                               FontSize="Small"
+                               FontSize="{StaticResource TextSmall}"
                                TextColor="{DynamicResource Gray300}" />
                     </VerticalStackLayout>
                 </Grid>

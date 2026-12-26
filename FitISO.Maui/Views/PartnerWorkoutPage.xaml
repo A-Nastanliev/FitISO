@@ -38,14 +38,14 @@
                                 BackgroundColor="{DynamicResource Gray900}">
                                 <VerticalStackLayout>
 
-                                    <Label Text="{Binding Name}" FontSize="Medium" Padding="0,12,0,4"
+                                    <Label Text="{Binding Name}" FontSize="{StaticResource TextMedium}" Padding="0,12,0,4"
                                         HorizontalOptions="Center" HorizontalTextAlignment="Center" LineBreakMode="WordWrap"/>
 
                                     <VerticalStackLayout Spacing="8" Margin="0,2,0,6" IsVisible="{Binding HasHistory}">
 
                                         <Border HorizontalOptions="Center" StrokeShape="RoundRectangle 10" StrokeThickness="1"
                                             Stroke="{DynamicResource ChartAccentColor}" BackgroundColor="Transparent" Padding="10,3">
-                                            <Label FontSize="Small" FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
+                                            <Label FontSize="{StaticResource TextSmall}" FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
                                                 <Label.FormattedText>
                                                     <FormattedString>
                                                         <Span Text="PR  "/>
@@ -63,7 +63,7 @@
                                                 <Border VerticalOptions="Center" StrokeShape="RoundRectangle 10" StrokeThickness="0"
                                                     BackgroundColor="{DynamicResource Gray600}" Padding="10,3">
                                                     <Label Text="{Binding LastSetsDateUtc, Converter={StaticResource DateConverter}}"
-                                                        FontSize="Small" FontAttributes="Bold" TextColor="White"/>
+                                                        FontSize="{StaticResource TextSmall}" FontAttributes="Bold" TextColor="White"/>
                                                 </Border>
 
                                                 <HorizontalStackLayout Spacing="6" VerticalOptions="Center"
@@ -72,7 +72,7 @@
                                                         <DataTemplate x:DataType="snap:SetSnapshot">
                                                             <Border StrokeShape="RoundRectangle 10" StrokeThickness="1"
                                                                 Stroke="{DynamicResource Gray500}" BackgroundColor="Transparent" Padding="10,3">
-                                                                <Label FontSize="Small" TextColor="White">
+                                                                <Label FontSize="{StaticResource TextSmall}" TextColor="White">
                                                                     <Label.FormattedText>
                                                                         <FormattedString>
                                                                             <Span Text="{Binding Weight, StringFormat='{0:0.##}'}"/>
@@ -97,11 +97,11 @@
                                                     <Entry Text="{Binding Weight, StringFormat='{0:0.##}', Mode=OneWay}"
                                                        IsReadOnly="True" InputTransparent="True" BackgroundColor="Transparent"
                                                        Placeholder="Weight" PlaceholderColor="{DynamicResource Gray400}"
-                                                       HorizontalTextAlignment="Center" FontSize="Small"/>
+                                                       HorizontalTextAlignment="Center" FontSize="{StaticResource TextSmall}"/>
                                                     <Entry Grid.Column="1" Text="{Binding Reps, StringFormat='{0:0.##}', Mode=OneWay}"
                                                        IsReadOnly="True" InputTransparent="True" BackgroundColor="Transparent"
                                                        Placeholder="Reps" PlaceholderColor="{DynamicResource Gray400}"
-                                                       HorizontalTextAlignment="Center" FontSize="Small"/>
+                                                       HorizontalTextAlignment="Center" FontSize="{StaticResource TextSmall}"/>
                                                 </Grid>
                                             </DataTemplate>
                                         </BindableLayout.ItemTemplate>

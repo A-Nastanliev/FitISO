@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FitISO.Maui.Resources.Styles.FontSizes">
+
+    <x:Double x:Key="TextCaption">10</x:Double>
+    <x:Double x:Key="TextSmall">14</x:Double>
+    <x:Double x:Key="TextMedium">18</x:Double>
+    <x:Double x:Key="TextLarge">22</x:Double>
+    <x:Double x:Key="TextHeadline">32</x:Double>
+    <x:Double x:Key="TextDisplay">48</x:Double>
+
+    <x:Double x:Key="IconSmall">18</x:Double>
+    <x:Double x:Key="IconMedium">24</x:Double>
+    <x:Double x:Key="IconLarge">30</x:Double>
+    <x:Double x:Key="IconEmptyState">48</x:Double>
+
+</ResourceDictionary>

@@ -15,13 +15,13 @@
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
                 <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
                         StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
-                    <Label Text="&#xE8B5;" FontFamily="MaterialRound" FontSize="22" TextColor="White"
+                    <Label Text="&#xE8B5;" FontFamily="MaterialRound" FontSize="{StaticResource IconMedium}" TextColor="White"
                            HorizontalOptions="Center" VerticalOptions="Center"/>
                 </Border>
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                    <Label Text="Duration" FontSize="Micro" TextColor="{DynamicResource Gray300}"/>
+                    <Label Text="Duration" FontSize="{StaticResource TextCaption}" TextColor="{DynamicResource Gray300}"/>
                     <Label Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}"
-                           FontSize="Large" FontAttributes="Bold" TextColor="White"/>
+                           FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"/>
                 </VerticalStackLayout>
             </Grid>
         </Border>
@@ -33,7 +33,7 @@
                 <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
                         StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
                     <Label Text="{Binding DisplayProgress, StringFormat='{0:P0}'}"
-                           FontSize="Micro" FontAttributes="Bold" TextColor="White"
+                           FontSize="{StaticResource TextCaption}" FontAttributes="Bold" TextColor="White"
                            HorizontalOptions="Center" VerticalOptions="Center">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding DisplayProgress}" Value="1">
@@ -72,13 +72,13 @@
                 </DataTrigger>
             </Border.Triggers>
             <Grid>
-                <Button Text="Start rest" FontSize="Small" FontAttributes="Bold"
+                <Button Text="Start rest" FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
                         HeightRequest="48" CornerRadius="24" HorizontalOptions="Fill" VerticalOptions="Center"
                         BackgroundColor="{DynamicResource Gray100}" TextColor="{DynamicResource Gray950}"
                         ContentLayout="Left,8"
                         IsVisible="{Binding ShowStart}" Command="{Binding StartCommand}">
                     <Button.ImageSource>
-                        <FontImageSource FontFamily="MaterialRound" Glyph="&#xE425;" Color="{DynamicResource Gray950}" Size="22"/>
+                        <FontImageSource FontFamily="MaterialRound" Glyph="&#xE425;" Color="{DynamicResource Gray950}" Size="{StaticResource IconMedium}"/>
                     </Button.ImageSource>
                 </Button>
 
@@ -86,15 +86,15 @@
                       IsVisible="{Binding ShowRunning}">
                     <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
                             StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
-                        <Label Text="&#xE425;" FontFamily="MaterialRound" FontSize="22" TextColor="White"
+                        <Label Text="&#xE425;" FontFamily="MaterialRound" FontSize="{StaticResource IconMedium}" TextColor="White"
                                HorizontalOptions="Center" VerticalOptions="Center"/>
                     </Border>
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                        <Label Text="Rest" FontSize="Micro" TextColor="{DynamicResource Gray300}"/>
+                        <Label Text="Rest" FontSize="{StaticResource TextCaption}" TextColor="{DynamicResource Gray300}"/>
                         <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
-                               FontSize="Large" FontAttributes="Bold" TextColor="White"/>
+                               FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"/>
                     </VerticalStackLayout>
-                    <Button Grid.Column="2" Text="&#xE047;" FontFamily="MaterialRound" FontSize="22"
+                    <Button Grid.Column="2" Text="&#xE047;" FontFamily="MaterialRound" FontSize="{StaticResource IconMedium}"
                             WidthRequest="48" HeightRequest="48" Padding="0" CornerRadius="24"
                             BackgroundColor="{DynamicResource DeleteColor}" TextColor="White"
                             Command="{Binding StopCommand}"/>
@@ -102,22 +102,22 @@
 
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="8" VerticalOptions="Center"
                       IsVisible="{Binding ShowStopped}">
-                    <Button Grid.Column="0" Text="Resume" FontSize="Small" FontAttributes="Bold"
+                    <Button Grid.Column="0" Text="Resume" FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
                             HeightRequest="48" CornerRadius="24" VerticalOptions="Center"
                             BackgroundColor="{DynamicResource Gray100}" TextColor="{DynamicResource Gray950}"
                             ContentLayout="Left,6"
                             Command="{Binding ResumeCommand}">
                         <Button.ImageSource>
-                            <FontImageSource FontFamily="MaterialRound" Glyph="&#xE037;" Color="{DynamicResource Gray950}" Size="22"/>
+                            <FontImageSource FontFamily="MaterialRound" Glyph="&#xE037;" Color="{DynamicResource Gray950}" Size="{StaticResource IconMedium}"/>
                         </Button.ImageSource>
                     </Button>
-                    <Button Grid.Column="1" Text="Reset" FontSize="Small" FontAttributes="Bold"
+                    <Button Grid.Column="1" Text="Reset" FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
                             HeightRequest="48" CornerRadius="24" VerticalOptions="Center"
                             BackgroundColor="{DynamicResource Gray600}" TextColor="{DynamicResource Gray100}"
                             ContentLayout="Left,6"
                             Command="{Binding RestartCommand}">
                         <Button.ImageSource>
-                            <FontImageSource FontFamily="MaterialRound" Glyph="&#xE5D5;" Color="{DynamicResource Gray100}" Size="22"/>
+                            <FontImageSource FontFamily="MaterialRound" Glyph="&#xE5D5;" Color="{DynamicResource Gray100}" Size="{StaticResource IconMedium}"/>
                         </Button.ImageSource>
                     </Button>
                 </Grid>
@@ -130,7 +130,7 @@
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" VerticalOptions="Center">
                 <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
                         StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
-                    <Label Text="&#xE425;" FontFamily="MaterialRound" FontSize="22" TextColor="White"
+                    <Label Text="&#xE425;" FontFamily="MaterialRound" FontSize="{StaticResource IconMedium}" TextColor="White"
                            HorizontalOptions="Center" VerticalOptions="Center">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding ShowPartnerPaused}" Value="True">
@@ -140,9 +140,9 @@
                     </Label>
                 </Border>
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                    <Label Text="Partner rest" FontSize="Micro" TextColor="{DynamicResource Gray300}"/>
+                    <Label Text="Partner rest" FontSize="{StaticResource TextCaption}" TextColor="{DynamicResource Gray300}"/>
                     <Label Text="{Binding PartnerRestElapsed, StringFormat='{0:mm\\:ss}'}"
-                           FontSize="Large" FontAttributes="Bold" TextColor="White">
+                           FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding ShowPartnerPaused}" Value="True">
                                 <Setter Property="Text" Value="Paused"/>

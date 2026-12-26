@@ -9,7 +9,7 @@
              Title="Workouts">
 
     <Shell.TitleView>
-        <Label Text="Workouts" FontSize="Large" VerticalTextAlignment="Center"/>
+        <Label Text="Workouts" FontSize="{StaticResource TextLarge}" VerticalTextAlignment="Center"/>
     </Shell.TitleView>
 
     <Grid SafeAreaEdges="None">
@@ -22,8 +22,8 @@
             <CollectionView.EmptyView>
                 <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
                     <Image HorizontalOptions="Center"
-                           Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size=48, Color={DynamicResource Gray500}}"/>
-                    <Label Text="No workouts yet" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                           Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size={StaticResource IconEmptyState}, Color={DynamicResource Gray500}}"/>
+                    <Label Text="No workouts yet" FontSize="{StaticResource TextMedium}" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
                     <Label Text="Tap + to create your first template" TextColor="{DynamicResource Gray400}" HorizontalTextAlignment="Center"/>
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
@@ -56,17 +56,17 @@
                                 </Grid.GestureRecognizers>
 
                                 <VerticalStackLayout VerticalOptions="Center" Spacing="2">
-                                    <Label Text="{Binding Name}" FontSize="Subtitle" FontAttributes="Bold"
+                                    <Label Text="{Binding Name}" FontSize="{StaticResource TextMedium}" FontAttributes="Bold"
                                            LineBreakMode="TailTruncation" MaxLines="1">
                                         <Label.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="True">
-                                                <Setter Property="FontSize" Value="Title"/>
+                                                <Setter Property="FontSize" Value="{StaticResource TextLarge}"/>
                                             </DataTrigger>
                                         </Label.Triggers>
                                     </Label>
                                     <HorizontalStackLayout>
                                         <Label Text="{Binding WorkoutExercises.Count, StringFormat='{0} exercises'}"
-                                            FontSize="Small" TextColor="{DynamicResource Gray300}">
+                                            FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
                                             <Label.Triggers>
                                                 <DataTrigger TargetType="Label" Binding="{Binding WorkoutExercises.Count}" Value="1">
                                                     <Setter Property="Text" Value="1 exercise"/>
@@ -75,7 +75,7 @@
                                         </Label>
 
                                         <Label Text="{Binding TotalSets, StringFormat=' · {0} sets'}" 
-                                            FontSize="Small" TextColor="{DynamicResource Gray300}">
+                                            FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
                                             <Label.Triggers>
                                                 <DataTrigger TargetType="Label" Binding="{Binding TotalSets}" Value="1">
                                                     <Setter Property="Text" Value=" · 1 set"/>
@@ -86,7 +86,7 @@
                                 </VerticalStackLayout>
 
                                 <Image Grid.Column="1" VerticalOptions="Center" IsVisible="{Binding IsFavorite}"
-                                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE838;', Size=20, Color={DynamicResource ChartAccentColor}}">
+                                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE838;', Size={StaticResource IconMedium}, Color={DynamicResource ChartAccentColor}}">
                                     <Image.Triggers>
                                         <DataTrigger TargetType="Image" Binding="{Binding IsExpanded}" Value="True">
                                             <Setter Property="IsVisible" Value="False"/>
@@ -96,20 +96,20 @@
 
                                 <ImageButton Grid.Column="1" IsVisible="{Binding IsExpanded}" VerticalOptions="Start"
                                     BackgroundColor="Transparent" Aspect="Center"
-                                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE83A;', Size=22, Color={DynamicResource Gray300}}"
+                                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE83A;', Size={StaticResource IconMedium}, Color={DynamicResource Gray300}}"
                                     Command="{Binding BindingContext.ToggleFavoriteCommand, Source={x:Reference Root}}"
                                     CommandParameter="{Binding .}">
                                     <ImageButton.Triggers>
                                         <DataTrigger TargetType="ImageButton" Binding="{Binding IsFavorite}" Value="True">
                                             <Setter Property="Source"
-                                                Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE838;', Size=22, Color={DynamicResource ChartAccentColor}}"/>
+                                                Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE838;', Size={StaticResource IconMedium}, Color={DynamicResource ChartAccentColor}}"/>
                                         </DataTrigger>
                                     </ImageButton.Triggers>
                                 </ImageButton>
 
                                 <ImageButton Grid.Column="2" WidthRequest="48" HeightRequest="48" CornerRadius="24"
                                     BackgroundColor="{DynamicResource ChartAccentColor}" Aspect="Center"
-                                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Size=24, Color={DynamicResource Gray950}}"
+                                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
                                     Command="{Binding BindingContext.StartWorkoutCommand, Source={x:Reference Root}}"
                                     CommandParameter="{Binding .}">
                                     <ImageButton.Triggers>
@@ -150,17 +150,17 @@
                                     <Button Text="Start workout" HeightRequest="52" CornerRadius="26"
                                         BackgroundColor="{DynamicResource ChartAccentColor}"
                                         TextColor="{DynamicResource Gray950}"
-                                        ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Size=20, Color={DynamicResource Gray950}}"
+                                        ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
                                         Command="{Binding BindingContext.StartWorkoutCommand, Source={x:Reference Root}}"
                                         CommandParameter="{Binding .}"/>
                                     <ImageButton Grid.Column="1" WidthRequest="52" HeightRequest="52" CornerRadius="26"
                                         BackgroundColor="{DynamicResource Gray600}" Aspect="Center"
-                                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size=22, Color={DynamicResource Gray100}}"
+                                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size={StaticResource IconMedium}, Color={DynamicResource Gray100}}"
                                         Command="{Binding BindingContext.EditWorkoutTemplateCommand, Source={x:Reference Root}}"
                                         CommandParameter="{Binding .}"/>
                                     <ImageButton Grid.Column="2" WidthRequest="52" HeightRequest="52" CornerRadius="26"
                                         BackgroundColor="{DynamicResource Gray600}" Aspect="Center"
-                                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE872;', Size=22, Color={DynamicResource Gray100}}"
+                                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE872;', Size={StaticResource IconMedium}, Color={DynamicResource Gray100}}"
                                         Command="{Binding BindingContext.DeleteWorkoutTemplateCommand, Source={x:Reference Root}}"
                                         CommandParameter="{Binding .}"/>
                                 </Grid>
@@ -175,7 +175,7 @@
             WidthRequest="56" HeightRequest="56" CornerRadius="16" Margin="16"
             HorizontalOptions="End" VerticalOptions="End" Aspect="Center"
             BackgroundColor="{DynamicResource ChartAccentColor}"
-            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size=28, Color={DynamicResource Gray950}}"
+            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size={StaticResource IconLarge}, Color={DynamicResource Gray950}}"
             Command="{Binding AddWorkoutTemplateCommand}"/>
     </Grid>
 </ContentPage>

@@ -6,17 +6,17 @@
     <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
 
         <Label x:Name="BackupIcon" Text="&#xe2bf;"
-               FontFamily="MaterialRound" FontSize="Large"
+               FontFamily="MaterialRound" FontSize="{StaticResource IconMedium}"
                TextColor="{DynamicResource Gray400}" VerticalOptions="Center" />
 
         <Label x:Name="NoBackupIcon" Text="&#xe2c1;"
-               FontFamily="MaterialRound" FontSize="Large"
+               FontFamily="MaterialRound" FontSize="{StaticResource IconMedium}"
                TextColor="{DynamicResource Gray400}" VerticalOptions="Center" />
 
         <StackLayout x:Name="TextStack" VerticalOptions="Center" Spacing="0">
-            <Label x:Name="CaptionLabel" FontSize="Micro"
+            <Label x:Name="CaptionLabel" FontSize="{StaticResource TextCaption}"
                    TextColor="{DynamicResource Gray400}" VerticalOptions="Center" />
-            <Label x:Name="ValueLabel" FontSize="Small"
+            <Label x:Name="ValueLabel" FontSize="{StaticResource TextSmall}"
                    TextColor="{DynamicResource Gray400}" VerticalOptions="Center" />
         </StackLayout>
 
