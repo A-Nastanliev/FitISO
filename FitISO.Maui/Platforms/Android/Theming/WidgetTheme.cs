@@ -26,14 +26,14 @@ namespace FitISO.Maui.Platforms.Android
         public static string ReadThemeName(ISharedPreferences? prefs) =>
             prefs?.GetString(ThemeNameKey, DefaultThemeName) ?? DefaultThemeName;
 
-        public static void WriteDynamicColors(ISharedPreferences? prefs, DynamicWidgetColors.Result colors)
+        public static void WriteDynamicColors(ISharedPreferences? prefs, DynamicPalette palette)
         {
             using var editor = prefs?.Edit();
-            editor?.PutInt(DynAccentArgbKey, colors.Accent);
-            editor?.PutInt(DynGridArgbKey, colors.Grid);
-            editor?.PutInt(DynBackgroundArgbKey, colors.Background);
-            editor?.PutInt(DynRestArgbKey, colors.Rest);
-            editor?.PutInt(DynFutureArgbKey, colors.Future);
+            editor?.PutInt(DynAccentArgbKey, palette.Accent);
+            editor?.PutInt(DynGridArgbKey, palette.Grays["Gray700"]);
+            editor?.PutInt(DynBackgroundArgbKey, palette.Grays["Gray950"]);
+            editor?.PutInt(DynRestArgbKey, palette.Grays["Gray700"]);
+            editor?.PutInt(DynFutureArgbKey, palette.Grays["Gray800"]);
             editor?.Apply();
         }
 

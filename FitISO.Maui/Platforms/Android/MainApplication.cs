@@ -1,6 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 using FitISO.Maui.Platforms.Android;
+using FitISO.Maui.Services;
 
 namespace FitISO.Maui
 {
@@ -18,6 +19,8 @@ namespace FitISO.Maui
             WorkoutNotificationManager.Register(this);
             WallpaperColorObserver.Register(this);
             ThemeOverlayObserver.Register(this);
+            AccentThemeService.RefreshDynamicColorsFromSystem(this);
+            ThemeChangeJobService.Schedule(this);
         }
 
         protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();

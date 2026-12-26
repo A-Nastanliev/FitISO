@@ -32,9 +32,9 @@ namespace FitISO.Maui.Services
 
             if (themeName == WidgetTheme.DynamicThemeName)
             {
-                var colors = DynamicWidgetColors.Compute(context);
-                if (colors is not null)
-                    WidgetTheme.WriteDynamicColors(prefs, colors);
+                var palette = DynamicPalette.Read(context);
+                if (palette is not null)
+                    WidgetTheme.WriteDynamicColors(prefs, palette);
             }
         }
 
@@ -66,11 +66,11 @@ namespace FitISO.Maui.Services
             if (WidgetTheme.ReadThemeName(prefs) != WidgetTheme.DynamicThemeName)
                 return;
 
-            var colors = DynamicWidgetColors.Compute(context);
-            if (colors is null)
+            var palette = DynamicPalette.Read(context);
+            if (palette is null)
                 return;
 
-            WidgetTheme.WriteDynamicColors(prefs, colors);
+            WidgetTheme.WriteDynamicColors(prefs, palette);
 
             var intent = new global::Android.Content.Intent(WidgetTheme.ActionThemeChanged);
             intent.SetPackage(context.PackageName);
