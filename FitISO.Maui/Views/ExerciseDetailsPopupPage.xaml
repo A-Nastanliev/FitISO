@@ -3,143 +3,126 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:nlayouts="https://nalu-development.github.com/nalu/layouts"
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
+             xmlns:views="clr-namespace:FitISO.Maui.Views"
+             xmlns:models="clr-namespace:FitISO.Maui.Models"
+             xmlns:converters="clr-namespace:FitISO.Maui.Converters"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
              x:Class="FitISO.Maui.Views.ExerciseDetailsPopupPage"
              x:DataType="vm:ExerciseDetailsPopupViewModel"
-             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
-             xmlns:models="clr-namespace:FitISO.Maui.Models"
+             x:Name="Root"
              CloseOnScrimTapped="True">
 
     <nlayouts:PopupPageBase.Resources>
         <Style TargetType="nlayouts:PopupContainer">
             <Setter Property="Background" Value="{DynamicResource Gray900}" />
             <Setter Property="Margin" Value="0,200,0,0" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 24,24,0,0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 28,28,0,0" />
+            <Setter Property="StrokeThickness" Value="0" />
             <Setter Property="VerticalOptions" Value="End" />
             <Setter Property="HorizontalOptions" Value="Fill" />
         </Style>
     </nlayouts:PopupPageBase.Resources>
 
-    <Grid RowDefinitions="auto,*, auto" >
-        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="End" Spacing="8"
-                           Padding="0,10,20,0"
-                           IsVisible="{Binding HasHistory}">
-            <ImageButton HeightRequest="40" WidthRequest="40" CornerRadius="20" Padding="8"
-                     BackgroundColor="{DynamicResource Gray500}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;'}"
-                     Command="{Binding ExportChartImageCommand}" />
-            <ImageButton HeightRequest="40" WidthRequest="40" CornerRadius="20" Padding="8"
-                     BackgroundColor="{DynamicResource Gray500}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;'}"
-                     Command="{Binding ExportChartPdfCommand}" />
-        </HorizontalStackLayout>
-        <Grid Grid.Row="2" RowDefinitions="Auto, Auto">
-            <Grid Padding="20,10" RowSpacing="12" ColumnDefinitions="*, auto, auto, auto" ColumnSpacing="12">
-                <Label Text="{Binding Exercise.Name}" Grid.Row="0" Grid.Column="0"
-               FontSize="Medium" VerticalOptions="Center" FontAttributes="Bold"
-               HorizontalOptions="Start" IsVisible="{Binding IsNotEditingName}" />
+    <Grid Padding="14,12,14,0" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+        <VerticalStackLayout Grid.Row="0" Spacing="12">
+            <BoxView WidthRequest="32" HeightRequest="4" CornerRadius="2"
+                     HorizontalOptions="Center" Color="{DynamicResource Gray500}"/>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="6,6,0,0">
+                <VerticalStackLayout Spacing="6" VerticalOptions="Center">
+                    <Grid MinimumHeightRequest="32">
+                        <Label Text="{Binding Exercise.Name}" FontSize="Large" FontAttributes="Bold"
+                               VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsEditingName}" Value="True">
+                                    <Setter Property="Opacity" Value="0"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
 
-                <Entry Text="{Binding Exercise.Name}" Grid.Row="0" Grid.Column="0"
-               FontSize="Medium" FontAttributes="Bold"  VerticalTextAlignment="End"
-               IsVisible="{Binding IsEditingName}"
-               ReturnCommand="{Binding SaveRenameCommand}" />
+                        <views:TitleEntry Text="{Binding NameDraft}" MaxLength="100" Flush="True"
+                            FontSize="Large" FontAttributes="Bold" VerticalOptions="Center"
+                            HeightRequest="32" MinimumHeightRequest="0"
+                            FontFamily="OpenSansRegular"
+                            TextColor="{StaticResource White}"
+                            FontAutoScalingEnabled="False"
+                            IsVisible="{Binding IsEditingName}"
+                            ReturnCommand="{Binding SaveRenameCommand}"/>
+                    </Grid>
 
-                <ImageButton Grid.Row="0" Grid.Column="1" HeightRequest="50" WidthRequest="50"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE838;'}"
-                     BackgroundColor="{DynamicResource Gray500}" CornerRadius="25" Padding="8"
-                     IsVisible="{Binding IsNotEditingName}"
-                     Command="{Binding ToggleFavouriteCommand}"
-                     IsEnabled="{Binding CanFavourite}">
-                    <ImageButton.Triggers>
-                        <DataTrigger TargetType="ImageButton" Binding="{Binding IsFavourite}" Value="True">
-                            <Setter Property="Source" Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE838;', Color={DynamicResource ChartAccentColor}   }" />
-                        </DataTrigger>
-                        <DataTrigger TargetType="ImageButton" Binding="{Binding IsFavourite}" Value="False">
-                            <Setter Property="Source" Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE83A;' }" />
-                        </DataTrigger>
-                    </ImageButton.Triggers>
-                </ImageButton>
+                    <Border IsVisible="{Binding Exercise.VisibleSets}" HorizontalOptions="Start"
+                        Padding="10,3" StrokeThickness="1" StrokeShape="RoundRectangle 10"
+                        BackgroundColor="Transparent" Stroke="{DynamicResource ChartAccentColor}">
+                        <Label FontSize="Small" FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="PR  "/>
+                                    <Span Text="{Binding Exercise.BestSet.Weight, StringFormat='{0:0.##}'}"/>
+                                    <Span Text=" kg × "/>
+                                    <Span Text="{Binding Exercise.BestSet.Reps, StringFormat='{0:0.##}'}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Border>
+                </VerticalStackLayout>
 
-                <ImageButton Grid.Row="0" Grid.Column="2" HeightRequest="50" WidthRequest="50"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;'}" CornerRadius="25" Padding="8"
-                     IsVisible="{Binding IsNotEditingName}"  BackgroundColor="{DynamicResource Gray500}" 
-                     Command="{Binding StartRenameCommand}" />
-
-                <ImageButton Grid.Row="0" Grid.Column="2" HeightRequest="50" WidthRequest="50"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5C9;'}" 
-                     BackgroundColor="Transparent"   CornerRadius="25" Padding="-4"
-                     IsVisible="{Binding IsEditingName}"
-                     Command="{Binding CancelRenameCommand}" IsEnabled="{Binding IsNotBusy}" />
-
-                <ImageButton Grid.Row="0" Grid.Column="3" HeightRequest="50" WidthRequest="50"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE872;'}" BackgroundColor="{DynamicResource DeleteColor}"
-                     CornerRadius="24" Padding="8"
-                     IsVisible="{Binding ShowDeleteButton}"
-                     Command="{Binding DeleteCommand}" IsEnabled="{Binding IsNotBusy}" />
-
-                <ImageButton Grid.Row="0" Grid.Column="3" HeightRequest="50" WidthRequest="50"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE876;'}"
-                     BackgroundColor="{DynamicResource Gray500}"  CornerRadius="25" Padding="8"
-                     IsVisible="{Binding IsEditingName}" 
-                     Command="{Binding SaveRenameCommand}" IsEnabled="{Binding IsNotBusy}" />
+                <Grid Grid.Column="1" WidthRequest="48" HeightRequest="48" VerticalOptions="Start" IsVisible="{Binding CanFavourite}">
+                    <ImageButton HeightRequest="48" WidthRequest="48" CornerRadius="24" Padding="10"
+                        VerticalOptions="Start" BackgroundColor="{DynamicResource Gray700}"
+                        IsVisible="{Binding IsNotEditingName}"
+                        Command="{Binding ToggleFavouriteCommand}">
+                        <ImageButton.Triggers>
+                            <DataTrigger TargetType="ImageButton" Binding="{Binding IsFavourite}" Value="True">
+                                <Setter Property="Source" Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE838;', Color={DynamicResource ChartAccentColor}}"/>
+                            </DataTrigger>
+                            <DataTrigger TargetType="ImageButton" Binding="{Binding IsFavourite}" Value="False">
+                                <Setter Property="Source" Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE83A;'}"/>
+                            </DataTrigger>
+                        </ImageButton.Triggers>
+                    </ImageButton>
+                </Grid>
             </Grid>
 
-            <ScrollView IsVisible="{Binding Exercise.VisibleSets}" Grid.Row="1" Grid.ColumnSpan="2" VerticalScrollBarVisibility="Never">
-                <Grid RowDefinitions="Auto, Auto">
-                    <Grid RowDefinitions="Auto, Auto" BackgroundColor="{DynamicResource Gray800}" 
-                      Grid.Row="0">
-                        <Border HorizontalOptions="Center" StrokeShape="RoundRectangle 25"
-                        BackgroundColor="{DynamicResource Gray600}" StrokeThickness="0"
-                        Padding="4,0" Margin="0,2" Grid.Row="0">
-                            <Label Text="PERSONAL RECORD" Margin="4,0" VerticalOptions="Center"
-                             VerticalTextAlignment="Center" TextColor="White"
-                                            FontAttributes="Bold" HorizontalOptions="Center" FontSize="Small"/>
-                        </Border>
-                        <Grid Margin="0,0,30,0" Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="12" VerticalOptions="Center">
-                            <Grid Grid.Column="0" ColumnSpacing="8" HorizontalOptions="Center"
-                                             IsClippedToBounds="True" ColumnDefinitions="5*,auto,4*">
-                                <Label Text="{Binding Exercise.BestSet.Weight, StringFormat='{0:0.##}'}"
-                                                TextColor="White" HorizontalOptions="Fill"
-                                                HorizontalTextAlignment="End" FontSize="Small" MinimumWidthRequest="90"/>
-                                <Label Text="kg" VerticalTextAlignment="Center" Grid.Column="1"
-                                                 FontSize="Small" TextColor="{DynamicResource Gray400}"/>
-                            </Grid>
-                            <Label Text="{Binding Exercise.BestSet.Reps, StringFormat='{0:0.##}'}"
-                                              Grid.Column="1" TextColor="White" MinimumWidthRequest="90"
-                                              HorizontalOptions="Center" HorizontalTextAlignment="End" FontSize="Small"/>
-                        </Grid>
-                    </Grid>
-                    <Grid RowDefinitions="Auto,Auto" BackgroundColor="{DynamicResource Gray700}" Grid.Row="2">
-                        <Border HorizontalOptions="Center" StrokeShape="RoundRectangle 25"
-                                         BackgroundColor="{DynamicResource Gray600}" StrokeThickness="0"
-                                         Padding="4,0" Margin="0,2" Grid.Row="0">
-                            <Label Text="{Binding Exercise.LastSetsDate, Converter={StaticResource DateConverter}}"
-                            Margin="4,0" VerticalOptions="Center" VerticalTextAlignment="Center"
-                           TextColor="White" HorizontalOptions="Center"
-                             FontAttributes="Bold" FontSize="Small"/>
-                        </Border>
-                        <CollectionView ItemsSource="{Binding Exercise.LastSets}" Grid.Row="1">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="models:Set">
-                                    <Grid Margin="0,0,30,0" Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="12" VerticalOptions="Center">
-                                        <Grid Grid.Column="0" ColumnSpacing="8" HorizontalOptions="Center"
-                                        IsClippedToBounds="True" ColumnDefinitions="5*,auto,4*">
-                                            <Label Text="{Binding Weight, StringFormat='{0:0.##}'}"
-                                            TextColor="White" HorizontalOptions="Fill"
-                                            HorizontalTextAlignment="End" FontSize="Small" MinimumWidthRequest="90"/>
-                                            <Label Text="kg" VerticalTextAlignment="Center" Grid.Column="1"
-                                            FontSize="Small" TextColor="{DynamicResource Gray400}"/>
-                                        </Grid>
-                                        <Label Text="{Binding Reps, StringFormat='{0:0.##}'}"
-                                        Grid.Column="1" TextColor="White" MinimumWidthRequest="90"
-                                        HorizontalOptions="Center" HorizontalTextAlignment="End" FontSize="Small"/>
-                                    </Grid>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
-                    </Grid>
-                </Grid>
-            </ScrollView>
-        </Grid>
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" BackgroundColor="Transparent">
+                <FlexLayout HeightRequest="48">
+                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="0,0,1,0"
+                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size=22, Color={DynamicResource Gray200}}"
+                     IsVisible="{Binding IsNotEditingName}"
+                     Command="{Binding StartRenameCommand}"/>
+
+                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="0,0,1,0"
+                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5CD;', Size=22, Color={DynamicResource Gray200}}"
+                     IsVisible="{Binding IsEditingName}"
+                     Command="{Binding CancelRenameCommand}"/>
+
+                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0"
+                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE876;', Size=22, Color={DynamicResource Gray200}}"
+                     IsVisible="{Binding IsEditingName}"
+                     Command="{Binding SaveRenameCommand}"/>
+
+                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0"
+                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size=22, Color={DynamicResource Gray200}}"
+                     IsVisible="{Binding HasHistory}"
+                     Command="{Binding ExportChartImageCommand}"/>
+
+                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0"
+                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size=22, Color={DynamicResource Gray200}}"
+                     IsVisible="{Binding HasHistory}"
+                     Command="{Binding ExportChartPdfCommand}"/>
+
+                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0,0,0"
+                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource DeleteColor}"
+                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE872;', Size=22, Color={DynamicResource Gray950}}"
+                     IsVisible="{Binding Deletable}" IsEnabled="{Binding IsNotBusy}"
+                     Command="{Binding DeleteCommand}"/>
+                </FlexLayout>
+            </Border>
+        </VerticalStackLayout>
+
         <lvc:CartesianChart Grid.Row="1"
               Series="{Binding ChartSeries}"
               ZoomMode="PanX"
@@ -147,5 +130,34 @@
               BackgroundColor="{DynamicResource Gray900}"
               IsVisible="{Binding HasHistory}"
               Margin="0,0,0,0" />
+
+        <VerticalStackLayout Grid.Row="2" Spacing="8" IsVisible="{Binding Exercise.VisibleSets}">
+            <Label Text="{Binding Exercise.LastSetsDate, Converter={StaticResource DateConverter}}"
+                   Margin="6,0" FontSize="Small" FontAttributes="Bold" TextColor="{DynamicResource Gray300}"/>
+
+            <ScrollView MaximumHeightRequest="152" VerticalScrollBarVisibility="Never">
+                <VerticalStackLayout Spacing="2" Padding="0,0,0,16" BindableLayout.ItemsSource="{Binding Exercise.LastSets}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:Set">
+                            <Border StrokeThickness="0" Padding="16,0" HeightRequest="44"
+                                    BackgroundColor="{DynamicResource Gray700}">
+                                <Border.StrokeShape>
+                                    <MultiBinding Converter="{StaticResource GroupedCornersConverter}">
+                                        <Binding Path="."/>
+                                        <Binding Path="BindingContext.Exercise.LastSets" Source="{x:Reference Root}" x:DataType="{x:Null}"/>
+                                        <Binding Path="BindingContext.Exercise.LastSets.Count" Source="{x:Reference Root}" x:DataType="{x:Null}"/>
+                                    </MultiBinding>
+                                </Border.StrokeShape>
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Weight, StringFormat='{0:0.##} kg'}" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="{Binding Reps, StringFormat='× {0:0.##}'}" VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </ScrollView>
+        </VerticalStackLayout>
     </Grid>
 </nlayouts:PopupPageBase>

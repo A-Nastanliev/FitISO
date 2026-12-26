@@ -22,10 +22,17 @@ namespace FitISO.Maui.Platforms.Android
 
             EntryHandler.Mapper.AppendToMapping("TitleEntry", (handler, entry) =>
             {
-                if (entry is not TitleEntry) return;
+                if (entry is not TitleEntry title) return;
 
                 handler.PlatformView.Background = null;
                 TintTextControls(handler.PlatformView);
+
+                if (title.Flush)
+                {
+                    handler.PlatformView.SetPadding(0, 0, 0, 0);
+                    handler.PlatformView.SetMinHeight(0);
+                    handler.PlatformView.SetMinimumHeight(0);
+                }
             });
 
             EntryHandler2.Mapper.AppendToMapping(nameof(IEntry.PlaceholderColor), (handler, entry) =>

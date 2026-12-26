@@ -20,7 +20,6 @@ namespace FitISO.Maui.ViewModels
     public partial class ExerciseDetailsPopupViewModel : ObservableObject
     {
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(ShowDeleteButton))]
         Exercise exercise = new();
 
         [ObservableProperty]
@@ -31,16 +30,16 @@ namespace FitISO.Maui.ViewModels
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsNotEditingName))]
-        [NotifyPropertyChangedFor(nameof(ShowDeleteButton))]
         bool isEditingName;
 
         public bool IsNotEditingName => !IsEditingName;
 
-        string nameBeforeEdit;
+        [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveRenameCommand))]
+        string nameDraft;
 
-        public bool ShowDeleteButton => Deletable && IsNotEditingName;
-
-        public bool Deletable;
+        [ObservableProperty]
+        bool deletable;
 
         public bool WasDeleted { get; private set; }
         public bool WasRenamed { get; private set; }
@@ -132,17 +131,17 @@ namespace FitISO.Maui.ViewModels
                     Mapping = (point, index) => new(index, WeightWithRepsTiebreak(point.Weight, point.Reps)),
                     Name = "Weight",
 
-                    GeometrySize = 10,                                                         
+                    GeometrySize = 10,
                     Stroke = new SolidColorPaint(AccentColor) { StrokeThickness = 3 },
                     Fill = new SolidColorPaint(AccentColor.WithAlpha(60)),
-                    GeometryFill = new SolidColorPaint(SKColors.White),                            
-                    GeometryStroke = new SolidColorPaint(AccentColor) { StrokeThickness = 3 },      
+                    GeometryFill = new SolidColorPaint(SKColors.White),
+                    GeometryStroke = new SolidColorPaint(AccentColor) { StrokeThickness = 3 },
 
                     DataLabelsPaint = new SolidColorPaint(SKColors.White)
                     {
-                        SKTypeface = SKFontManager.Default.MatchFamily("OpenSans-Semibold") 
+                        SKTypeface = SKFontManager.Default.MatchFamily("OpenSans-Semibold")
                     },
-                    DataLabelsSize = 14,                                                              
+                    DataLabelsSize = 14,
                     DataLabelsPosition = DataLabelsPosition.Top,
                     DataLabelsFormatter = point => $"{point.Model!.Weight:0.##}×{point.Model!.Reps:0.##}",
                     YToolTipLabelFormatter = point => $"{point.Model!.Weight:0.##} kg × {point.Model!.Reps:0.##} reps",
@@ -178,7 +177,6 @@ namespace FitISO.Maui.ViewModels
         public async Task CheckIfDeletable()
         {
             Deletable = await exerciseService.IsDeletable(Exercise.Id);
-            OnPropertyChanged(nameof(ShowDeleteButton));
         }
 
         public void SetExercise(Exercise exercise)
@@ -197,7 +195,7 @@ namespace FitISO.Maui.ViewModels
 
             try
             {
-                await exerciseService.DeleteAsync(Exercise.Id); 
+                await exerciseService.DeleteAsync(Exercise.Id);
                 WasDeleted = true;
                 closedSource.TrySetResult();
                 await Shell.Current.Navigation.PopModalAsync();
@@ -236,25 +234,24 @@ namespace FitISO.Maui.ViewModels
         [RelayCommand]
         void StartRename()
         {
-            nameBeforeEdit = Exercise.Name;
+            NameDraft = Exercise.Name;
             IsEditingName = true;
         }
 
         [RelayCommand]
-        void CancelRename()
-        {
-            Exercise.Name = nameBeforeEdit;
-            IsEditingName = false;
-        }
+        void CancelRename() => IsEditingName = false;
 
-        [RelayCommand]
+        bool CanSaveRename() => NameDraft?.Trim().Length >= 4;
+
+        [RelayCommand(CanExecute = nameof(CanSaveRename))]
         async Task SaveRename()
         {
-            if (Busy) return;
+            if (Busy || !CanSaveRename()) return;
 
-            if (string.IsNullOrWhiteSpace(Exercise.Name))
+            var newName = NameDraft.Trim();
+
+            if (newName == Exercise.Name)
             {
-                Exercise.Name = nameBeforeEdit;
                 IsEditingName = false;
                 return;
             }
@@ -263,15 +260,15 @@ namespace FitISO.Maui.ViewModels
 
             try
             {
-                await exerciseService.UpdateNameAsync(Exercise.Id, Exercise.Name.Trim());
+                await exerciseService.UpdateNameAsync(Exercise.Id, newName);
+                Exercise.Name = newName;
                 WasRenamed = true;
                 IsEditingName = false;
                 WeakReferenceMessenger.Default.Send(new ExerciseUpdatedMessage(Exercise));
             }
             catch (Exception)
             {
-                Exercise.Name = nameBeforeEdit;
-                await Shell.Current.DisplayAlertAsync("Couldn't rename", $"The exercise couldn't be renamed. Try again.", "OK");
+                await Shell.Current.DisplayAlertAsync("Couldn't rename", "The exercise couldn't be renamed. Try again.", "OK");
             }
             finally
             {
