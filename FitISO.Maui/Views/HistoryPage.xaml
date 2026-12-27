@@ -61,35 +61,26 @@
                                         </Label.FormattedText>
                                     </Label>
                                 </VerticalStackLayout>
-
-                                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="2">
-                                    <Border Grid.Column="0" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 24,8,24,8"
-                                        BackgroundColor="{DynamicResource Gray700}">
-                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE15A;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
+                                <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" BackgroundColor="Transparent">
+                                    <FlexLayout HeightRequest="48">
+                                        <ImageButton Style="{StaticResource SegmentButton}" Margin="0"
+                                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE15A;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
                                             Command="{Binding BindingContext.StartWorkoutCommand, Source={x:Reference Root}}"
                                             CommandParameter="{Binding .}"/>
-                                    </Border>
-                                    <Border Grid.Column="1" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 8"
-                                        BackgroundColor="{DynamicResource Gray700}">
-                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE866;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
+                                        <ImageButton Style="{StaticResource SegmentButton}"
+                                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE866;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
                                             Command="{Binding BindingContext.SaveAsTemplateCommand, Source={x:Reference Root}}"
                                             CommandParameter="{Binding .}"/>
-                                    </Border>
-                                    <Border Grid.Column="2" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 8"
-                                            BackgroundColor="{DynamicResource Gray700}">
-                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" 
-                                            BackgroundColor="Transparent" Aspect="Center"
+                                        <ImageButton Style="{StaticResource SegmentButton}"
+                                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
                                             Command="{Binding BindingContext.ExportWorkoutImageCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
                                             CommandParameter="{Binding .}"/>
-                                    </Border>
-                                    <Border Grid.Column="3" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 8,24,8,24"
-                                        BackgroundColor="{DynamicResource Gray700}">
-                                        <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" 
-                                            BackgroundColor="Transparent" Aspect="Center"
+                                        <ImageButton Style="{StaticResource SegmentButton}"
+                                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
                                             Command="{Binding BindingContext.ExportWorkoutPdfCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
                                             CommandParameter="{Binding .}"/>
-                                    </Border>
-                                </Grid>
+                                    </FlexLayout>
+                                </Border>
 
                                 <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding WorkoutExercises}">
                                     <BindableLayout.ItemTemplate>

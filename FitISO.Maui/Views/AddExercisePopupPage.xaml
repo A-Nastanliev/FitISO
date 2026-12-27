@@ -25,14 +25,11 @@
                MaxLength="100" FontSize="{StaticResource TextSmall}"/>
 
         <HorizontalStackLayout HorizontalOptions="End" Spacing="8">
-            <Button Text="Cancel" HeightRequest="48" CornerRadius="24" FontSize="{StaticResource TextSmall}"
-                    BackgroundColor="Transparent" TextColor="{DynamicResource Gray100}"
-                    Command="{Binding CancelCommand}"/>
-            <Button Text="Add" HeightRequest="48" CornerRadius="24" Padding="28,0"
-                    FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
-                    BackgroundColor="{DynamicResource ChartAccentColor}"
-                    TextColor="{DynamicResource Gray950}"
-                    Command="{Binding AddCommand}">
+            <Button Style="{StaticResource PillButton}" Text="Cancel"
+                BackgroundColor="Transparent" TextColor="{DynamicResource Gray100}"
+                Command="{Binding CancelCommand}"/>
+            <Button Style="{StaticResource AccentPillButton}" Text="Add"
+                Command="{Binding AddCommand}">
                 <VisualStateManager.VisualStateGroups>
                     <VisualStateGroup Name="CommonStates">
                         <VisualState Name="Normal">

@@ -72,11 +72,10 @@
                 </DataTrigger>
             </Border.Triggers>
             <Grid>
-                <Button Text="Start rest" FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
-                        HeightRequest="48" CornerRadius="24" HorizontalOptions="Fill" VerticalOptions="Center"
-                        BackgroundColor="{DynamicResource Gray100}" TextColor="{DynamicResource Gray950}"
-                        ContentLayout="Left,8"
-                        IsVisible="{Binding ShowStart}" Command="{Binding StartCommand}">
+                <Button Style="{StaticResource LightPillButton}" Text="Start rest"
+                    HorizontalOptions="Fill" VerticalOptions="Center"
+                    ContentLayout="Left,8"
+                    IsVisible="{Binding ShowStart}" Command="{Binding StartCommand}">
                     <Button.ImageSource>
                         <FontImageSource FontFamily="MaterialRound" Glyph="&#xE425;" Color="{DynamicResource Gray950}" Size="{StaticResource IconMedium}"/>
                     </Button.ImageSource>
@@ -94,28 +93,27 @@
                         <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
                                FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"/>
                     </VerticalStackLayout>
-                    <Button Grid.Column="2" Text="&#xE047;" FontFamily="MaterialRound" FontSize="{StaticResource IconMedium}"
-                            WidthRequest="48" HeightRequest="48" Padding="0" CornerRadius="24"
-                            BackgroundColor="{DynamicResource DeleteColor}" TextColor="White"
-                            Command="{Binding StopCommand}"/>
+                    <ImageButton Grid.Column="2" Style="{StaticResource CircleButton}"
+                                 BackgroundColor="{DynamicResource DeleteColor}"
+                                 Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE047;', Color=White, Size={StaticResource IconMedium}}"
+                                 Command="{Binding StopCommand}"/>
                 </Grid>
 
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="8" VerticalOptions="Center"
                       IsVisible="{Binding ShowStopped}">
-                    <Button Grid.Column="0" Text="Resume" FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
-                            HeightRequest="48" CornerRadius="24" VerticalOptions="Center"
-                            BackgroundColor="{DynamicResource Gray100}" TextColor="{DynamicResource Gray950}"
-                            ContentLayout="Left,6"
-                            Command="{Binding ResumeCommand}">
+                    <Button Style="{StaticResource LightPillButton}" Grid.Column="0" Text="Resume"
+                        VerticalOptions="Center"
+                        ContentLayout="Left,6"
+                        Command="{Binding ResumeCommand}">
                         <Button.ImageSource>
                             <FontImageSource FontFamily="MaterialRound" Glyph="&#xE037;" Color="{DynamicResource Gray950}" Size="{StaticResource IconMedium}"/>
                         </Button.ImageSource>
                     </Button>
-                    <Button Grid.Column="1" Text="Reset" FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
-                            HeightRequest="48" CornerRadius="24" VerticalOptions="Center"
-                            BackgroundColor="{DynamicResource Gray600}" TextColor="{DynamicResource Gray100}"
-                            ContentLayout="Left,6"
-                            Command="{Binding RestartCommand}">
+                    <Button Style="{StaticResource PillButton}" Grid.Column="1" Text="Reset" FontAttributes="Bold"
+                        VerticalOptions="Center"
+                        BackgroundColor="{DynamicResource Gray600}" TextColor="{DynamicResource Gray100}"
+                        ContentLayout="Left,6"
+                        Command="{Binding RestartCommand}">
                         <Button.ImageSource>
                             <FontImageSource FontFamily="MaterialRound" Glyph="&#xE5D5;" Color="{DynamicResource Gray100}" Size="{StaticResource IconMedium}"/>
                         </Button.ImageSource>

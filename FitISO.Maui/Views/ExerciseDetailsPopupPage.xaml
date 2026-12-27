@@ -49,9 +49,7 @@
                             ReturnCommand="{Binding SaveRenameCommand}"/>
                     </Grid>
 
-                    <Border IsVisible="{Binding Exercise.VisibleSets}" HorizontalOptions="Start"
-                        Padding="10,3" StrokeThickness="1" StrokeShape="RoundRectangle 10"
-                        BackgroundColor="Transparent" Stroke="{DynamicResource ChartAccentColor}">
+                    <Border Style="{StaticResource AccentChip}" IsVisible="{Binding Exercise.VisibleSets}" HorizontalOptions="Start">
                         <Label FontSize="{StaticResource TextSmall}" FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
                             <Label.FormattedText>
                                 <FormattedString>
@@ -66,59 +64,48 @@
                 </VerticalStackLayout>
 
                 <Grid Grid.Column="1" WidthRequest="48" HeightRequest="48" VerticalOptions="Start" IsVisible="{Binding CanFavourite}">
-                    <ImageButton HeightRequest="48" WidthRequest="48" CornerRadius="24" Padding="10"
+                    <ImageButton Style="{StaticResource CircleButton}"
                         VerticalOptions="Start" BackgroundColor="{DynamicResource Gray700}"
                         IsVisible="{Binding IsNotEditingName}"
                         Command="{Binding ToggleFavouriteCommand}">
                         <ImageButton.Triggers>
                             <DataTrigger TargetType="ImageButton" Binding="{Binding IsFavourite}" Value="True">
-                                <Setter Property="Source" Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE838;', Color={DynamicResource ChartAccentColor}}"/>
+                                <Setter Property="Source" Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE838;', Size={StaticResource IconMedium}, Color={DynamicResource ChartAccentColor}}"/>
                             </DataTrigger>
                             <DataTrigger TargetType="ImageButton" Binding="{Binding IsFavourite}" Value="False">
-                                <Setter Property="Source" Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE83A;'}"/>
+                                <Setter Property="Source" Value="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE83A;', Size={StaticResource IconMedium}}"/>
                             </DataTrigger>
                         </ImageButton.Triggers>
                     </ImageButton>
                 </Grid>
             </Grid>
-
             <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" BackgroundColor="Transparent">
                 <FlexLayout HeightRequest="48">
-                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="0,0,1,0"
-                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
-                     IsVisible="{Binding IsNotEditingName}"
-                     Command="{Binding StartRenameCommand}"/>
-
-                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="0,0,1,0"
-                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5CD;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
-                     IsVisible="{Binding IsEditingName}"
-                     Command="{Binding CancelRenameCommand}"/>
-
-                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0"
-                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE876;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
-                     IsVisible="{Binding IsEditingName}"
-                     Command="{Binding SaveRenameCommand}"/>
-
-                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0"
-                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
-                     IsVisible="{Binding HasHistory}"
-                     Command="{Binding ExportChartImageCommand}"/>
-
-                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0"
-                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource Gray700}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
-                     IsVisible="{Binding HasHistory}"
-                     Command="{Binding ExportChartPdfCommand}"/>
-
-                    <ImageButton FlexLayout.Grow="1" FlexLayout.Basis="0" Margin="1,0,0,0"
-                     CornerRadius="6" Aspect="Center" BackgroundColor="{DynamicResource DeleteColor}"
-                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE872;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
-                     IsVisible="{Binding Deletable}" IsEnabled="{Binding IsNotBusy}"
-                     Command="{Binding DeleteCommand}"/>
+                    <ImageButton Style="{StaticResource SegmentButton}" Margin="0"
+                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
+                        IsVisible="{Binding IsNotEditingName}"
+                        Command="{Binding StartRenameCommand}"/>
+                    <ImageButton Style="{StaticResource SegmentButton}" Margin="0"
+                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5CD;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
+                        IsVisible="{Binding IsEditingName}"
+                        Command="{Binding CancelRenameCommand}"/>
+                    <ImageButton Style="{StaticResource SegmentButton}"
+                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE876;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
+                        IsVisible="{Binding IsEditingName}"
+                        Command="{Binding SaveRenameCommand}"/>
+                    <ImageButton Style="{StaticResource SegmentButton}"
+                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3F4;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
+                        IsVisible="{Binding HasHistory}"
+                        Command="{Binding ExportChartImageCommand}"/>
+                    <ImageButton Style="{StaticResource SegmentButton}"
+                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE415;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
+                        IsVisible="{Binding HasHistory}"
+                        Command="{Binding ExportChartPdfCommand}"/>
+                    <ImageButton Style="{StaticResource SegmentButton}"
+                        BackgroundColor="{DynamicResource DeleteColor}"
+                        Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE872;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
+                        IsVisible="{Binding Deletable}" IsEnabled="{Binding IsNotBusy}"
+                        Command="{Binding DeleteCommand}"/>
                 </FlexLayout>
             </Border>
         </VerticalStackLayout>

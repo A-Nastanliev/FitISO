@@ -82,10 +82,9 @@
                     HorizontalOptions="Center" />
 
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
-                    <Button
-                        Text="Export Database" CornerRadius="24"
+                    <Button Style="{StaticResource PillButton}" Text="Export Database"
                         Command="{Binding ExportDatabaseCommand}"
-                        IsEnabled="{Binding IsNotBusy}" FontSize="{StaticResource TextSmall}">
+                        IsEnabled="{Binding IsNotBusy}">
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroupList>
                                 <VisualStateGroup x:Name="CommonStates">
@@ -106,10 +105,9 @@
                         </VisualStateManager.VisualStateGroups>
                     </Button>
 
-                    <Button
-                        Text="Import Database" CornerRadius="24" Grid.Column="1"
+                    <Button Style="{StaticResource PillButton}" Text="Import Database" Grid.Column="1"
                         Command="{Binding ImportDatabaseCommand}"
-                        IsEnabled="{Binding IsNotBusy}" FontSize="{StaticResource TextSmall}">
+                        IsEnabled="{Binding IsNotBusy}">
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroupList>
                                 <VisualStateGroup x:Name="CommonStates">

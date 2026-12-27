@@ -20,30 +20,26 @@
                     FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}" VerticalTextAlignment="Center"/>
             </Grid>
             <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="12" Padding="16,0">
-                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22"
-                    BackgroundColor="{DynamicResource Gray700}">
-                    <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5DC;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
-                        SemanticProperties.Description="First month"
-                        IsEnabled="{Binding CanGoPreviousMonth}" Command="{Binding HeatmapGoToFirstMonthCommand}"/>
-                </Border>
-                <Border Grid.Column="1" WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22"
-                        BackgroundColor="{DynamicResource Gray700}">
-                    <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5CB;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
-                        SemanticProperties.Description="Previous month"
-                        IsEnabled="{Binding CanGoPreviousMonth}" Command="{Binding HeatmapPreviousMonthCommand}"/>
-                </Border>
-                <Border Grid.Column="3" WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22"
-                    BackgroundColor="{DynamicResource Gray700}">
-                    <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5CC;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
-                        SemanticProperties.Description="Next month"
-                        IsEnabled="{Binding CanGoNextMonth}" Command="{Binding HeatmapNextMonthCommand}"/>
-                </Border>
-                <Border Grid.Column="4" WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22"
-                    BackgroundColor="{DynamicResource Gray700}">
-                    <ImageButton Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5DD;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}" BackgroundColor="Transparent" Aspect="Center"
-                        SemanticProperties.Description="Current month"
-                        IsEnabled="{Binding CanGoNextMonth}" Command="{Binding HeatmapGoToCurrentMonthCommand}"/>
-                </Border>
+                <ImageButton Grid.Column="0" Style="{StaticResource CircleButton}"
+                    BackgroundColor="{DynamicResource Gray700}"
+                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5DC;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
+                    SemanticProperties.Description="First month"
+                    IsEnabled="{Binding CanGoPreviousMonth}" Command="{Binding HeatmapGoToFirstMonthCommand}"/>
+                <ImageButton Grid.Column="1" Style="{StaticResource CircleButton}"
+                    BackgroundColor="{DynamicResource Gray700}"
+                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5CB;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
+                    SemanticProperties.Description="Previous month"
+                    IsEnabled="{Binding CanGoPreviousMonth}" Command="{Binding HeatmapPreviousMonthCommand}"/>
+                <ImageButton Grid.Column="3" Style="{StaticResource CircleButton}"
+                    BackgroundColor="{DynamicResource Gray700}"
+                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5CC;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
+                    SemanticProperties.Description="Next month"
+                    IsEnabled="{Binding CanGoNextMonth}" Command="{Binding HeatmapNextMonthCommand}"/>
+                <ImageButton Grid.Column="4" Style="{StaticResource CircleButton}"
+                    BackgroundColor="{DynamicResource Gray700}"
+                    Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5DD;', Size={StaticResource IconMedium}, Color={DynamicResource Gray200}}"
+                    SemanticProperties.Description="Current month"
+                    IsEnabled="{Binding CanGoNextMonth}" Command="{Binding HeatmapGoToCurrentMonthCommand}"/>
             </Grid>
             <Grid Grid.Row="2" x:Name="HeatmapSwipeContainer" HeightRequest="200"  IsClippedToBounds="True"
                 BackgroundColor="Transparent">

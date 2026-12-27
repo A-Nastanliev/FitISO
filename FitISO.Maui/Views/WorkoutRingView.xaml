@@ -86,24 +86,22 @@
                     <Setter Property="IsVisible" Value="False"/>
                 </DataTrigger>
             </VerticalStackLayout.Triggers>
-            <ImageButton HeightRequest="50" WidthRequest="50" CornerRadius="25" Padding="8"
-                         BackgroundColor="{DynamicResource Gray600}"
-                         Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size={StaticResource IconSmall}}"
+            <ImageButton Style="{StaticResource CircleButton}"
+                         Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size={StaticResource IconMedium}}"
                          IsVisible="{Binding ShowStart}" Command="{Binding StartCommand}" />
 
-            <ImageButton HeightRequest="50" WidthRequest="50" CornerRadius="25" Padding="8"
+            <ImageButton Style="{StaticResource CircleButton}"
                          BackgroundColor="{DynamicResource DeleteColor}"
-                         Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE047;', Color=White, Size={StaticResource IconSmall}}"
+                         Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE047;', Color=White, Size={StaticResource IconMedium}}"
                          IsVisible="{Binding ShowRunning}" Command="{Binding StopCommand}" />
 
             <VerticalStackLayout Spacing="12" IsVisible="{Binding ShowStopped}">
-                <ImageButton HeightRequest="50" WidthRequest="50" CornerRadius="25" Padding="8"
-                             BackgroundColor="{DynamicResource Gray600}"
-                             Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size={StaticResource IconSmall}}"
+                <ImageButton Style="{StaticResource CircleButton}"
+                             Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size={StaticResource IconMedium}}"
                              Command="{Binding ResumeCommand}" />
-                <ImageButton HeightRequest="50" WidthRequest="50" CornerRadius="25" Padding="8"
+                <ImageButton Style="{StaticResource CircleButton}"
                              BackgroundColor="{DynamicResource Gray500}"
-                             Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5D5;', Color=White, Size={StaticResource IconSmall}}"
+                             Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE5D5;', Color=White, Size={StaticResource IconMedium}}"
                              Command="{Binding RestartCommand}" />
             </VerticalStackLayout>
         </VerticalStackLayout>

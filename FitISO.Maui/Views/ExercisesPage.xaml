@@ -14,7 +14,7 @@
     </Shell.TitleView>
 
     <Grid>
-        <CollectionView Margin="14,8,14,0"
+        <CollectionView Margin="16,8,16,0"
             ItemsSource="{Binding ExerciseCollection.Items}"
             SelectionMode="Single"
             SelectedItem="{Binding SelectedExercise, Mode=TwoWay}"
@@ -88,11 +88,9 @@
                                 </Label>
                             </VerticalStackLayout>
 
-                            <Border Grid.Column="1" IsVisible="{Binding VisibleSets}"
-                                VerticalOptions="Center" Padding="10,3" StrokeThickness="1"
-                                StrokeShape="RoundRectangle 10" BackgroundColor="Transparent"
-                                Stroke="{DynamicResource ChartAccentColor}">
-                                <Label FontSize="{StaticResource TextSmall}" FontAttributes="Bold"
+                            <Border Grid.Column="1" Style="{StaticResource AccentChip}"
+                                IsVisible="{Binding VisibleSets}" VerticalOptions="Center">
+                                <Label FontSize="{StaticResource TextCaption}" FontAttributes="Bold"
                                            TextColor="{DynamicResource ChartAccentColor}">
                                     <Label.FormattedText>
                                         <FormattedString>
@@ -110,9 +108,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <ImageButton WidthRequest="56" HeightRequest="56" CornerRadius="16" Margin="16"
-            HorizontalOptions="End" VerticalOptions="End" Aspect="Center"
-            BackgroundColor="{DynamicResource ChartAccentColor}"
+        <ImageButton Style="{StaticResource FloatingButton}"
             Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size={StaticResource IconLarge}, Color={DynamicResource Gray950}}"
             Command="{Binding AddExerciseCommand}"/>
     </Grid>

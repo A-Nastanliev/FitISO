@@ -12,12 +12,9 @@
 
     <Shell.TitleView>
         <Grid Padding="0,0,16,0">
-            <Button Text="Save" Command="{Binding SaveCommand}"
+            <Button Style="{StaticResource AccentPillButton}" Text="Save"
                 HorizontalOptions="End" VerticalOptions="Center"
-                HeightRequest="40" CornerRadius="20" Padding="24,0"
-                FontAttributes="Bold"
-                BackgroundColor="{DynamicResource ChartAccentColor}"
-                TextColor="{DynamicResource Gray950}"/>
+                Command="{Binding SaveCommand}"/>
         </Grid>
     </Shell.TitleView>
 
@@ -97,12 +94,8 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <Button Text="Add exercise" Command="{Binding AddExerciseCommand}"
-                HorizontalOptions="End" VerticalOptions="End" Margin="16"
-                HeightRequest="56" CornerRadius="16" Padding="20,0"
-                ContentLayout="Left,12"
-                ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
-                BackgroundColor="{DynamicResource ChartAccentColor}"
-                TextColor="{DynamicResource Gray950}"/>
+        <Button Style="{StaticResource FloatingTextButton}" Text="Add exercise"
+            ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
+            Command="{Binding AddExerciseCommand}"/>
     </Grid>
 </ContentPage>

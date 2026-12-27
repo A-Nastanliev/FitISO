@@ -43,9 +43,8 @@
 
                                     <VerticalStackLayout Spacing="8" Margin="0,2,0,6" IsVisible="{Binding HasHistory}">
 
-                                        <Border HorizontalOptions="Center" StrokeShape="RoundRectangle 10" StrokeThickness="1"
-                                            Stroke="{DynamicResource ChartAccentColor}" BackgroundColor="Transparent" Padding="10,3">
-                                            <Label FontSize="{StaticResource TextSmall}" FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
+                                        <Border Style="{StaticResource AccentChip}" HorizontalOptions="Center">
+                                            <Label FontAttributes="Bold" TextColor="{DynamicResource ChartAccentColor}">
                                                 <Label.FormattedText>
                                                     <FormattedString>
                                                         <Span Text="PR  "/>
@@ -59,20 +58,17 @@
 
                                         <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                                             <HorizontalStackLayout HorizontalOptions="Center" Spacing="6" Margin="12,0">
-
-                                                <Border VerticalOptions="Center" StrokeShape="RoundRectangle 10" StrokeThickness="0"
-                                                    BackgroundColor="{DynamicResource Gray600}" Padding="10,3">
-                                                    <Label Text="{Binding LastSetsDateUtc, Converter={StaticResource DateConverter}}"
-                                                        FontSize="{StaticResource TextSmall}" FontAttributes="Bold" TextColor="White"/>
+                                                
+                                                <Border Style="{StaticResource FilledChip}" VerticalOptions="Center">
+                                                    <Label Text="{Binding LastSetsDateUtc, Converter={StaticResource DateConverter}}" FontAttributes="Bold"/>
                                                 </Border>
 
                                                 <HorizontalStackLayout Spacing="6" VerticalOptions="Center"
                                                BindableLayout.ItemsSource="{Binding LastSets}">
                                                     <BindableLayout.ItemTemplate>
                                                         <DataTemplate x:DataType="snap:SetSnapshot">
-                                                            <Border StrokeShape="RoundRectangle 10" StrokeThickness="1"
-                                                                Stroke="{DynamicResource Gray500}" BackgroundColor="Transparent" Padding="10,3">
-                                                                <Label FontSize="{StaticResource TextSmall}" TextColor="White">
+                                                            <Border Style="{StaticResource Chip}">
+                                                                <Label>
                                                                     <Label.FormattedText>
                                                                         <FormattedString>
                                                                             <Span Text="{Binding Weight, StringFormat='{0:0.##}'}"/>

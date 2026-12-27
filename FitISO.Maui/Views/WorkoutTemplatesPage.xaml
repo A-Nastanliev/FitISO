@@ -107,8 +107,8 @@
                                     </ImageButton.Triggers>
                                 </ImageButton>
 
-                                <ImageButton Grid.Column="2" WidthRequest="48" HeightRequest="48" CornerRadius="24"
-                                    BackgroundColor="{DynamicResource ChartAccentColor}" Aspect="Center"
+                                <ImageButton Grid.Column="2" Style="{StaticResource CircleButton}"
+                                    BackgroundColor="{DynamicResource ChartAccentColor}"
                                     Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
                                     Command="{Binding BindingContext.StartWorkoutCommand, Source={x:Reference Root}}"
                                     CommandParameter="{Binding .}">
@@ -147,19 +147,15 @@
                                 </Border>
 
                                 <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
-                                    <Button Text="Start workout" HeightRequest="52" CornerRadius="26"
-                                        BackgroundColor="{DynamicResource ChartAccentColor}"
-                                        TextColor="{DynamicResource Gray950}"
+                                    <Button Style="{StaticResource AccentPillButton}" Text="Start workout"
                                         ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"
                                         Command="{Binding BindingContext.StartWorkoutCommand, Source={x:Reference Root}}"
                                         CommandParameter="{Binding .}"/>
-                                    <ImageButton Grid.Column="1" WidthRequest="52" HeightRequest="52" CornerRadius="26"
-                                        BackgroundColor="{DynamicResource Gray600}" Aspect="Center"
+                                    <ImageButton Grid.Column="1" Style="{StaticResource CircleButton}"
                                         Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE3C9;', Size={StaticResource IconMedium}, Color={DynamicResource Gray100}}"
                                         Command="{Binding BindingContext.EditWorkoutTemplateCommand, Source={x:Reference Root}}"
                                         CommandParameter="{Binding .}"/>
-                                    <ImageButton Grid.Column="2" WidthRequest="52" HeightRequest="52" CornerRadius="26"
-                                        BackgroundColor="{DynamicResource Gray600}" Aspect="Center"
+                                    <ImageButton Grid.Column="2" Style="{StaticResource CircleButton}"
                                         Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE872;', Size={StaticResource IconMedium}, Color={DynamicResource Gray100}}"
                                         Command="{Binding BindingContext.DeleteWorkoutTemplateCommand, Source={x:Reference Root}}"
                                         CommandParameter="{Binding .}"/>
@@ -170,11 +166,7 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-
-        <ImageButton
-            WidthRequest="56" HeightRequest="56" CornerRadius="16" Margin="16"
-            HorizontalOptions="End" VerticalOptions="End" Aspect="Center"
-            BackgroundColor="{DynamicResource ChartAccentColor}"
+        <ImageButton Style="{StaticResource FloatingButton}"
             Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size={StaticResource IconLarge}, Color={DynamicResource Gray950}}"
             Command="{Binding AddWorkoutTemplateCommand}"/>
     </Grid>
