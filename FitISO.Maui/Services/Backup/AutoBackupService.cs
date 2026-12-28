@@ -2,7 +2,7 @@
 using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Backup
 {
     public class AutoBackupService : IRecipient<WorkoutFinishedMessage>
     {

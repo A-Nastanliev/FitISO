@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
 using FitISO.Maui.Models;
-using FitISO.Maui.Services;
+using FitISO.Maui.Services.Widgets;
 using FitISO.Maui.Views;
 using FitISO.Services;
 using System;

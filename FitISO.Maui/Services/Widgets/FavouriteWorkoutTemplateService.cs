@@ -10,7 +10,7 @@ using FitISO.Maui.Platforms.Android;
 using System.Text.Json;
 #endif
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Widgets
 {
     public class FavouriteWorkoutTemplateService : IRecipient<DbImportedMessage>, IRecipient<WorkoutTemplateUpdatedMessage>, IRecipient<ExerciseUpdatedMessage>
     {

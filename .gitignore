@@ -275,6 +275,9 @@ ServiceFabricBackup/
 *- [Bb]ackup ([0-9]).rdl
 *- [Bb]ackup ([0-9][0-9]).rdl
 
+# Source folder, not a VS conversion backup
+!FitISO.Maui/Services/Backup/
+
 # Microsoft Fakes
 FakesAssemblies/
 

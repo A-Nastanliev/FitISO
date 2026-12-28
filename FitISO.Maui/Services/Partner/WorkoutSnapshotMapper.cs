@@ -1,7 +1,7 @@
 ﻿using FitISO.Maui.Models;
 using FitISO.Sharing.Snapshots;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Partner
 {
     public static class WorkoutSnapshotMapper
     {

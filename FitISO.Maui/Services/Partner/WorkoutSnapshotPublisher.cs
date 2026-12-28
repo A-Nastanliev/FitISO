@@ -7,7 +7,7 @@ using FitISO.Sharing.Snapshots;
 using FitISO.Sharing.Transport;
 using System.ComponentModel;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Partner
 {
     public sealed class WorkoutSnapshotPublisher : IDisposable,
         IRecipient<WorkoutLayoutChangedMessage>, IRecipient<ProgressCardEnabledChangedMessage>,

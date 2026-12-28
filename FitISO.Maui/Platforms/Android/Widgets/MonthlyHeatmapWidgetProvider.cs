@@ -5,6 +5,7 @@ using Android.Views;
 using Android.Widget;
 using FitISO.Maui.Rendering;
 using FitISO.Maui.Services;
+using FitISO.Maui.Services.Widgets;
 using FitISO.Services;
 using SkiaSharp;
 using System.Text.Json;

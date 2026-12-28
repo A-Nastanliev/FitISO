@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
 using FitISO.Maui.Models;
 using FitISO.Maui.Services;
+using FitISO.Maui.Services.Voice;
 using System.ComponentModel;
 using System.Globalization;
 

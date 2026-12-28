@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Voice
 {
     public static partial class ExerciseNameMatcher
     {

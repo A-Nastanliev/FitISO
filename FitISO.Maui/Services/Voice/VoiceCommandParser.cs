@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using FitISO.Maui.Models;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Voice
 {
     public static partial class VoiceCommandParser
     {

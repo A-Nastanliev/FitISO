@@ -2,13 +2,14 @@
 using FitISO.Maui.Models;
 using CommunityToolkit.Mvvm.Messaging;
 using System.Linq;
+
 #if ANDROID
 using Android.Content;
 using FitISO.Maui.Platforms.Android;
 using System.Text.Json;
 #endif
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Widgets
 {
     public class FavouriteExerciseService : IRecipient<DbImportedMessage>, IRecipient<WorkoutFinishedMessage>, IRecipient<ExerciseUpdatedMessage>
     {

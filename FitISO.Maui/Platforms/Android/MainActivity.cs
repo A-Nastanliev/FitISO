@@ -7,12 +7,12 @@ using Android.OS;
 using Android.Views;
 using AndroidX.Core.Content;
 using FitISO.Maui.Platforms.Android;
-using FitISO.Maui.Services;
 using FitISO.Maui.ViewModels;
 using FitISO.Maui.Views;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
+using FitISO.Maui.Services.Widgets;
 
 namespace FitISO.Maui
 {

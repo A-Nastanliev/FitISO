@@ -4,6 +4,7 @@ using FitISO.Maui.Services;
 using FitISO.Sharing.Session;
 using FitISO.Sharing.Snapshots;
 using FitISO.Sharing.Transport;
+using FitISO.Maui.Services.Partner;
 using FitISO.Maui.Views;
 #if ANDROID
 using FitISO.Maui.Platforms.Android;

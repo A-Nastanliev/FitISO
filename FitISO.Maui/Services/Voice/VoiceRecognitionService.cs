@@ -2,7 +2,7 @@
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Media;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Voice
 {
     public class VoiceRecognitionService
     {

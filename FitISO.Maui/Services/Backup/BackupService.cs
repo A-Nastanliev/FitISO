@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Data.Sqlite;
 using System.Globalization;
-
 #if ANDROID
 using Android.Content;
 using Android.OS;
@@ -9,7 +8,7 @@ using Android.Provider;
 using AndroidUri = Android.Net.Uri;
 #endif
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Backup
 {
     public class BackupService : ObservableObject
     {

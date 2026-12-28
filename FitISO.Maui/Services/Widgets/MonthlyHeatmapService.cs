@@ -2,12 +2,13 @@
 using FitISO.Maui.Messages;
 using FitISO.Services;
 using System.Text.Json;
+
 #if ANDROID
 using Android.Content;
 using FitISO.Maui.Platforms.Android;
 #endif
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Widgets
 {
     public class MonthlyHeatmapService : IRecipient<WorkoutFinishedMessage>, IRecipient<DbImportedMessage>,
         IRecipient<HeatmapWeekStartsOnMondayChangedMessage>, IRecipient<HeatmapGitHubStyleChangedMessage>

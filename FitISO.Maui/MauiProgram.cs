@@ -2,6 +2,10 @@
 using CommunityToolkit.Maui.Media;
 using FitISO.Data;
 using FitISO.Maui.Services;
+using FitISO.Maui.Services.Partner;
+using FitISO.Maui.Services.Backup;
+using FitISO.Maui.Services.Voice;
+using FitISO.Maui.Services.Widgets;
 using FitISO.Maui.ViewModels;
 using FitISO.Maui.Views;
 using FitISO.Services;

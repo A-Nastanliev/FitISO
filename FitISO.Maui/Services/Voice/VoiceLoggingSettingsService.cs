@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Voice
 {
     public class VoiceLoggingSettingsService
     {

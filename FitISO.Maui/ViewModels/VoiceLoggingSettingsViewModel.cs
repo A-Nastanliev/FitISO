@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
-using FitISO.Maui.Services;
+using FitISO.Maui.Services.Voice;
 
 namespace FitISO.Maui.ViewModels
 {

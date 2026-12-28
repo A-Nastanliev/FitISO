@@ -6,7 +6,6 @@ using FitISO.Maui.Messages;
 using CommunityToolkit.Maui.Alerts;
 using FitISO.Maui.Models;
 using FitISO.Maui.Rendering;
-using FitISO.Maui.Services;
 using FitISO.Services;
 using LiveChartsCore;
 using LiveChartsCore.Measure;
@@ -14,6 +13,7 @@ using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using SkiaSharp;
 using System.Collections.ObjectModel;
+using FitISO.Maui.Services.Widgets;
 
 namespace FitISO.Maui.ViewModels
 {

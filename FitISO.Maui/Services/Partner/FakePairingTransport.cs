@@ -3,7 +3,7 @@ using FitISO.Sharing.Session;
 using FitISO.Sharing.Snapshots;
 using FitISO.Sharing.Transport;
 #if DEBUG
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Partner
 {
     public sealed class FakePairingTransport : IPairingTransport
     {

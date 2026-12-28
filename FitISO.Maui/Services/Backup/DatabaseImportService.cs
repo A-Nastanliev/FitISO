@@ -2,7 +2,7 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Backup
 {
     public class DatabaseImportService
     {

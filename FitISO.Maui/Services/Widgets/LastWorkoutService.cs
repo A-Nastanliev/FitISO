@@ -2,12 +2,13 @@
 using FitISO.Maui.Messages;
 using FitISO.Services;
 using System.Text.Json;
+
 #if ANDROID
 using Android.Content;
 using FitISO.Maui.Platforms.Android;
 #endif
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Services.Widgets
 {
     public class LastWorkoutService : IRecipient<WorkoutFinishedMessage>, IRecipient<DbImportedMessage>, IRecipient<ExerciseUpdatedMessage>
     {
@@ -35,7 +36,7 @@ namespace FitISO.Maui.Services
             if (latest?.EndTime is DateTime endTime)
             {
                 WriteLastWorkoutDate(endTime);
-                WriteLastWorkoutSnapshot(new FitISO.Maui.Models.Workout(latest));
+                WriteLastWorkoutSnapshot(new Models.Workout(latest));
             }
             else
             {
@@ -90,7 +91,7 @@ namespace FitISO.Maui.Services
             editor!.Apply();
         }
 
-        static void WriteLastWorkoutSnapshot(FitISO.Maui.Models.Workout workout)
+        static void WriteLastWorkoutSnapshot(Models.Workout workout)
         {
             var json = JsonSerializer.Serialize(workout);
             var prefs = global::Android.App.Application.Context.GetSharedPreferences(
@@ -109,14 +110,14 @@ namespace FitISO.Maui.Services
             editor!.Apply();
         }
 
-        static FitISO.Maui.Models.Workout ReadLastWorkoutSnapshot()
+        static Models.Workout ReadLastWorkoutSnapshot()
         {
             var prefs = global::Android.App.Application.Context.GetSharedPreferences(
                 FavouriteExerciseHistoryWidgetProvider.PrefsName, FileCreationMode.Private);
             var json = prefs!.GetString(LastWorkoutSummaryWidgetProvider.SnapshotKey, null);
             return string.IsNullOrEmpty(json)
                 ? null
-                : JsonSerializer.Deserialize<FitISO.Maui.Models.Workout>(json);
+                : JsonSerializer.Deserialize<Models.Workout>(json);
         }
 
         static void RefreshWidget()
@@ -134,9 +135,9 @@ namespace FitISO.Maui.Services
 #else
         static void WriteLastWorkoutDate(DateTime utcDate) { }
         static void ClearLastWorkoutDate() { }
-        static void WriteLastWorkoutSnapshot(FitISO.Maui.Models.Workout workout) { }
+        static void WriteLastWorkoutSnapshot(Models.Workout workout) { }
         static void ClearLastWorkoutSnapshot() { }
-        static FitISO.Maui.Models.Workout? ReadLastWorkoutSnapshot() => null;
+        static Models.Workout? ReadLastWorkoutSnapshot() => null;
         static void RefreshWidget() { }
 #endif
     }
