@@ -1,12 +1,12 @@
-#if ANDROID
-using global::Android.Gms.Common.Apis;
-using global::Android.Gms.Extensions;
-using global::Android.Gms.Nearby;
-using global::Android.Gms.Nearby.Connection;
+using Android.Gms.Common.Apis;
+using Android.Gms.Extensions;
+using Android.Gms.Nearby;
+using Android.Gms.Nearby.Connection;
 using FitISO.Sharing.Transport;
-using NearbyStrategy = global::Android.Gms.Nearby.Connection.Strategy;
+using AndroidApplication = Android.App.Application;
+using NearbyStrategy = Android.Gms.Nearby.Connection.Strategy;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Platforms.Android
 {
     public sealed class NearbyWorkoutTransport : IPairingTransport
     {
@@ -29,7 +29,7 @@ namespace FitISO.Maui.Services
 
         public NearbyWorkoutTransport()
         {
-            _client = NearbyClass.GetConnectionsClient(global::Android.App.Application.Context);
+            _client = NearbyClass.GetConnectionsClient(AndroidApplication.Context);
             _lifecycle = new NearbyLifecycleCallback(this);
             _discovery = new NearbyDiscoveryCallback(this);
             _payloads = new NearbyPayloadHandler(this);
@@ -263,4 +263,3 @@ namespace FitISO.Maui.Services
         }
     }
 }
-#endif

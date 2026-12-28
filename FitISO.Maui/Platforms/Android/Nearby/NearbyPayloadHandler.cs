@@ -1,7 +1,6 @@
-﻿#if ANDROID
-using global::Android.Gms.Nearby.Connection;
+﻿using Android.Gms.Nearby.Connection;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Platforms.Android
 {
     internal sealed class NearbyPayloadHandler : PayloadCallback
     {
@@ -18,4 +17,4 @@ namespace FitISO.Maui.Services
         public override void OnPayloadTransferUpdate(string endpointId, PayloadTransferUpdate update) { }
     }
 }
-#endif
+

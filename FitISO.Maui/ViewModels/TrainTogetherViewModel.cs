@@ -5,6 +5,9 @@ using FitISO.Sharing.Session;
 using FitISO.Sharing.Snapshots;
 using FitISO.Sharing.Transport;
 using FitISO.Maui.Views;
+#if ANDROID
+using FitISO.Maui.Platforms.Android;
+#endif
 
 namespace FitISO.Maui.ViewModels
 {

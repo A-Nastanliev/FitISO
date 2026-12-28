@@ -1,7 +1,6 @@
-﻿#if ANDROID
-using global::Android.Gms.Nearby.Connection;
+﻿using Android.Gms.Nearby.Connection;
 
-namespace FitISO.Maui.Services
+namespace FitISO.Maui.Platforms.Android
 {
     internal sealed class NearbyLifecycleCallback : ConnectionLifecycleCallback
     {
@@ -19,4 +18,3 @@ namespace FitISO.Maui.Services
             _owner.OnEndpointDisconnected(endpointId);
     }
 }
-#endif

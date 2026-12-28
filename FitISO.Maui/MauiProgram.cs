@@ -12,6 +12,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using SkiaSharp.Views.Maui.Controls.Hosting;
 using Syncfusion.Maui.Toolkit.Hosting;
+#if ANDROID
+using FitISO.Maui.Platforms.Android;
+#endif
 
 namespace FitISO.Maui
 {
@@ -109,13 +112,12 @@ namespace FitISO.Maui
             builder.Services.AddSingleton<TrainTogetherViewModel>();
             builder.Services.AddTransient<PartnerWorkoutPage>();
             builder.Services.AddSingleton<PartnerWorkoutViewModel>();
+
+            AccentColors.Register(builder);
 #endif
 
 #if DEBUG
             builder.Logging.AddDebug();
-#endif
-#if ANDROID
-            FitISO.Maui.Platforms.Android.AccentColors.Register(builder);
 #endif
             var app = builder.Build();
 
@@ -126,14 +128,6 @@ namespace FitISO.Maui
                 db.Database.Migrate();
             }
 
-#if ANDROID
-            Microsoft.Maui.Handlers.ToolbarHandler.Mapper.AppendToMapping("NoInset", (handler, view) =>
-            {
-                handler.PlatformView.ContentInsetStartWithNavigation = 0;
-                handler.PlatformView.SetContentInsetsAbsolute(0, 0);
-            });
-#endif
-
             app.Services.GetRequiredService<ActiveWorkoutViewModel>();
             app.Services.GetRequiredService<RestStopwatchViewModel>();
             app.Services.GetRequiredService<LastWorkoutService>();
@@ -141,6 +135,12 @@ namespace FitISO.Maui
             app.Services.GetRequiredService<AutoBackupService>();
 
 #if ANDROID
+            Microsoft.Maui.Handlers.ToolbarHandler.Mapper.AppendToMapping("NoInset", (handler, view) =>
+            {
+                handler.PlatformView.ContentInsetStartWithNavigation = 0;
+                handler.PlatformView.SetContentInsetsAbsolute(0, 0);
+            });
+
             app.Services.GetRequiredService<WorkoutSnapshotPublisher>();
 #endif
             return app;
