@@ -54,14 +54,11 @@ namespace FitISO.Maui
 
             restStopwatch = IPlatformApplication.Current?.Services.GetService<RestStopwatchViewModel>();
 
-            if (OperatingSystem.IsAndroidVersionAtLeast(26))
-            {
-                pipReceiver = new RestPipActionReceiver(OnPipToggleRequested, OnPipResetRequested);
-                var filter = new IntentFilter();
-                filter.AddAction(ActionPipToggleRest);
-                filter.AddAction(ActionPipResetRest);
-                ContextCompat.RegisterReceiver(this, pipReceiver, filter, ContextCompat.ReceiverNotExported);
-            }
+            pipReceiver = new RestPipActionReceiver(OnPipToggleRequested, OnPipResetRequested);
+            var filter = new IntentFilter();
+            filter.AddAction(ActionPipToggleRest);
+            filter.AddAction(ActionPipResetRest);
+            ContextCompat.RegisterReceiver(this, pipReceiver, filter, ContextCompat.ReceiverNotExported);
 
             if (restStopwatch is not null)
                 restStopwatch.PropertyChanged += RestStopwatch_PropertyChanged;
@@ -142,7 +139,6 @@ namespace FitISO.Maui
         {
             base.OnUserLeaveHint();
 
-            if (!OperatingSystem.IsAndroidVersionAtLeast(26)) return;
             if (Shell.Current?.CurrentPage is not ActiveWorkoutPage) return;
             if (restStopwatch?.StartTime is null) return;
 
@@ -163,7 +159,7 @@ namespace FitISO.Maui
 
         void RestStopwatch_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (!OperatingSystem.IsAndroidVersionAtLeast(26) || !IsInPictureInPictureMode) return;
+            if (!IsInPictureInPictureMode) return;
 
             if (e.PropertyName is nameof(RestStopwatchViewModel.IsStopped) or nameof(RestStopwatchViewModel.StartTime))
                 SetPictureInPictureParams(BuildPipParams());

@@ -118,8 +118,6 @@ namespace FitISO.Maui.Platforms.Android
 
         void CreateChannel()
         {
-            if (!OperatingSystem.IsAndroidVersionAtLeast(26)) return;
-
             var channel = new NotificationChannel(ChannelId, "Active workout", NotificationImportance.Low)
             {
                 Description = "Shows the running time of your ongoing workout."

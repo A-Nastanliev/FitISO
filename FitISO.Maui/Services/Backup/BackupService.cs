@@ -5,7 +5,6 @@ using System.Globalization;
 using Android.Content;
 using Android.OS;
 using Android.Provider;
-using AndroidUri = Android.Net.Uri;
 #endif
 
 namespace FitISO.Maui.Services.Backup
@@ -82,20 +81,8 @@ namespace FitISO.Maui.Services.Backup
             values.Put(MediaStore.IMediaColumns.DisplayName, fileName);
             values.Put(MediaStore.IMediaColumns.MimeType, "application/octet-stream");
 
-            AndroidUri collection;
-
-            if (OperatingSystem.IsAndroidVersionAtLeast(29))
-            {
-                values.Put(MediaStore.IMediaColumns.RelativePath, global::Android.OS.Environment.DirectoryDownloads);
-                collection = MediaStore.Downloads.GetContentUri(MediaStore.VolumeExternalPrimary);
-            }
-            else
-            {
-                var downloadsDir = global::Android.OS.Environment.GetExternalStoragePublicDirectory(
-                    global::Android.OS.Environment.DirectoryDownloads);
-                values.Put(MediaStore.IMediaColumns.Data, Path.Combine(downloadsDir!.AbsolutePath, fileName));
-                collection = MediaStore.Files.GetContentUri("external");
-            }
+            values.Put(MediaStore.IMediaColumns.RelativePath, global::Android.OS.Environment.DirectoryDownloads);
+            var collection = MediaStore.Downloads.GetContentUri(MediaStore.VolumeExternalPrimary);
 
             var itemUri = resolver.Insert(collection!, values);
             if (itemUri is null) return false;

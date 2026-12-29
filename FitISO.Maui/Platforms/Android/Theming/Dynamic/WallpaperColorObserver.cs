@@ -9,9 +9,6 @@ namespace FitISO.Maui.Platforms.Android
     {
         public static void Register(Context context)
         {
-            if (!OperatingSystem.IsAndroidVersionAtLeast(27))
-                return;
-
             var wallpaperManager = WallpaperManager.GetInstance(context);
             wallpaperManager?.AddOnColorsChangedListener(new WallpaperColorObserver(), new Handler(Looper.MainLooper!));
         }

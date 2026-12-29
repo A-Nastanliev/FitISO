@@ -70,8 +70,6 @@ namespace FitISO.Maui.Platforms.Android
             var accent = Get("ChartAccentColor");
             editText.SetHighlightColor(global::Android.Graphics.Color.Argb(96, accent.R, accent.G, accent.B));
 
-            if (!OperatingSystem.IsAndroidVersionAtLeast(29)) return;
-
             editText.TextCursorDrawable = Tint(editText.TextCursorDrawable, accent);
             editText.TextSelectHandle = Tint(editText.TextSelectHandle, accent);
             editText.TextSelectHandleLeft = Tint(editText.TextSelectHandleLeft, accent);
