@@ -123,7 +123,7 @@ namespace FitISO.Maui.Platforms.Android
         static void ApplyToViews(Context context, RemoteViews views, Exercise? snapshot, int widthPx, int heightPx)
         {
             var themePrefs = WidgetTheme.Prefs(context);
-            var backgroundArgb = WidgetTheme.BackgroundColor(context, themePrefs);
+            var backgroundArgb = WidgetTheme.BackgroundColor(themePrefs);
             views.ApplyTint(Resource.Id.widget_root, backgroundArgb);
 
             if (snapshot is null || snapshot.History.Count == 0)
@@ -132,8 +132,8 @@ namespace FitISO.Maui.Platforms.Android
                 return;
             }
 
-            var accent = WidgetTheme.ToSkColor(WidgetTheme.AccentColor(context, themePrefs));
-            var gridColor = WidgetTheme.ToSkColor(WidgetTheme.GridColor(context, themePrefs));
+            var accent = WidgetTheme.ToSkColor(WidgetTheme.AccentColor(themePrefs));
+            var gridColor = WidgetTheme.ToSkColor(WidgetTheme.GridColor(themePrefs));
 
             var density = context.Resources!.DisplayMetrics!.Density;
 

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
 using FitISO.Maui.Platforms.Android;
 #endif
+using FitISO.Maui.Resources.Styles.AccentThemes;
 
 namespace FitISO.Maui.Services
 {
@@ -23,19 +24,32 @@ namespace FitISO.Maui.Services
             }
         }
 
+        public static ResourceDictionary CreateTheme(string name) => name switch
+        {
+            "Dynamic" when DynamicAccentTheme.IsAvailable => new DynamicAccentTheme(),
+            nameof(Slate) => new Slate(),
+            nameof(DarkRed) => new DarkRed(),
+            nameof(Rust) => new Rust(),
+            nameof(Espresso) => new Espresso(),
+            nameof(Amber) => new Amber(),
+            nameof(Olive) => new Olive(),
+            nameof(Forest) => new Forest(),
+            nameof(DeepTeal) => new DeepTeal(),
+            nameof(DarkBlue) => new DarkBlue(),
+            nameof(Ink) => new Ink(),
+            nameof(Midnight) => new Midnight(),
+            nameof(Plum) => new Plum(),
+            nameof(Mauve) => new Mauve(),
+            nameof(Wine) => new Wine(),
+            _ => new Default(),
+        };
+
 #if ANDROID
         static void WriteThemeName(string themeName)
         {
             var context = global::Android.App.Application.Context;
             var prefs = WidgetTheme.Prefs(context);
             prefs?.Edit()?.PutString(WidgetTheme.ThemeNameKey, themeName)?.Commit();
-
-            if (themeName == WidgetTheme.DynamicThemeName)
-            {
-                var palette = DynamicPalette.Read(context);
-                if (palette is not null)
-                    WidgetTheme.WriteDynamicColors(prefs, palette);
-            }
         }
 
         static void BroadcastThemeChanged()
@@ -66,16 +80,7 @@ namespace FitISO.Maui.Services
             if (WidgetTheme.ReadThemeName(prefs) != WidgetTheme.DynamicThemeName)
                 return;
 
-            var palette = DynamicPalette.Read(context);
-            if (palette is null)
-                return;
-
-            WidgetTheme.WriteDynamicColors(prefs, palette);
-
-            var intent = new global::Android.Content.Intent(WidgetTheme.ActionThemeChanged);
-            intent.SetPackage(context.PackageName);
-            context.SendBroadcast(intent);
-
+            BroadcastThemeChanged();
             WeakReferenceMessenger.Default.Send(new DynamicAccentColorsChangedMessage());
         }
 #endif

@@ -5,7 +5,9 @@
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
-             x:DataType="vm:HeatmapViewModel">
+             x:DataType="vm:HeatmapViewModel"
+             WorkoutColor="{DynamicResource ChartAccentColor}"
+             RestColor="{DynamicResource Gray700}">
 
     <Border StrokeThickness="0" StrokeShape="RoundRectangle 28" Margin="12,0"
        BackgroundColor="{DynamicResource Gray900}">

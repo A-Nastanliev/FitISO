@@ -18,6 +18,29 @@ namespace FitISO.Maui.Views
         HashSet<int> previewDays;
         bool committing;
 
+        public static readonly BindableProperty WorkoutColorProperty = BindableProperty.Create(
+            nameof(WorkoutColor), typeof(Color), typeof(HeatmapView), Colors.Transparent,
+            propertyChanged: OnCanvasColorChanged);
+
+        public static readonly BindableProperty RestColorProperty = BindableProperty.Create(
+            nameof(RestColor), typeof(Color), typeof(HeatmapView), Colors.Transparent,
+            propertyChanged: OnCanvasColorChanged);
+
+        public Color WorkoutColor
+        {
+            get => (Color)GetValue(WorkoutColorProperty);
+            set => SetValue(WorkoutColorProperty, value);
+        }
+
+        public Color RestColor
+        {
+            get => (Color)GetValue(RestColorProperty);
+            set => SetValue(RestColorProperty, value);
+        }
+
+        static void OnCanvasColorChanged(BindableObject bindable, object oldValue, object newValue)
+            => ((HeatmapView)bindable).HeatmapCanvas?.InvalidateSurface();
+
         public HeatmapView()
         {
             InitializeComponent();
@@ -92,10 +115,10 @@ namespace FitISO.Maui.Views
                   workoutColor, restColor, futureColor, e.Info.Width, e.Info.Height);
         }
 
-        static (SKColor workout, SKColor rest, SKColor future) ResolveHeatmapColors()
+        (SKColor workout, SKColor rest, SKColor future) ResolveHeatmapColors()
         {
-            SKColor Get(string key) => ((Color)Application.Current!.Resources[key]).ToSKColor();
-            return (Get("ChartAccentColor"), Get("Gray700"), Get("Gray700").WithAlpha(110));
+            var rest = RestColor.ToSKColor();
+            return (WorkoutColor.ToSKColor(), rest, rest.WithAlpha(110));
         }
 
         void OnHeatmapPreviewPaintSurface(object? sender, SKPaintSurfaceEventArgs e)

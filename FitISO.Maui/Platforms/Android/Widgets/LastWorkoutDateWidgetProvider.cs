@@ -54,8 +54,8 @@ namespace FitISO.Maui.Platforms.Android
         static void ApplyToViews(Context context, RemoteViews views, DateTime? lastWorkoutUtc)
         {
             var themePrefs = WidgetTheme.Prefs(context);
-            var backgroundArgb = WidgetTheme.BackgroundColor(context, themePrefs);
-            var accentArgb = WidgetTheme.AccentColor(context, themePrefs);
+            var backgroundArgb = WidgetTheme.BackgroundColor(themePrefs);
+            var accentArgb = WidgetTheme.AccentColor(themePrefs);
 
             views.ApplyTint(Resource.Id.widget_root, backgroundArgb);
             views.SetTextColor(Resource.Id.widget_days_since, new global::Android.Graphics.Color(accentArgb));

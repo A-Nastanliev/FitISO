@@ -107,8 +107,8 @@ namespace FitISO.Maui.Platforms.Android
         static void ApplyToViews(Context context, RemoteViews views, Workout? snapshot, int widgetId, bool detailed)
         {
             var themePrefs = WidgetTheme.Prefs(context);
-            var backgroundArgb = WidgetTheme.BackgroundColor(context, themePrefs);
-            var accentArgb = WidgetTheme.AccentColor(context, themePrefs);
+            var backgroundArgb = WidgetTheme.BackgroundColor(themePrefs);
+            var accentArgb = WidgetTheme.AccentColor(themePrefs);
 
             views.ApplyTint(Resource.Id.widget_root, backgroundArgb);
 

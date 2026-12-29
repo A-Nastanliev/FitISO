@@ -36,8 +36,8 @@ namespace FitISO.Maui.Platforms.Android
 
             var workout = ReadSnapshot(context);
             var themePrefs = WidgetTheme.Prefs(context);
-            var backgroundArgb = WidgetTheme.BackgroundColor(context, themePrefs);
-            var accentArgb = WidgetTheme.AccentColor(context, themePrefs);
+            var backgroundArgb = WidgetTheme.BackgroundColor(themePrefs);
+            var accentArgb = WidgetTheme.AccentColor(themePrefs);
 
             foreach (var widgetId in appWidgetIds)
             {

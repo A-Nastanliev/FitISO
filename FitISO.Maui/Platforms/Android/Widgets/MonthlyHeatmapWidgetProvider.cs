@@ -100,7 +100,7 @@ namespace FitISO.Maui.Platforms.Android
             var weekStartDay = weekStartsOnMonday ? DayOfWeek.Monday : DayOfWeek.Sunday;
 
             var themePrefs = WidgetTheme.Prefs(context);
-            var backgroundArgb = WidgetTheme.BackgroundColor(context, themePrefs);
+            var backgroundArgb = WidgetTheme.BackgroundColor(themePrefs);
             views.ApplyTint(Resource.Id.widget_root, backgroundArgb);
 
             HashSet<int> workoutDays;
@@ -135,9 +135,9 @@ namespace FitISO.Maui.Platforms.Android
             var w = (int)(WidgetWidthDp * density);
             var h = (int)(WidgetHeightDp * density);
 
-            var workoutColor = WidgetTheme.ToSkColor(WidgetTheme.AccentColor(context, themePrefs));
-            var restColor = WidgetTheme.ToSkColor(WidgetTheme.RestColor(context, themePrefs));
-            var futureColor = WidgetTheme.ToSkColor(WidgetTheme.FutureColor(context, themePrefs));
+            var workoutColor = WidgetTheme.ToSkColor(WidgetTheme.AccentColor(themePrefs));
+            var restColor = WidgetTheme.ToSkColor(WidgetTheme.RestColor(themePrefs));
+            var futureColor = WidgetTheme.ToSkColor(WidgetTheme.FutureColor(themePrefs));
 
             using var skBitmap = HeatmapChartDrawer.Draw(
                 workoutDays, today, daysInMonth, firstDayOfWeek, weekStartDay, useGitHubStyleLayout,

@@ -63,10 +63,10 @@ namespace FitISO.Maui.Platforms.Android
         static void ApplyToViews(Context context, RemoteViews views, Exercise? snapshot)
         {
             var themePrefs = WidgetTheme.Prefs(context);
-            var backgroundArgb = WidgetTheme.BackgroundColor(context, themePrefs);
+            var backgroundArgb = WidgetTheme.BackgroundColor(themePrefs);
             views.ApplyTint(Resource.Id.widget_root, backgroundArgb);
 
-            var accentArgb = WidgetTheme.AccentColor(context, themePrefs);
+            var accentArgb = WidgetTheme.AccentColor(themePrefs);
             views.SetInt(Resource.Id.widget_trophy, "setColorFilter", accentArgb);
 
             var bestSet = snapshot?.BestSet;

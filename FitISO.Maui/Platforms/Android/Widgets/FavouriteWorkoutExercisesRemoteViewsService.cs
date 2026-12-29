@@ -31,8 +31,8 @@ namespace FitISO.Maui.Platforms.Android
                 var json = prefs?.GetString(FavouriteWorkoutStartWidgetProvider.SnapshotKey, null);
 
                 var themePrefs = WidgetTheme.Prefs(context);
-                accentArgb = WidgetTheme.AccentColor(context, themePrefs);
-                gridArgb = WidgetTheme.GridColor(context, themePrefs);
+                accentArgb = WidgetTheme.AccentColor(themePrefs);
+                gridArgb = WidgetTheme.GridColor(themePrefs);
 
                 var newExercises = new List<WorkoutExercise>();
 

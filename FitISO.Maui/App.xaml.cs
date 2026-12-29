@@ -54,27 +54,7 @@ namespace FitISO.Maui
 
         private static void ApplySavedAccentTheme(AccentThemeService accentThemeService)
         {
-            var savedTheme = accentThemeService.AccentThemeName;
-
-            ResourceDictionary theme = savedTheme switch
-            {
-                "Dynamic" => DynamicAccentTheme.IsAvailable ? new DynamicAccentTheme() : new Default(),
-                nameof(DarkBlue) => new DarkBlue(),
-                nameof(DarkRed) => new DarkRed(),
-                nameof(Olive) => new Olive(),
-                nameof(DeepTeal) => new DeepTeal(),
-                nameof(Slate) => new Slate(),
-                nameof(Espresso) => new Espresso(),
-                nameof(Rust) => new Rust(),
-                nameof(Plum) => new Plum(),
-                nameof(Forest) => new Forest(),
-                nameof(Midnight) => new Midnight(),
-                nameof(Amber) => new Amber(),
-                nameof(Ink) => new Ink(),
-                nameof(Mauve) => new Mauve(),
-                nameof(Wine) => new Wine(),
-                _ => new Default()
-            };
+            var theme = AccentThemeService.CreateTheme(accentThemeService.AccentThemeName);
 
             var existing = Application.Current.Resources.MergedDictionaries.FirstOrDefault(d => d is Default);
 
