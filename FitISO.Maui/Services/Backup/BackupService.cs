@@ -47,54 +47,5 @@ namespace FitISO.Maui.Services.Backup
             SqliteConnection.ClearAllPools();
             return true;
         }
-
-        public Task<bool> SaveToDownloadsAsync()
-        {
-#if ANDROID
-            return Task.Run(async () =>
-            {
-                try
-                {
-                    if (!TryPrepareDatabase(out var dbPath))
-                        return false;
-
-                    return await SaveToAndroidDownloadsAsync(dbPath, CreateFileName());
-                }
-                catch
-                {
-                    return false;
-                }
-            });
-#else
-            return Task.FromResult(false);
-#endif
-        }
-
-#if ANDROID
-        static async Task<bool> SaveToAndroidDownloadsAsync(string sourceDbPath, string fileName)
-        {
-            var context = global::Android.App.Application.Context;
-            var resolver = context.ContentResolver;
-            if (resolver is null) return false;
-
-            var values = new ContentValues();
-            values.Put(MediaStore.IMediaColumns.DisplayName, fileName);
-            values.Put(MediaStore.IMediaColumns.MimeType, "application/octet-stream");
-
-            values.Put(MediaStore.IMediaColumns.RelativePath, global::Android.OS.Environment.DirectoryDownloads);
-            var collection = MediaStore.Downloads.GetContentUri(MediaStore.VolumeExternalPrimary);
-
-            var itemUri = resolver.Insert(collection!, values);
-            if (itemUri is null) return false;
-
-            await using var outputStream = resolver.OpenOutputStream(itemUri);
-            if (outputStream is null) return false;
-
-            await using var inputStream = File.OpenRead(sourceDbPath);
-            await inputStream.CopyToAsync(outputStream);
-
-            return true;
-        }
-#endif
     }
 }
