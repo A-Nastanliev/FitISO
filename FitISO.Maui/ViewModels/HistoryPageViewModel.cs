@@ -54,7 +54,7 @@ namespace FitISO.Maui.ViewModels
                 var safeWorkoutName = string.Concat(workout.Name.Split(invalidChars));
                 var fileName = $"FitISO_{safeWorkoutName}_{workout.StartTime:yyyy_MM_dd}.{extension}";
 
-                var result = await FileSaver.Default.SaveAsync(fileName, stream, CancellationToken.None);
+                var result = await FileSaver.Default.SaveAsync("Download", fileName, stream, CancellationToken.None);
 
                 if (result.IsSuccessful)
                 {

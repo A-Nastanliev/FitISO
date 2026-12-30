@@ -301,7 +301,7 @@ namespace FitISO.Maui.ViewModels
                 var safeName = string.Concat(Exercise.Name.Split(invalidChars));
                 var fileName = $"FitISO_{safeName}_progress_{DateTime.Now:yyyy_MM_dd}.{extension}";
 
-                var result = await FileSaver.Default.SaveAsync(fileName, stream, CancellationToken.None);
+                var result = await FileSaver.Default.SaveAsync("Download", fileName, stream, CancellationToken.None);
 
                 if (result.IsSuccessful)
                 {

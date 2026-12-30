@@ -64,8 +64,7 @@ namespace FitISO.Maui.ViewModels
                 }
 
                 using var stream = File.OpenRead(dbPath);
-                var result = await FileSaver.Default.SaveAsync(backupService.CreateFileName(), stream, CancellationToken.None);
-
+                var result = await FileSaver.Default.SaveAsync("Download", backupService.CreateFileName(), stream, CancellationToken.None);
                 if (result.IsSuccessful)
                 {
                     backupService.RecordBackup();
