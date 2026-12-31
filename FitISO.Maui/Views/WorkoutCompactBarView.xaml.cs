@@ -1,3 +1,4 @@
+using FitISO.Maui.Models;
 using FitISO.Maui.ViewModels;
 
 namespace FitISO.Maui.Views
@@ -9,10 +10,12 @@ namespace FitISO.Maui.Views
             InitializeComponent();
         }
 
-        public void SetRestStopwatch(RestStopwatchViewModel restStopwatch)
+        public void SetRestStopwatch(IRestStopwatch restStopwatch)
         {
-            RestTimer.BindingContext = restStopwatch;
-            RestControls.BindingContext = restStopwatch;
+            RestStopwatch.BindingContext = restStopwatch;
+
+            if (restStopwatch is RestStopwatchViewModel)
+                RestControls.BindingContext = restStopwatch;
         }
     }
 }

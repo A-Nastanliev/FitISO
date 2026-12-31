@@ -4,9 +4,18 @@
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              xmlns:progressBar="clr-namespace:Syncfusion.Maui.Toolkit.ProgressBar;assembly=Syncfusion.Maui.Toolkit"
              xmlns:views="clr-namespace:FitISO.Maui.Views"
+             xmlns:m="clr-namespace:FitISO.Maui.Models"
              x:Class="FitISO.Maui.Views.WorkoutSegmentedView"
+             x:DataType="m:IWorkoutDisplay"
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
-             IsVisible="{Binding IsSegmentedLayout}">
+             IsVisible="False">
+
+    <views:BaseContentView.Triggers>
+        <DataTrigger TargetType="views:BaseContentView" Binding="{Binding WorkoutLayout}"
+                     Value="{x:Static m:WorkoutLayout.Segmented}">
+            <Setter Property="IsVisible" Value="True"/>
+        </DataTrigger>
+    </views:BaseContentView.Triggers>
 
     <VerticalStackLayout Spacing="12">
 
@@ -19,22 +28,18 @@
                         <Setter Property="Grid.ColumnSpan" Value="2" />
                     </DataTrigger>
                 </Border.Triggers>
-                <Label Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}"
+                <Label Text="{Binding Duration, StringFormat='{0:hh\\:mm\\:ss}'}"
                        FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"
                        HorizontalOptions="Center" VerticalOptions="Center"
                        HorizontalTextAlignment="Center" />
             </Border>
 
-            <Border Grid.Column="1" x:Name="OwnRestTile" x:DataType="vm:RestStopwatchViewModel"
+            <Border Grid.Column="1" x:Name="RestTile" x:DataType="m:IRestStopwatch"
                     StrokeThickness="2" Stroke="Transparent" StrokeShape="RoundRectangle 25"
                     BackgroundColor="{DynamicResource Gray800}" Padding="16,0">
                 <Border.Triggers>
                     <DataTrigger TargetType="Border" Value="False"
                                  Binding="{Binding IsEnabled}">
-                        <Setter Property="IsVisible" Value="False"/>
-                    </DataTrigger>
-                    <DataTrigger TargetType="Border" Value="True"
-                                 Binding="{Binding IsReadOnly, Source={RelativeSource AncestorType={x:Type views:BaseContentView}}, x:DataType=views:BaseContentView}">
                         <Setter Property="IsVisible" Value="False"/>
                     </DataTrigger>
                     <DataTrigger TargetType="Border" Binding="{Binding ShowRunning}" Value="True">
@@ -45,8 +50,16 @@
                     </DataTrigger>
                 </Border.Triggers>
                 <Grid>
-                    <Image HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding ShowStart}"
-                           Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size={StaticResource IconLarge}}" />
+                    <ContentView>
+                        <ContentView.Triggers>
+                            <DataTrigger TargetType="ContentView" Value="True"
+                                         Binding="{Binding IsReadOnly, Source={RelativeSource AncestorType={x:Type views:BaseContentView}}, x:DataType=views:BaseContentView}">
+                                <Setter Property="IsVisible" Value="False"/>
+                            </DataTrigger>
+                        </ContentView.Triggers>
+                        <Image HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding ShowStart}"
+                               Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE037;', Color=White, Size={StaticResource IconLarge}}" />
+                    </ContentView>
 
                     <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
                            FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"
@@ -57,27 +70,6 @@
                            Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE034;', Color=White, Size={StaticResource IconLarge}}" />
                 </Grid>
             </Border>
-
-            <Border Grid.Column="1" StrokeThickness="2" Stroke="Transparent" StrokeShape="RoundRectangle 25"
-                    BackgroundColor="{DynamicResource Gray800}" Padding="16,0"
-                    IsVisible="{Binding PartnerRestInline}">
-                <Border.Triggers>
-                    <DataTrigger TargetType="Border" Binding="{Binding ShowPartnerRunningRest}" Value="True">
-                        <Setter Property="Stroke" Value="{DynamicResource DeleteColor}" />
-                    </DataTrigger>
-                    <DataTrigger TargetType="Border" Binding="{Binding ShowPartnerPaused}" Value="True">
-                        <Setter Property="Stroke" Value="{DynamicResource Gray400}" />
-                    </DataTrigger>
-                </Border.Triggers>
-                <Grid>
-                    <Label Text="{Binding PartnerRestElapsed, StringFormat='{0:mm\\:ss}'}"
-                          FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"
-                           HorizontalOptions="Center" VerticalOptions="Center"
-                           IsVisible="{Binding ShowPartnerRunningRest}" />
-                    <Image HorizontalOptions="Center"  VerticalOptions="Center" IsVisible="{Binding ShowPartnerPaused}"
-                               Source="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE034;', Color=White, Size={StaticResource IconLarge}}" />
-                </Grid>
-            </Border>
         </Grid>
 
         <Border x:Name="ProgressCard" StrokeThickness="0" StrokeShape="RoundRectangle 25"
@@ -86,16 +78,16 @@
             <Border StrokeThickness="0" StrokeShape="RoundRectangle 7"
                     BackgroundColor="Transparent" Padding="0" HeightRequest="14">
                 <progressBar:SfLinearProgressBar Minimum="0"
-                    Maximum="{Binding DisplaySegmentCount}"
-                    Progress="{Binding DisplayCompletedSets}"
-                    SegmentCount="{Binding DisplaySegmentCount}"
+                    Maximum="{Binding SegmentCount}"
+                    Progress="{Binding CompletedSets}"
+                    SegmentCount="{Binding SegmentCount}"
                     SegmentGapWidth="4" TrackHeight="14" ProgressHeight="14"
                     TrackCornerRadius="0" ProgressCornerRadius="0" AnimationDuration="300"
                     BackgroundColor="Transparent" TrackFill="{DynamicResource Gray600}">
                     <progressBar:SfLinearProgressBar.Behaviors>
                         <behaviors:AnimatedSegmentedProgressBehavior
-                            CompletedSets="{Binding DisplayCompletedSets}"
-                            TotalSets="{Binding DisplayTotalSets}"
+                            CompletedSets="{Binding CompletedSets}"
+                            TotalSets="{Binding TotalSets}"
                             DefaultColorKey="Gray100" CompletedColorKey="ChartAccentColor"
                             PulseTarget="{x:Reference ProgressCard}" />
                     </progressBar:SfLinearProgressBar.Behaviors>

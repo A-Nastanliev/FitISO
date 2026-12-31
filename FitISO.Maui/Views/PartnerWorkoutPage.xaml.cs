@@ -15,18 +15,16 @@ namespace FitISO.Maui.Views
             var services = IPlatformApplication.Current?.Services;
             trainTogether = services?.GetService<TrainTogetherViewModel>();
             partnerWorkout = services?.GetService<PartnerWorkoutViewModel>();
-            var restStopwatch = services?.GetService<RestStopwatchViewModel>();
 
             if (partnerWorkout is not null)
+            {
                 BindingContext = partnerWorkout;
 
-            if (restStopwatch is not null)
-            {
-                Classic.SetRestStopwatch(restStopwatch);
-                WorkoutRing.SetRestStopwatch(restStopwatch);
-                CompactBar.SetRestStopwatch(restStopwatch);
-                Segmented.SetRestStopwatch(restStopwatch);
-                Liquid.SetRestStopwatch(restStopwatch);
+                Classic.SetRestStopwatch(partnerWorkout.RestStopwatch);
+                WorkoutRing.SetRestStopwatch(partnerWorkout.RestStopwatch);
+                CompactBar.SetRestStopwatch(partnerWorkout.RestStopwatch);
+                Segmented.SetRestStopwatch(partnerWorkout.RestStopwatch);
+                Liquid.SetRestStopwatch(partnerWorkout.RestStopwatch);
             }
         }
 

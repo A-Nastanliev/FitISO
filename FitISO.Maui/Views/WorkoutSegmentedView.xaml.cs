@@ -1,4 +1,5 @@
 using CommunityToolkit.Maui.Behaviors;
+using FitISO.Maui.Models;
 using FitISO.Maui.ViewModels;
 
 namespace FitISO.Maui.Views
@@ -10,13 +11,16 @@ namespace FitISO.Maui.Views
             InitializeComponent();
         }
 
-        public void SetRestStopwatch(RestStopwatchViewModel restStopwatch)
+        public void SetRestStopwatch(IRestStopwatch restStopwatch)
         {
-            OwnRestTile.BindingContext = restStopwatch;
-            OwnRestTile.Behaviors.Add(new TouchBehavior
+            RestTile.BindingContext = restStopwatch;
+
+            if (restStopwatch is not RestStopwatchViewModel stopwatch) return;
+
+            RestTile.Behaviors.Add(new TouchBehavior
             {
-                Command = restStopwatch.ToggleCommand,
-                LongPressCommand = restStopwatch.ResetCommand,
+                Command = stopwatch.ToggleCommand,
+                LongPressCommand = stopwatch.ResetCommand,
                 LongPressDuration = 600
             });
         }

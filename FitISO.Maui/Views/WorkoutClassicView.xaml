@@ -7,7 +7,14 @@
              xmlns:m="clr-namespace:FitISO.Maui.Models"
              x:DataType="m:IWorkoutDisplay"
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
-             IsVisible="{Binding IsClassicLayout}">
+             IsVisible="False">
+
+    <views:BaseContentView.Triggers>
+        <DataTrigger TargetType="views:BaseContentView" Binding="{Binding WorkoutLayout}"
+            Value="{x:Static m:WorkoutLayout.Classic}">
+            <Setter Property="IsVisible" Value="True"/>
+        </DataTrigger>
+    </views:BaseContentView.Triggers>
 
     <VerticalStackLayout Spacing="8">
         <Border x:Name="DurationCard" StrokeThickness="0" StrokeShape="RoundRectangle 32"
@@ -20,7 +27,7 @@
                 </Border>
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                     <Label Text="Duration" FontSize="{StaticResource TextCaption}" TextColor="{DynamicResource Gray300}"/>
-                    <Label Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}"
+                    <Label Text="{Binding Duration, StringFormat='{0:hh\\:mm\\:ss}'}"
                            FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White"/>
                 </VerticalStackLayout>
             </Grid>
@@ -32,11 +39,11 @@
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,0,22,0">
                 <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
                         StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
-                    <Label Text="{Binding DisplayProgress, StringFormat='{0:P0}'}"
+                    <Label Text="{Binding Progress, StringFormat='{0:P0}'}"
                            FontSize="{StaticResource TextCaption}" FontAttributes="Bold" TextColor="White"
                            HorizontalOptions="Center" VerticalOptions="Center">
                         <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding DisplayProgress}" Value="1">
+                            <DataTrigger TargetType="Label" Binding="{Binding Progress}" Value="1">
                                 <Setter Property="TextColor" Value="{DynamicResource ChartAccentColor}"/>
                             </DataTrigger>
                         </Label.Triggers>
@@ -50,7 +57,7 @@
                                  HeightRequest="16" VerticalOptions="Fill">
                         <ProgressBar.Behaviors>
                             <behaviors:AnimatedProgressBehavior
-                                TargetProgress="{Binding DisplayProgress}" Duration="600"
+                                TargetProgress="{Binding Progress}" Duration="600"
                                 DefaultColorKey="Gray100" CompletedColorKey="ChartAccentColor"
                                 PulseTarget="{x:Reference ProgressCard}"/>
                         </ProgressBar.Behaviors>
@@ -124,14 +131,23 @@
 
         <Border x:Name="PartnerStopwatchCard" StrokeThickness="0" StrokeShape="RoundRectangle 32"
                 BackgroundColor="{DynamicResource Gray800}" Padding="8"
-                IsVisible="{Binding ShowPartnerRestCard}">
+                x:DataType="m:IRestStopwatch" IsVisible="False">
+            <Border.Triggers>
+                <MultiTrigger TargetType="Border">
+                    <MultiTrigger.Conditions>
+                        <BindingCondition Binding="{Binding IsEnabled}" Value="True"/>
+                        <BindingCondition Binding="{Binding ShowStart}" Value="False"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="IsVisible" Value="True"/>
+                </MultiTrigger>
+            </Border.Triggers>
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" VerticalOptions="Center">
                 <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
                         StrokeShape="RoundRectangle 24" BackgroundColor="{DynamicResource Gray600}">
                     <Label Text="&#xE425;" FontFamily="MaterialRound" FontSize="{StaticResource IconMedium}" TextColor="White"
                            HorizontalOptions="Center" VerticalOptions="Center">
                         <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding ShowPartnerPaused}" Value="True">
+                            <DataTrigger TargetType="Label" Binding="{Binding ShowStopped}" Value="True">
                                 <Setter Property="Text" Value="&#xE034;"/>
                             </DataTrigger>
                         </Label.Triggers>
@@ -139,10 +155,10 @@
                 </Border>
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                     <Label Text="Partner rest" FontSize="{StaticResource TextCaption}" TextColor="{DynamicResource Gray300}"/>
-                    <Label Text="{Binding PartnerRestElapsed, StringFormat='{0:mm\\:ss}'}"
+                    <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
                            FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White">
                         <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding ShowPartnerPaused}" Value="True">
+                            <DataTrigger TargetType="Label" Binding="{Binding ShowStopped}" Value="True">
                                 <Setter Property="Text" Value="Paused"/>
                             </DataTrigger>
                         </Label.Triggers>

@@ -34,20 +34,16 @@ namespace FitISO.Maui.ViewModels
         public bool IsNotInPipMode => !IsInPipMode;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(DisplayDuration))]
         TimeSpan duration;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(DisplayCompletedSets))]
         int completedSets;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(DisplayTotalSets))]
-        [NotifyPropertyChangedFor(nameof(DisplaySegmentCount))]
+        [NotifyPropertyChangedFor(nameof(SegmentCount))]
         int totalSets;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(IsRestStopwatchVisible))]
         [NotifyPropertyChangedFor(nameof(IsRestAreaVisible))]
         bool restStopwatchEnabled;
 
@@ -59,20 +55,8 @@ namespace FitISO.Maui.ViewModels
         bool hasExtraTopCard;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(IsClassicLayout))]
-        [NotifyPropertyChangedFor(nameof(IsRingLayout))]
-        [NotifyPropertyChangedFor(nameof(IsCompactBarLayout))]
-        [NotifyPropertyChangedFor(nameof(IsSegmentedLayout))]
-        [NotifyPropertyChangedFor(nameof(IsLiquidLayout))]
         WorkoutLayout workoutLayout;
 
-        public bool IsClassicLayout => WorkoutLayout == WorkoutLayout.Classic;
-        public bool IsRingLayout => WorkoutLayout == WorkoutLayout.Ring;
-        public bool IsCompactBarLayout => WorkoutLayout == WorkoutLayout.CompactBar;
-        public bool IsSegmentedLayout => WorkoutLayout == WorkoutLayout.Segmented;
-        public bool IsLiquidLayout => WorkoutLayout == WorkoutLayout.Liquid;
-
-        public bool IsRestStopwatchVisible => RestStopwatchEnabled;
         public bool IsRestAreaVisible => RestStopwatchEnabled;
 
         public bool ShowProgressCard => ProgressCardEnabled;
@@ -81,18 +65,10 @@ namespace FitISO.Maui.ViewModels
         public double Progress
         {
             get => progress;
-            private set
-            {
-                if (SetProperty(ref progress, value))
-                    OnPropertyChanged(nameof(DisplayProgress));
-            }
+            private set => SetProperty(ref progress, value);
         }
 
-        public int DisplayCompletedSets => CompletedSets;
-        public int DisplayTotalSets => TotalSets;
-        public int DisplaySegmentCount => Math.Max(1, TotalSets);
-        public TimeSpan DisplayDuration => Duration;
-        public double DisplayProgress => Progress;
+        public int SegmentCount => Math.Max(1, TotalSets);
 
         public event EventHandler? StateChanged;
 
@@ -102,12 +78,6 @@ namespace FitISO.Maui.ViewModels
 
         static readonly TimeSpan NameDebounceDelay = TimeSpan.FromSeconds(1.2);
         CancellationTokenSource? _nameDebounceCts;
-
-        public bool PartnerRestInline => false;
-        public bool ShowPartnerRestCard => false;
-        public bool ShowPartnerRunningRest => false;
-        public bool ShowPartnerPaused => false;
-        public TimeSpan PartnerRestElapsed => default;
 
         readonly IServiceProvider serviceProvider;
 

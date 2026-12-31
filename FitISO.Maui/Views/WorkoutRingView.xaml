@@ -8,7 +8,14 @@
              xmlns:behaviors="clr-namespace:FitISO.Maui.Behaviors"
              xmlns:m="clr-namespace:FitISO.Maui.Models"
              x:DataType="m:IWorkoutDisplay"
-             IsVisible="{Binding IsRingLayout}">
+             IsVisible="False">
+
+    <views:BaseContentView.Triggers>
+        <DataTrigger TargetType="views:BaseContentView" Binding="{Binding WorkoutLayout}"
+            Value="{x:Static m:WorkoutLayout.Ring}">
+            <Setter Property="IsVisible" Value="True"/>
+        </DataTrigger>
+    </views:BaseContentView.Triggers>
 
     <Grid ColumnDefinitions="*,Auto,*">
 
@@ -17,13 +24,13 @@
 
             <mhr:ProgressRing WidthRequest="220" HeightRequest="220"
                 HorizontalOptions="Center" VerticalOptions="Center"
-                StrokeThickness="14" Progress="{Binding DisplayProgress}"
+                StrokeThickness="14" Progress="{Binding Progress}"
                 ProgressColor="{DynamicResource Gray100}"
                 TrackColor="{DynamicResource Gray600}"
                 IsVisible="{Binding ShowProgressCard}">
                 <mhr:ProgressRing.Behaviors>
                     <behaviors:AnimatedProgressRingBehavior
-                        TargetProgress="{Binding DisplayProgress}" Duration="300"
+                        TargetProgress="{Binding Progress}" Duration="300"
                         DefaultColorKey="Gray100" CompletedColorKey="ChartAccentColor"
                         PulseTarget="{x:Reference Dial}" />
                 </mhr:ProgressRing.Behaviors>
@@ -31,45 +38,19 @@
 
             <Grid RowDefinitions="3*,2*" Margin="24">
                 <Label Grid.Row="0" VerticalOptions="End"
-                       Text="{Binding DisplayDuration, StringFormat='{0:hh\\:mm\\:ss}'}"
+                       Text="{Binding Duration, StringFormat='{0:hh\\:mm\\:ss}'}"
                        FontSize="{StaticResource TextHeadline}" FontAttributes="Bold" TextColor="White"
                        HorizontalTextAlignment="Center" />
 
-                <VerticalStackLayout Grid.Row="1" x:Name="RestTimer" x:DataType="vm:RestStopwatchViewModel"
-                                     VerticalOptions="Start">
-                    <VerticalStackLayout.Triggers>
-                        <DataTrigger TargetType="VerticalStackLayout" Value="False"
-                                     Binding="{Binding IsEnabled}">
-                            <Setter Property="IsVisible" Value="False"/>
-                        </DataTrigger>
-                        <DataTrigger TargetType="VerticalStackLayout" Value="True"
-                                     Binding="{Binding IsReadOnly, Source={RelativeSource AncestorType={x:Type views:BaseContentView}}, x:DataType=views:BaseContentView}">
-                            <Setter Property="IsVisible" Value="False"/>
-                        </DataTrigger>
-                    </VerticalStackLayout.Triggers>
+                <VerticalStackLayout Grid.Row="1" x:Name="RestStopwatch" x:DataType="m:IRestStopwatch"
+                    VerticalOptions="Start" IsVisible="{Binding IsEnabled}">
                     <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}"
                            FontSize="{StaticResource TextLarge}" TextColor="{DynamicResource Gray400}"
-                           HorizontalTextAlignment="Center">
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding IsStopped}" Value="True">
-                                <Setter Property="IsVisible" Value="False" />
-                            </DataTrigger>
-                            <DataTrigger TargetType="Label" Binding="{Binding IsStopped}" Value="False">
-                                <Setter Property="IsVisible" Value="True" />
-                            </DataTrigger>
-                            <DataTrigger TargetType="Label" Binding="{Binding ShowStart}" Value="True">
-                                <Setter Property="IsVisible" Value="False" />
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                </VerticalStackLayout>
-                <VerticalStackLayout Grid.Row="1" x:Name="PartnerRestTimer" VerticalOptions="Start"
-                                     IsVisible="{Binding PartnerRestInline}">
-                    <Label Text="{Binding PartnerRestElapsed, StringFormat='{0:mm\\:ss}'}"
-                           FontSize="{StaticResource TextLarge}" TextColor="{DynamicResource Gray400}"
-                           HorizontalTextAlignment="Center" IsVisible="{Binding ShowPartnerRunningRest}" />
-                    <Label Text="Paused" FontSize="{StaticResource TextMedium}" TextColor="{DynamicResource Gray400}"
-                           HorizontalTextAlignment="Center" IsVisible="{Binding ShowPartnerPaused}" />
+                           HorizontalTextAlignment="Center" IsVisible="{Binding ShowRunning}" />
+                    <ContentView IsVisible="{Binding IsReadOnly, Source={RelativeSource AncestorType={x:Type views:BaseContentView}}, x:DataType=views:BaseContentView}">
+                        <Label Text="Paused" FontSize="{StaticResource TextMedium}" TextColor="{DynamicResource Gray400}"
+                               HorizontalTextAlignment="Center" IsVisible="{Binding ShowStopped}" />
+                    </ContentView>
                 </VerticalStackLayout>
             </Grid>
         </Grid>

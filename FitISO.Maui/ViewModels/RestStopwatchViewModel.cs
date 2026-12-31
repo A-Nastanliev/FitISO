@@ -10,7 +10,7 @@ using System.Linq;
 
 namespace FitISO.Maui.ViewModels
 {
-    public partial class RestStopwatchViewModel : ObservableObject,
+    public partial class RestStopwatchViewModel : ObservableObject, IRestStopwatch,
         IRecipient<RestStopwatchEnabledChangedMessage>, IRecipient<SetCompletedMessage>, IRecipient<SetRemovedMessage>,
         IRecipient<WorkoutExerciseRemovedMessage>, IRecipient<WorkoutFinishedMessage>, IRecipient<DbImportedMessage>
     {
