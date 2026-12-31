@@ -30,6 +30,7 @@
             <views:WorkoutCompactBarView x:Name="CompactBar"/>
             <views:WorkoutSegmentedView x:Name="Segmented"/>
             <views:WorkoutClassicView x:Name="Classic"/>
+            <views:WorkoutLiquidView x:Name="Liquid"/>
         </VerticalStackLayout>
         <Grid IsVisible="{Binding IsInPipMode}"
             BackgroundColor="{DynamicResource Gray900}">

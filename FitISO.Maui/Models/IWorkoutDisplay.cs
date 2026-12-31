@@ -8,6 +8,7 @@ namespace FitISO.Maui.Models
         bool IsRingLayout { get; }
         bool IsCompactBarLayout { get; }
         bool IsSegmentedLayout { get; }
+        bool IsLiquidLayout { get; }
 
         bool ShowProgressCard { get; }
         bool IsRestAreaVisible { get; }

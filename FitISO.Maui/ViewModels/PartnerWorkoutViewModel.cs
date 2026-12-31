@@ -55,6 +55,7 @@ namespace FitISO.Maui.ViewModels
         public bool IsRingLayout => EffectiveLayout == WorkoutLayout.Ring;
         public bool IsCompactBarLayout => EffectiveLayout == WorkoutLayout.CompactBar;
         public bool IsSegmentedLayout => EffectiveLayout == WorkoutLayout.Segmented;
+        public bool IsLiquidLayout => EffectiveLayout == WorkoutLayout.Liquid;
 
         public bool IsRestStopwatchVisible => false;
         public bool IsRestAreaVisible => EffectiveRestStopwatchEnabled;
@@ -154,6 +155,7 @@ namespace FitISO.Maui.ViewModels
             OnPropertyChanged(nameof(IsRingLayout));
             OnPropertyChanged(nameof(IsCompactBarLayout));
             OnPropertyChanged(nameof(IsSegmentedLayout));
+            OnPropertyChanged(nameof(IsLiquidLayout));
             OnPropertyChanged(nameof(ShowProgressCard));
             OnPropertyChanged(nameof(IsRestAreaVisible));
             OnPropertyChanged(nameof(PartnerRestInline));

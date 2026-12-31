@@ -63,12 +63,14 @@ namespace FitISO.Maui.ViewModels
         [NotifyPropertyChangedFor(nameof(IsRingLayout))]
         [NotifyPropertyChangedFor(nameof(IsCompactBarLayout))]
         [NotifyPropertyChangedFor(nameof(IsSegmentedLayout))]
+        [NotifyPropertyChangedFor(nameof(IsLiquidLayout))]
         WorkoutLayout workoutLayout;
 
         public bool IsClassicLayout => WorkoutLayout == WorkoutLayout.Classic;
         public bool IsRingLayout => WorkoutLayout == WorkoutLayout.Ring;
         public bool IsCompactBarLayout => WorkoutLayout == WorkoutLayout.CompactBar;
         public bool IsSegmentedLayout => WorkoutLayout == WorkoutLayout.Segmented;
+        public bool IsLiquidLayout => WorkoutLayout == WorkoutLayout.Liquid;
 
         public bool IsRestStopwatchVisible => RestStopwatchEnabled;
         public bool IsRestAreaVisible => RestStopwatchEnabled;

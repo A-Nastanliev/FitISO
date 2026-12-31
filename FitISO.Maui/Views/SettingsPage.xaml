@@ -252,6 +252,32 @@
                                                     ProgressFill="{DynamicResource Gray300}" />
                                             </Border>
                                         </VerticalStackLayout>
+                                        <Border WidthRequest="72" HeightRequest="36" Padding="0" StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12" HorizontalOptions="Center" VerticalOptions="Center"
+                                            BackgroundColor="{DynamicResource Gray600}" IsVisible="False" InputTransparent="True">
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding Layout}"
+                                                    Value="{x:Static models:WorkoutLayout.Liquid}">
+                                                    <Setter Property="IsVisible" Value="True" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                            <Grid>
+                                                <views:LiquidProgressView Progress="0.6" LiquidColor="{DynamicResource Gray300}">
+                                                    <views:LiquidProgressView.Triggers>
+                                                        <DataTrigger TargetType="views:LiquidProgressView" Binding="{Binding Layout}"
+                                                            Value="{x:Static models:WorkoutLayout.Liquid}">
+                                                            <Setter Property="IsAnimating" Value="True" />
+                                                        </DataTrigger>
+                                                    </views:LiquidProgressView.Triggers>
+                                                </views:LiquidProgressView>
+                                                <Grid ColumnDefinitions="*,*,*" Padding="8,0" ColumnSpacing="4">
+                                                    <Border Grid.Column="0" WidthRequest="20" HeightRequest="8" HorizontalOptions="Start"
+                                                        StrokeThickness="0" StrokeShape="RoundRectangle 2" BackgroundColor="{DynamicResource Gray400}" />
+                                                    <Border Grid.Column="1" WidthRequest="12" HeightRequest="8"
+                                                        StrokeThickness="0" StrokeShape="RoundRectangle 2" BackgroundColor="{DynamicResource Gray500}" />
+                                                </Grid>
+                                            </Grid>
+                                        </Border>
                                     </Grid>
 
                                     <Label Text="{Binding Title}" FontSize="{StaticResource TextSmall}" HorizontalOptions="Center" />

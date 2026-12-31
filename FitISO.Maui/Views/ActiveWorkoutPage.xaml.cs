@@ -24,6 +24,7 @@ public partial class ActiveWorkoutPage : ContentPage
         WorkoutRing.SetRestStopwatch(restStopwatchViewModel);
         CompactBar.SetRestStopwatch(restStopwatchViewModel);
         Segmented.SetRestStopwatch(restStopwatchViewModel);
+        Liquid.SetRestStopwatch(restStopwatchViewModel);
 
         trainTogether = IPlatformApplication.Current?.Services.GetService<TrainTogetherViewModel>();
         if (trainTogether is not null)
@@ -33,6 +34,7 @@ public partial class ActiveWorkoutPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        Liquid.SetPageActive(true);
         viewModel.EnsureTimerRunning();
 
         if (trainTogether is not null)
@@ -45,6 +47,7 @@ public partial class ActiveWorkoutPage : ContentPage
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+        Liquid.SetPageActive(false);
         viewModel.Stop();
         voiceLogging.Cancel();
 

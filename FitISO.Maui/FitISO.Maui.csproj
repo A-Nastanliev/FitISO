@@ -198,6 +198,9 @@
 	  <MauiXaml Update="Views\WorkoutFormPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\WorkoutLiquidView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\WorkoutRingView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
