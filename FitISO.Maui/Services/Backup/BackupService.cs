@@ -1,11 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Data.Sqlite;
 using System.Globalization;
-#if ANDROID
-using Android.Content;
-using Android.OS;
-using Android.Provider;
-#endif
 
 namespace FitISO.Maui.Services.Backup
 {

@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Maui.Alerts;
+#if ANDROID
 using Android.Content;
 using Android.Provider;
+#endif
 using CommunityToolkit.Mvvm.Messaging;
 using FitISO.Maui.Messages;
 using System.Diagnostics;
