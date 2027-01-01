@@ -16,7 +16,8 @@ namespace FitISO.Maui.ViewModels
             new WorkoutLayoutOption(WorkoutLayout.Ring, "Ring"),
             new WorkoutLayoutOption(WorkoutLayout.CompactBar, "Compact bar"),
             new WorkoutLayoutOption(WorkoutLayout.Segmented, "Segmented"),
-            new WorkoutLayoutOption(WorkoutLayout.Liquid, "Liquid")
+            new WorkoutLayoutOption(WorkoutLayout.Liquid, "Liquid"),
+            new WorkoutLayoutOption(WorkoutLayout.Infinity, "Infinity")
         };
 
         [ObservableProperty]

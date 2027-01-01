@@ -18,6 +18,7 @@
             <views:WorkoutSegmentedView x:Name="Segmented" IsReadOnly="True"/>
             <views:WorkoutClassicView x:Name="Classic" IsReadOnly="True"/>
             <views:WorkoutLiquidView x:Name="Liquid" IsReadOnly="True"/>
+            <views:WorkoutInfinityView x:Name="Infinity" IsReadOnly="True"/>
         </VerticalStackLayout>
 
         <ScrollView VerticalScrollBarVisibility="Never">

@@ -25,6 +25,7 @@ namespace FitISO.Maui.Views
                 CompactBar.SetRestStopwatch(partnerWorkout.RestStopwatch);
                 Segmented.SetRestStopwatch(partnerWorkout.RestStopwatch);
                 Liquid.SetRestStopwatch(partnerWorkout.RestStopwatch);
+                Infinity.SetRestStopwatch(partnerWorkout.RestStopwatch);
             }
         }
 
@@ -32,6 +33,7 @@ namespace FitISO.Maui.Views
         {
             base.OnAppearing();
             Liquid.SetPageActive(true);
+            Infinity.SetPageActive(true);
             partnerWorkout?.Activate();
 
             if (trainTogether is not null)
@@ -42,6 +44,7 @@ namespace FitISO.Maui.Views
         {
             base.OnDisappearing();
             Liquid.SetPageActive(false);
+            Infinity.SetPageActive(false);
             partnerWorkout?.Deactivate();
 
             if (trainTogether is not null)

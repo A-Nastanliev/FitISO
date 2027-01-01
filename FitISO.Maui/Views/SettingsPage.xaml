@@ -278,6 +278,18 @@
                                                 </Grid>
                                             </Grid>
                                         </Border>
+                                        <views:InfinityProgressView WidthRequest="72" HeightRequest="36" Thickness="4"
+                                            HorizontalOptions="Center" VerticalOptions="Center" IsVisible="False"
+                                            Progress="0.6" TrackColor="{DynamicResource Gray600}"
+                                            FillColor="{DynamicResource Gray300}" CompleteColor="{DynamicResource Gray200}">
+                                            <views:InfinityProgressView.Triggers>
+                                                <DataTrigger TargetType="views:InfinityProgressView" Binding="{Binding Layout}"
+                                                    Value="{x:Static models:WorkoutLayout.Infinity}">
+                                                    <Setter Property="IsVisible" Value="True" />
+                                                    <Setter Property="IsAnimating" Value="True" />
+                                                </DataTrigger>
+                                            </views:InfinityProgressView.Triggers>
+                                        </views:InfinityProgressView>
                                     </Grid>
 
                                     <Label Text="{Binding Title}" FontSize="{StaticResource TextSmall}" HorizontalOptions="Center" />

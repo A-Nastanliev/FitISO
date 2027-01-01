@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:BaseContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:FitISO.Maui.Views"
+             xmlns:m="clr-namespace:FitISO.Maui.Models"
+             x:Class="FitISO.Maui.Views.WorkoutInfinityView"
+             x:DataType="m:IWorkoutDisplay"
+             IsVisible="False">
+
+    <views:BaseContentView.Triggers>
+        <DataTrigger TargetType="views:BaseContentView" Binding="{Binding WorkoutLayout}"
+            Value="{x:Static m:WorkoutLayout.Infinity}">
+            <Setter Property="IsVisible" Value="True"/>
+        </DataTrigger>
+    </views:BaseContentView.Triggers>
+
+    <Border StrokeThickness="0" StrokeShape="RoundRectangle 32" Padding="8"
+            BackgroundColor="{DynamicResource Gray800}">
+        <Grid HeightRequest="140">
+            <Grid.Triggers>
+                <DataTrigger TargetType="Grid" Binding="{Binding ShowProgressCard}" Value="False">
+                    <Setter Property="HeightRequest" Value="72"/>
+                </DataTrigger>
+            </Grid.Triggers>
+
+            <views:InfinityProgressView x:Name="Loop"
+                IsVisible="{Binding ShowProgressCard}" Progress="{Binding Progress}"
+                TrackColor="{DynamicResource Gray600}" FillColor="{DynamicResource Gray100}"
+                CompleteColor="{DynamicResource ChartAccentColor}" />
+
+            <Grid ColumnDefinitions="*,0.4*,*">
+                <Label VerticalOptions="Center" HorizontalOptions="Center"
+                       Text="{Binding Duration, StringFormat='{0:hh\\:mm\\:ss}'}"
+                       FontSize="{StaticResource TextLarge}" FontAttributes="Bold" TextColor="White">
+                    <Label.Triggers>
+                        <MultiTrigger TargetType="Label">
+                            <MultiTrigger.Conditions>
+                                <BindingCondition Binding="{Binding ShowProgressCard}" Value="False"/>
+                                <BindingCondition Binding="{Binding IsRestAreaVisible}" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Grid.ColumnSpan" Value="3"/>
+                        </MultiTrigger>
+                    </Label.Triggers>
+                </Label>
+
+                <Grid Grid.Column="2" x:Name="RestStopwatch" x:DataType="m:IRestStopwatch"
+                      BackgroundColor="Transparent" IsVisible="{Binding IsEnabled}">
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="{Binding Elapsed, StringFormat='{0:mm\\:ss}'}" FontAttributes="Bold"
+                               FontSize="{StaticResource TextLarge}" TextColor="{DynamicResource Gray100}"
+                               HorizontalTextAlignment="Center" IsVisible="{Binding ShowRunning}"/>
+                        <Image HeightRequest="32" WidthRequest="32" HorizontalOptions="Center" IsVisible="{Binding ShowStopped}"
+                               SemanticProperties.Description="Rest paused">
+                            <Image.Source>
+                                <FontImageSource FontFamily="MaterialRound" Glyph="&#xE034;" Size="32" Color="{DynamicResource Gray400}"/>
+                            </Image.Source>
+                        </Image>
+                        <ContentView>
+                            <ContentView.Triggers>
+                                <DataTrigger TargetType="ContentView" Value="True"
+                                             Binding="{Binding IsReadOnly, Source={RelativeSource AncestorType={x:Type views:BaseContentView}}, x:DataType=views:BaseContentView}">
+                                    <Setter Property="IsVisible" Value="False"/>
+                                </DataTrigger>
+                            </ContentView.Triggers>
+                            <Image HeightRequest="32" WidthRequest="32" HorizontalOptions="Center" IsVisible="{Binding ShowStart}"
+                               SemanticProperties.Description="Start rest">
+                                <Image.Source>
+                                    <FontImageSource FontFamily="MaterialRound" Glyph="&#xE037;" Size="32" Color="{DynamicResource Gray200}"/>
+                                </Image.Source>
+                            </Image>
+                        </ContentView>
+                    </VerticalStackLayout>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</views:BaseContentView>
