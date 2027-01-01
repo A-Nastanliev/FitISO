@@ -48,7 +48,7 @@
                 </VerticalStackLayout>
             </Grid>
         </Grid>
-        <CollectionView VerticalOptions="Fill"
+        <CollectionView x:Name="WorkoutList" VerticalOptions="Fill"
             IsVisible="{Binding IsNotInPipMode}"
             ItemsSource="{Binding Workout.WorkoutExercises}" Margin="0,0,0,6" SelectionMode="None" VerticalScrollBarVisibility="Never">
             <CollectionView.Header>
