@@ -15,13 +15,19 @@ namespace FitISO.Services
 
         public async Task<WorkoutExercise> CreateAsync(int workoutId, int exerciseId)
         {
+            using var _context = _contextFactory.CreateDbContext();
+
+            var max = await _context.WorkoutExercises
+                .Where(we => we.WorkoutId == workoutId)
+                .MaxAsync(we => we.SortOrder);
+
             var workoutExercise = new WorkoutExercise
             {
                 WorkoutId = workoutId,
-                ExerciseId = exerciseId
+                ExerciseId = exerciseId,
+                SortOrder = (max ?? -1) + 1
             };
 
-            using var _context = _contextFactory.CreateDbContext();
             _context.WorkoutExercises.Add(workoutExercise);
             await _context.SaveChangesAsync();
             return workoutExercise;

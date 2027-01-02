@@ -19,80 +19,98 @@
     </Shell.TitleView>
 
     <Grid SafeAreaEdges="Container">
-        <ScrollView VerticalScrollBarVisibility="Never">
-            <VerticalStackLayout Padding="16,16,16,96">
+        <CollectionView ItemsSource="{Binding Workout.WorkoutExercises}"
+                        Margin="16,0" SelectionMode="None"
+                        VerticalScrollBarVisibility="Never"
+                        CanReorderItems="True">
 
-                <views:TitleEntry Text="{Binding Workout.Name}" Placeholder="Workout name"
-                                  MaxLength="40" FontSize="{StaticResource TextHeadline}"
-                                  BackgroundColor="Transparent"
-                                  Margin="8,0"/>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="2"/>
+            </CollectionView.ItemsLayout>
 
-                <HorizontalStackLayout Margin="8,0,8,20">
-                    <Label Text="{Binding Workout.WorkoutExercises.Count, StringFormat='{0} exercises'}"
-                           FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding Workout.WorkoutExercises.Count}" Value="1">
-                                <Setter Property="Text" Value="1 exercise"/>
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                    <Label Text="{Binding TotalSets, StringFormat=' · {0} sets'}"
-                           FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding TotalSets}" Value="1">
-                                <Setter Property="Text" Value=" · 1 set"/>
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                </HorizontalStackLayout>
-                <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" BackgroundColor="Transparent">
-                    <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding Workout.WorkoutExercises}">
-                        <BindableLayout.EmptyView>
-                            <Label Text="No exercises yet" TextColor="{DynamicResource Gray400}"
-                                   HorizontalOptions="Center" Margin="0,48"/>
-                        </BindableLayout.EmptyView>
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="models:WorkoutExercise">
-                                <SwipeView>
-                                    <SwipeView.RightItems>
-                                        <SwipeItems Mode="Execute">
-                                            <SwipeItem Text="" BackgroundColor="Transparent"
-                                                Command="{Binding BindingContext.DecreaseSetsCommand, Source={x:Reference Root}}"
-                                                CommandParameter="{Binding .}"/>
-                                        </SwipeItems>
-                                    </SwipeView.RightItems>
-                                    <SwipeView.LeftItems>
-                                        <SwipeItems Mode="Execute">
-                                            <SwipeItem Text="" BackgroundColor="Transparent"
-                                                Command="{Binding BindingContext.IncreaseSetsCommand, Source={x:Reference Root}}"
-                                                CommandParameter="{Binding .}"/>
-                                        </SwipeItems>
-                                    </SwipeView.LeftItems>
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="0,16,0,0">
+                    <views:TitleEntry Text="{Binding Workout.Name}" Placeholder="Workout name"
+                                      MaxLength="40" FontSize="{StaticResource TextHeadline}"
+                                      BackgroundColor="Transparent"
+                                      Margin="8,0"/>
 
-                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 6"
-                                            BackgroundColor="{DynamicResource Gray900}">
-                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12"
-                                              Padding="20,12" MinimumHeightRequest="56">
-                                            <Label Text="{Binding Exercise.Name}" TextColor="White"
-                                                   FontAttributes="Bold" VerticalOptions="Center"
-                                                   LineBreakMode="TailTruncation" MaxLines="1"/>
-                                            <Label Grid.Column="1" Text="{Binding SetCount, StringFormat='{0} sets'}"
-                                                   TextColor="{DynamicResource Gray200}" VerticalOptions="Center">
-                                                <Label.Triggers>
-                                                    <DataTrigger TargetType="Label" Binding="{Binding SetCount}" Value="1">
-                                                        <Setter Property="Text" Value="1 set"/>
-                                                    </DataTrigger>
-                                                </Label.Triggers>
-                                            </Label>
-                                        </Grid>
-                                    </Border>
-                                </SwipeView>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-                </Border>
-            </VerticalStackLayout>
-        </ScrollView>
+                    <HorizontalStackLayout Margin="8,0,8,20">
+                        <Label Text="{Binding Workout.WorkoutExercises.Count, StringFormat='{0} exercises'}"
+                               FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding Workout.WorkoutExercises.Count}" Value="1">
+                                    <Setter Property="Text" Value="1 exercise"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Text="{Binding TotalSets, StringFormat=' · {0} sets'}"
+                               FontSize="{StaticResource TextSmall}" TextColor="{DynamicResource Gray300}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding TotalSets}" Value="1">
+                                    <Setter Property="Text" Value=" · 1 set"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <CollectionView.EmptyView>
+                <Label Text="No exercises yet" TextColor="{DynamicResource Gray400}"
+                       HorizontalOptions="Center" Margin="0,48"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.Footer>
+                <BoxView HeightRequest="96" Color="Transparent" BackgroundColor="Transparent"/>
+            </CollectionView.Footer>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:WorkoutExercise">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Execute">
+                                <SwipeItem Text="" BackgroundColor="Transparent"
+                                    Command="{Binding BindingContext.DecreaseSetsCommand, Source={x:Reference Root}}"
+                                    CommandParameter="{Binding .}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <SwipeView.LeftItems>
+                            <SwipeItems Mode="Execute">
+                                <SwipeItem Text="" BackgroundColor="Transparent"
+                                    Command="{Binding BindingContext.IncreaseSetsCommand, Source={x:Reference Root}}"
+                                    CommandParameter="{Binding .}"/>
+                            </SwipeItems>
+                        </SwipeView.LeftItems>
+
+                        <Border StrokeThickness="0" BackgroundColor="{DynamicResource Gray900}">
+                            <Border.StrokeShape>
+                                <MultiBinding Converter="{StaticResource GroupedCornersConverter}">
+                                    <Binding Path="."/>
+                                    <Binding Path="BindingContext.Workout.WorkoutExercises" Source="{x:Reference Root}" x:DataType="{x:Null}"/>
+                                    <Binding Path="BindingContext.Workout.WorkoutExercises.Count" Source="{x:Reference Root}" x:DataType="{x:Null}"/>
+                                </MultiBinding>
+                            </Border.StrokeShape>
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12"
+                                  Padding="20,12" MinimumHeightRequest="56">
+                                <Label Text="{Binding Exercise.Name}" TextColor="White"
+                                       FontAttributes="Bold" VerticalOptions="Center"
+                                       LineBreakMode="TailTruncation" MaxLines="1"/>
+                                <Label Grid.Column="1" Text="{Binding SetCount, StringFormat='{0} sets'}"
+                                       TextColor="{DynamicResource Gray200}" VerticalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding SetCount}" Value="1">
+                                            <Setter Property="Text" Value="1 set"/>
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
         <Button Style="{StaticResource FloatingTextButton}" Text="Add exercise"
             ImageSource="{FontImageSource FontFamily=MaterialRound, Glyph='&#xE145;', Size={StaticResource IconMedium}, Color={DynamicResource Gray950}}"

@@ -17,6 +17,8 @@ namespace FitISO.Data.Models
         [ForeignKey(nameof(ExerciseId))]
         public Exercise Exercise { get; set; }
 
+        public int? SortOrder { get; set; }
+
         public List<Set> Sets { get; set; }
     }
 }

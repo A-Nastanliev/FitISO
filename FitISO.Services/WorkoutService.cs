@@ -17,20 +17,24 @@ namespace FitISO.Services
         {
             using var _context = _contextFactory.CreateDbContext();
 
+            workoutExercises ??= new List<WorkoutExercise>();
+            for (int i = 0; i < workoutExercises.Count; i++)
+                workoutExercises[i].SortOrder = i;
+
             var workout = new Workout
             {
                 Name = name,
                 SortOrder = await GetNextSortOrderAsync(_context),
                 StartTime = null,
                 EndTime = null,
-                WorkoutExercises = workoutExercises ?? new List<WorkoutExercise>()
+                WorkoutExercises = workoutExercises
             };
 
             _context.Workouts.Add(workout);
             await _context.SaveChangesAsync();
 
             var savedWorkout = await _context.Workouts
-                .Include(w => w.WorkoutExercises)
+                .Include(w => w.WorkoutExercises.OrderBy(we => we.SortOrder).ThenBy(we => we.Id))
                     .ThenInclude(we => we.Exercise)
                 .Include(w => w.WorkoutExercises)
                     .ThenInclude(we => we.Sets)
@@ -56,7 +60,7 @@ namespace FitISO.Services
             }
 
             var source = await _context.Workouts
-                .Include(w => w.WorkoutExercises)
+                .Include(w => w.WorkoutExercises.OrderBy(we => we.SortOrder).ThenBy(we => we.Id))
                     .ThenInclude(we => we.Sets)
                 .AsNoTracking()
                 .AsSplitQuery()
@@ -74,9 +78,10 @@ namespace FitISO.Services
                 SortOrder = asTemplate ? await GetNextSortOrderAsync(_context) : null,
                 StartTime = asTemplate ? null : DateTime.UtcNow,
                 EndTime = null,
-                WorkoutExercises = source.WorkoutExercises.Select(we => new WorkoutExercise
+                WorkoutExercises = source.WorkoutExercises.Select((we, i) => new WorkoutExercise
                 {
                     ExerciseId = we.ExerciseId,
+                    SortOrder = i,
                     Sets = we.Sets.Select(s => new Set { Weight = null, Reps = null }).ToList()
                 }).ToList()
             };
@@ -85,7 +90,7 @@ namespace FitISO.Services
             await _context.SaveChangesAsync();
 
             var savedWorkout = await _context.Workouts
-                .Include(w => w.WorkoutExercises).ThenInclude(we => we.Exercise)
+                .Include(w => w.WorkoutExercises.OrderBy(we => we.SortOrder).ThenBy(we => we.Id)).ThenInclude(we => we.Exercise)
                 .Include(w => w.WorkoutExercises).ThenInclude(we => we.Sets)
                 .AsSplitQuery()
                 .FirstOrDefaultAsync(w => w.Id == newWorkout.Id);
@@ -177,7 +182,7 @@ namespace FitISO.Services
         {
             using var _context = _contextFactory.CreateDbContext();
             var workout = await _context.Workouts
-                .Include(w => w.WorkoutExercises)
+                .Include(w => w.WorkoutExercises.OrderBy(we => we.SortOrder).ThenBy(we => we.Id))
                     .ThenInclude(we => we.Sets)
                 .Include(w => w.WorkoutExercises)
                     .ThenInclude(we => we.Exercise)
@@ -197,7 +202,7 @@ namespace FitISO.Services
             using var _context = _contextFactory.CreateDbContext();
             IQueryable<Workout> query = _context.Workouts
                 .AsNoTracking()
-                .Include(w => w.WorkoutExercises)
+                .Include(w => w.WorkoutExercises.OrderBy(we => we.SortOrder).ThenBy(we => we.Id))
                     .ThenInclude(we => we.Sets)
                 .Include(w => w.WorkoutExercises)
                     .ThenInclude(we => we.Exercise);
@@ -287,7 +292,7 @@ namespace FitISO.Services
             using var _context = _contextFactory.CreateDbContext();
 
             var workout = await _context.Workouts
-                .Include(w => w.WorkoutExercises)
+                .Include(w => w.WorkoutExercises.OrderBy(we => we.SortOrder).ThenBy(we => we.Id))
                     .ThenInclude(we => we.Sets)
                 .Include(w => w.WorkoutExercises)
                     .ThenInclude(e => e.Exercise)
@@ -308,10 +313,13 @@ namespace FitISO.Services
                     workout.WorkoutExercises.Remove(existing);
             }
 
-            foreach (var incoming in incomingExercises)
+            for (int i = 0; i < incomingExercises.Count; i++)
             {
+                var incoming = incomingExercises[i];
                 if (incoming.Id != 0 && existingExercisesById.TryGetValue(incoming.Id, out var existingExercise))
                 {
+                    existingExercise.SortOrder = i;
+
                     if (existingExercise.ExerciseId != incoming.ExerciseId)
                     {
                         existingExercise.ExerciseId = incoming.ExerciseId;
@@ -348,12 +356,14 @@ namespace FitISO.Services
                     {
                         ExerciseId = incoming.ExerciseId,
                         Exercise = exercise,
+                        SortOrder = i,
                         Sets = incoming.Sets.Select(s => new Set { Weight = s.Weight, Reps = s.Reps }).ToList()
                     });
                 }
             }
 
             await _context.SaveChangesAsync();
+            workout.WorkoutExercises.Sort((a, b) => Nullable.Compare(a.SortOrder, b.SortOrder));
             return workout;
         }
 
