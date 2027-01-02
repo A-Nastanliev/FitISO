@@ -406,6 +406,11 @@ namespace FitISO.Maui.ViewModels
             Workout.WorkoutExercises.Add(workoutExercise);
         }
 
+        [RelayCommand]
+        public async Task SaveExerciseOrder()
+            => await workoutExerciseService.ReorderAsync(Workout.Id,
+                Workout.WorkoutExercises.Select(we => we.Id).ToList());
+
         public async void Receive(DbImportedMessage message)
         {
             var activeWorkout = await workoutService.GetActiveWorkoutAsync();

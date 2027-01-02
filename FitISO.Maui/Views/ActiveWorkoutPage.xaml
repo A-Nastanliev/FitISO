@@ -49,8 +49,13 @@
             </Grid>
         </Grid>
         <CollectionView x:Name="WorkoutList" VerticalOptions="Fill"
-            IsVisible="{Binding IsNotInPipMode}"
+            IsVisible="{Binding IsNotInPipMode}" CanReorderItems="True"
             ItemsSource="{Binding Workout.WorkoutExercises}" Margin="0,0,0,6" SelectionMode="None" VerticalScrollBarVisibility="Never">
+            <CollectionView.Behaviors>
+                <toolkit:EventToCommandBehavior
+                    EventName="ReorderCompleted"
+                    Command="{Binding BindingContext.SaveExerciseOrderCommand, Source={x:Reference Root}}"/>
+            </CollectionView.Behaviors>
             <CollectionView.Header>
                 <VerticalStackLayout>
                     <BoxView Color="Transparent" BackgroundColor="Transparent" Background="Transparent">

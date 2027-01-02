@@ -210,14 +210,16 @@ namespace FitISO.Maui.Services.Partner
                 {
                     int roll = _rng.Next(100);
 
-                    if (roll < 45)
+                    if (roll < 35)
                         applied = CompleteNextSet();
-                    else if (roll < 57)
+                    else if (roll < 47)
                         applied = AddSet();
-                    else if (roll < 69)
+                    else if (roll < 59)
                         applied = RemoveSet();
-                    else if (roll < 79)
+                    else if (roll < 69)
                         applied = AddExercise();
+                    else if (roll < 79)
+                        applied = ReorderExercises();
                     else
                         applied = EditSet();
                 }
@@ -320,6 +322,19 @@ namespace FitISO.Maui.Services.Partner
 
                 var (name, weight) = Pick(candidates);
                 _exercises.Add(new FakeExercise(name, weight, 2 + _rng.Next(2)));
+                return true;
+            }
+
+            bool ReorderExercises()
+            {
+                if (_exercises.Count < 2) return false;
+
+                int from = _rng.Next(_exercises.Count);
+                int to = (from + 1 + _rng.Next(_exercises.Count - 1)) % _exercises.Count;
+
+                var exercise = _exercises[from];
+                _exercises.RemoveAt(from);
+                _exercises.Insert(to, exercise);
                 return true;
             }
 

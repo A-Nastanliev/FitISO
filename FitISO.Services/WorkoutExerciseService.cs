@@ -47,6 +47,19 @@ namespace FitISO.Services
             return workoutExercise;
         }
 
+        public async Task ReorderAsync(int workoutId, List<int> orderedIds)
+        {
+            using var _context = _contextFactory.CreateDbContext();
+            var workoutExercises = await _context.WorkoutExercises
+                .Where(we => we.WorkoutId == workoutId)
+                .ToListAsync();
+
+            foreach (var workoutExercise in workoutExercises)
+                workoutExercise.SortOrder = orderedIds.IndexOf(workoutExercise.Id);
+
+            await _context.SaveChangesAsync();
+        }
+
         public async Task DeleteAsync(int id)
         {
             using var _context = _contextFactory.CreateDbContext();
