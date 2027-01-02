@@ -14,6 +14,8 @@ namespace FitISO.Maui.Models
         [ObservableProperty]
         string name;
         [ObservableProperty]
+        int? sortOrder;
+        [ObservableProperty]
         DateTime? startTime;
         [ObservableProperty]
         DateTime? endTime;
@@ -27,14 +29,15 @@ namespace FitISO.Maui.Models
         public int TotalSets => WorkoutExercises.Sum(e => e.SetCount);
 
         public Workout() { }
-        
+
         public Workout(FitISO.Data.Models.Workout workout)
         {
             Id = workout.Id;
             Name = workout.Name;
+            SortOrder = workout.SortOrder;
             StartTime = workout.StartTime;
             EndTime = workout.EndTime;
-            foreach(var we in workout.WorkoutExercises)
+            foreach (var we in workout.WorkoutExercises)
             {
                 WorkoutExercises.Add(new WorkoutExercise(we));
             }

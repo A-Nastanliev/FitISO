@@ -47,7 +47,7 @@ namespace FitISO.Maui.ViewModels
 
         protected override Workout Wrap(FitISO.Data.Models.Workout raw) => new Workout(raw);
 
-        protected override int? GetCursor(Workout item) => item.Id;
+        protected override int? GetCursor(Workout item) => item.SortOrder;
 
         [RelayCommand]
         public async Task AddWorkoutTemplate()
@@ -57,7 +57,19 @@ namespace FitISO.Maui.ViewModels
 
         public void Receive(WorkoutTemplateCreatedMessage message)
         {
+            if (canLoadMore) return;
+
             Items.Add(message.Value);
+            SyncCursorToTail();
+        }
+
+        [RelayCommand]
+        public async Task SaveOrder()
+        {
+            for (int i = 0; i < Items.Count; i++)
+                Items[i].SortOrder = i;
+
+            await workoutService.ReorderTemplatesAsync(Items.Select(w => w.Id).ToList());
             SyncCursorToTail();
         }
 

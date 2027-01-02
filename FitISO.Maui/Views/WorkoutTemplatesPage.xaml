@@ -5,6 +5,7 @@
              xmlns:vm="clr-namespace:FitISO.Maui.ViewModels"
              xmlns:models="clr-namespace:FitISO.Maui.Models"
              x:DataType="vm:WorkoutTemplatesViewModel"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Name="Root"
              Title="Workouts">
 
@@ -17,8 +18,14 @@
             ItemsUpdatingScrollMode="KeepScrollOffset"
             ItemsSource="{Binding Items}" Margin="8,0" SelectionMode="None"
             RemainingItemsThreshold="3" VerticalScrollBarVisibility="Never"
-            RemainingItemsThresholdReachedCommand="{Binding LoadCommand}">
-
+            RemainingItemsThresholdReachedCommand="{Binding LoadCommand}"
+            CanReorderItems="True">
+            <CollectionView.Behaviors>
+                <toolkit:EventToCommandBehavior
+                    EventName="ReorderCompleted"
+                    Command="{Binding BindingContext.SaveOrderCommand, Source={x:Reference Root}}"/>
+            </CollectionView.Behaviors>
+            
             <CollectionView.EmptyView>
                 <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
                     <Image HorizontalOptions="Center"

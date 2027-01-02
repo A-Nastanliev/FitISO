@@ -15,15 +15,17 @@ namespace FitISO.Services
 
         public async Task<Workout> CreateAsync(string name, List<WorkoutExercise> workoutExercises)
         {
+            using var _context = _contextFactory.CreateDbContext();
+
             var workout = new Workout
             {
                 Name = name,
+                SortOrder = await GetNextSortOrderAsync(_context),
                 StartTime = null,
                 EndTime = null,
                 WorkoutExercises = workoutExercises ?? new List<WorkoutExercise>()
             };
 
-            using var _context = _contextFactory.CreateDbContext();
             _context.Workouts.Add(workout);
             await _context.SaveChangesAsync();
 
@@ -69,6 +71,7 @@ namespace FitISO.Services
             var newWorkout = new Workout
             {
                 Name = source.Name,
+                SortOrder = asTemplate ? await GetNextSortOrderAsync(_context) : null,
                 StartTime = asTemplate ? null : DateTime.UtcNow,
                 EndTime = null,
                 WorkoutExercises = source.WorkoutExercises.Select(we => new WorkoutExercise
@@ -206,10 +209,10 @@ namespace FitISO.Services
             if (templatesOnly)
             {
                 if (cursor.HasValue)
-                    query = query.Where(w => w.Id > cursor.Value);
+                    query = query.Where(w => w.SortOrder > cursor.Value);
 
                 return await query
-                    .OrderBy(w => w.Id)
+                    .OrderBy(w => w.SortOrder)
                     .Take(pageSize)
                     .ToListAsync();
             }
@@ -238,11 +241,33 @@ namespace FitISO.Services
         }
 
 
-        public Task<List<Workout>> GetWorkoutsAsync(int pageSize,int? cursor = null)
+        public Task<List<Workout>> GetWorkoutsAsync(int pageSize, int? cursor = null)
             => GetNextAsync(templatesOnly: false, pageSize, cursor);
 
         public Task<List<Workout>> GetTemplatesAsync(int pageSize, int? cursor = null)
              => GetNextAsync(templatesOnly: true, pageSize, cursor);
+
+        public async Task ReorderTemplatesAsync(List<int> orderedIds)
+        {
+            using var _context = _contextFactory.CreateDbContext();
+            var templates = await _context.Workouts
+                .Where(w => orderedIds.Contains(w.Id) && w.StartTime == null && w.EndTime == null)
+                .ToListAsync();
+
+            foreach (var template in templates)
+                template.SortOrder = orderedIds.IndexOf(template.Id);
+
+            await _context.SaveChangesAsync();
+        }
+
+        private static async Task<int> GetNextSortOrderAsync(FitDbContext context)
+        {
+            var max = await context.Workouts
+                .Where(w => w.StartTime == null && w.EndTime == null)
+                .MaxAsync(w => w.SortOrder);
+
+            return (max ?? -1) + 1;
+        }
 
         public async Task<Workout> UpdateNameAsync(int id, string name)
         {
@@ -363,7 +388,7 @@ namespace FitISO.Services
             await _context.SaveChangesAsync();
         }
 
-        private async Task PopulateExerciseHistoryAsync( FitDbContext _context, IEnumerable<Exercise> exercises, int? excludeWorkoutId = null)
+        private async Task PopulateExerciseHistoryAsync(FitDbContext _context, IEnumerable<Exercise> exercises, int? excludeWorkoutId = null)
         {
             var exerciseIds = exercises.Select(e => e.Id).Distinct().ToList();
             if (exerciseIds.Count == 0)
